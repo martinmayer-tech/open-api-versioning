@@ -1,0 +1,15 @@
+doc: docs/dependency-graph.md
+type: reference
+scope: Shows which component depends on which.
+out_of_scope:
+  - "History of changes belongs in plan/changelog/."
+  - "Component internals belong in src/python-fastapi-versions/docs/."
+sections:
+  - "Graph"
+  - "Notes"
+limits:
+  words: 250
+  list_items: 12
+owner: ravintio-implement
+update_when:
+  - "src/**/component.yml"

@@ -1,0 +1,7 @@
+# Component Registry
+
+## Components
+
+| Component | Type | Purpose | Status |
+|-----------|------|---------|--------|
+| [python-fastapi-versions](../src/python-fastapi-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one FastAPI app | active |
