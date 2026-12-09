@@ -16,7 +16,7 @@ version: "0.1.0"
 | ID | Category | Description | Likelihood | Impact | Mitigation | Status |
 |----|----------|------------|------------|--------|-----------|--------|
 | R-001 | operational | The origin has no `main` branch, so P4 cannot merge a PR into `main`. | high | high | The human creates `main`. The pipeline stops at P4 until then. | open |
-| R-002 | technical | A FastAPI release changes router mounting and breaks version discovery. | low | low | Pin version ranges in `pyproject.toml`. | open |
+| R-002 | technical | A FastAPI release changes router mounting and breaks version discovery. | low | low | Pin exact versions in `pyproject.toml` and `requirements.lock`. Discovery tests cover mounting. | mitigated |
 | R-003 | security | A dependency gains a known high CVE. | low | medium | Run `pip-audit` in P3. | open |
 | R-004 | technical | Discovery imports any module under `app/api` named `vN`, so a stray folder becomes a live version. | low | low | The name rule requires `v` plus digits and a module-level `router`. | open |
 
