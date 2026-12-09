@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 from app import api
 from app.core.users import UserNotFound
 
-VERSION_PACKAGE = re.compile(r"^v[0-9]+$")
+VERSION_PACKAGE = re.compile(r"v[0-9]+")
 
 
 def discover_versions() -> Iterator[tuple[str, APIRouter]]:
@@ -20,7 +20,7 @@ def discover_versions() -> Iterator[tuple[str, APIRouter]]:
         (
             module.name
             for module in pkgutil.iter_modules(api.__path__)
-            if module.ispkg and VERSION_PACKAGE.match(module.name)
+            if module.ispkg and VERSION_PACKAGE.fullmatch(module.name)
         ),
         key=lambda name: int(name[1:]),
     )

@@ -19,7 +19,11 @@ class UserV2(BaseModel):
     family_name: str = Field(alias="familyName")
 
 
-@router.get("/users/{id}", response_model=UserV2)
+@router.get(
+    "/users/{id}",
+    response_model=UserV2,
+    responses={404: {"description": "No user has this id (USER_NOT_FOUND)."}},
+)
 def get_user(id: int, service: Annotated[UserService, Depends(get_user_service)]) -> UserV2:
     """Return the user with the given id, or let UserNotFound yield a 404."""
     user = service.get(id)
