@@ -13,11 +13,13 @@ The `id` path parameter is an integer. A non-integer value returns 422.
 
 ## Error body
 
-An unknown id returns 404 on both versions. An unknown version such as `/api/v9/` also returns 404.
+An unknown id returns 404 on both versions with this body:
 
 ```json
 {"error": {"code": "USER_NOT_FOUND", "message": "No user has id 9."}}
 ```
+
+An unknown version such as `/api/v9/` also returns 404, with the default FastAPI body.
 
 ## Breaking changes
 

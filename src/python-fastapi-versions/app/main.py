@@ -30,7 +30,7 @@ def discover_versions() -> Iterator[tuple[str, APIRouter]]:
             yield name, router
 
 
-async def user_not_found_handler(_: Request, error: UserNotFound) -> JSONResponse:
+async def user_not_found_handler(_: Request, error: Exception) -> JSONResponse:
     return JSONResponse(
         status_code=404,
         content={"error": {"code": "USER_NOT_FOUND", "message": str(error)}},

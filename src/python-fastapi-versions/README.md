@@ -38,9 +38,8 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.lock
 .venv/bin/pip install --no-deps -e .
 .venv/bin/uvicorn app.main:app --reload
-.venv/bin/pytest
 ```
 
-Then call `http://127.0.0.1:8000/api/v1/users/1`.
+Call `http://127.0.0.1:8000/api/v1/users/1` to read a user. To run the tests, use `.venv/bin/pytest`.
 
 See `docs/purpose.md` and `docs/interface-contract.md` for the contract.
