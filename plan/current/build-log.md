@@ -80,3 +80,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: pip-audit 2.10.1 latest at pypi.org (2026-12-09T22:59:17Z) (2026-12-09T22:59:17Z)
 - Agents: 2 subagents for requirements (sonnet, primary) and scope, risk, glossary (haiku, cheaper) (2026-12-09T22:59:20Z)
 - Complete: P1 (2026-12-09T22:59:20Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-09T22:59:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement,ravintio-test-writer,ravintio-implementer,ravintio-refactor |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-09T22:59:57Z)
+- GREEN: U1 (2026-12-09T23:00:18Z)
+- Tests run: REQ-003: tests/unit/test_user_service.py, tests/unit/test_app_factory.py (2026-12-09T23:00:18Z) (2026-12-09T23:00:18Z)
+- Deviation: U1 runs inline in the orchestrator context, because batch 2 units import its factory and service. Batch 2 and 3 units run in subagents. (2026-12-09T23:00:18Z)
+- Done: U1 (code, inline, none, 2026-12-09T23:00:18Z)

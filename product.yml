@@ -1,0 +1,7 @@
+id: "open-api-versioning"
+name: "Open API Versioning Prototypes"
+version: "0.0.0"
+feature: "-"
+versionPolicy: "max-component-version"
+releaseSize: "medium"
+baselineCommand: "cd src/python-fastapi-versions && .venv/bin/pytest"
