@@ -112,3 +112,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, primary, medium, 2026-12-09T23:01:46Z)
 - Done: U3 (code, primary, medium, 2026-12-09T23:01:46Z)
 - Deviation: U2 and U3 ran test-writer, implementer, and refactor steps in one subagent each, with RED and GREEN marked by the subagent. (2026-12-09T23:01:46Z)
+- Done: U6 (test, primary, high, 2026-12-09T23:02:45Z)
+- Tests run: REQ-003: tests/api/test_discovery.py, tests/system/test_live_server.py (2026-12-09T23:02:45Z) (2026-12-09T23:02:45Z)
