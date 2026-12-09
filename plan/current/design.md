@@ -53,7 +53,7 @@
 ## Dependencies
 - Upstream: none
 - Downstream: features 0000002 to 0000007 reuse the contract and the CI pattern
-- Approved dependencies: fastapi, uvicorn, pydantic (FastAPI dependency), pytest, pytest-cov, httpx, pip-audit (P3 only)
+- Approved dependencies: fastapi, uvicorn, pydantic (FastAPI dependency), pytest, pytest-cov, httpx2 (ADR-0005, replaces httpx), pip-audit (P3 only)
 
 ## Active Skills
 None

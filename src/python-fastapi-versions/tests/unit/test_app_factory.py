@@ -12,7 +12,7 @@ def test_req_003_discovers_only_version_packages():
 
 def test_req_003_app_mounts_routes_under_api_prefix():
     app = create_app()
-    paths = {route.path for route in app.routes}
+    paths = app.openapi()["paths"].keys()
 
     for name, _ in discover_versions():
         assert any(path.startswith(f"/api/{name}/") for path in paths)
