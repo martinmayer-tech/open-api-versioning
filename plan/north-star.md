@@ -1,0 +1,26 @@
+---
+title: "North Star"
+status: "active"
+speed: "standard"
+---
+# North Star
+
+> The human writes this file. A few loose lines are enough. The agent plans, builds, and merges features towards it without a human gate. The agent stops only for a real risk or a north-star conflict.
+
+## Goal
+
+Create a series of rapid prototypes in various programming languages. Each one demonstrates a way to run major API versions in parallel in the same codebase. Ideally by injection and convention to avoid tight coupling. Use various frameworks and approaches to avoid holding code for different versions in the same file. Follow best practices for the coding standards. Keep logic to the minimum needed for the planned functionality.
+
+## Limits
+
+- Do not end the turn while a `planned` or `active` roadmap row remains.
+
+## Quality bar
+
+Prove logic with unit and API system tests.
+
+## Status
+
+`status` in the front matter takes `active` or `achieved`. The agent sets `achieved` when the roadmap holds no planned feature. Set it back to `active`, and extend the goal, to restart the loop.
+
+`speed` takes `standard` or `fast`. A missing or unknown value counts as `standard`.
