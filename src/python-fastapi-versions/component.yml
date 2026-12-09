@@ -3,7 +3,7 @@ id: "python-fastapi-versions"
 name: "Python FastAPI Versions Prototype"
 feature: "0000001-python-fastapi-versions"
 version: "0.1.0"
-status: "planned"
+status: "active"
 type: "microservice"
 domain: "api-versioning"
 summary: "Serves the users contract in v1 and v2 from one FastAPI app, with versions found by package convention."
@@ -72,9 +72,9 @@ risk:
 
 quality:
   testCoverage:
-    unit: 0
-    integration: 0
-    e2e: 0
+    unit: 100
+    integration: 100
+    e2e: 100
   techDebt: []
   quirks: []
 
@@ -85,9 +85,9 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-09T22:58:47Z"
-  updatedAt: "2026-12-09T22:58:47Z"
+  updatedAt: "2026-12-09T23:04:01Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
-  skill: "ravintio-plan"
+  skill: "ravintio-implement"
   tool: "claude-code"
   model: "primary tier"
