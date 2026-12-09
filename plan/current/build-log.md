@@ -126,16 +126,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-09T23:04:06Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-09T23:06:41Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `155` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Rework: REQ-002 (U3): mypy rejected snake_case kwargs on the aliased UserV2 model, now built with alias names (2026-12-09T23:04:56Z) (2026-12-09T23:04:56Z)
 - Rework: REQ-003 (U1): mypy rejected the narrow exception handler signature, now typed as Exception (2026-12-09T23:04:56Z) (2026-12-09T23:04:56Z)
 - Improve: REQ-003 (U1): fullmatch for version names, from the fresh-context review (2026-12-09T23:06:16Z) (2026-12-09T23:06:16Z)
 - Improve: REQ-002 (U3): document the v2 404 response, from the fresh-context review (2026-12-09T23:06:16Z) (2026-12-09T23:06:16Z)
+- Docs edit pass: 14 docs, 1 cycle, prose-check exit 0 (2026-12-09T23:06:41Z)
+- Complete: P3 (2026-12-09T23:06:41Z)
