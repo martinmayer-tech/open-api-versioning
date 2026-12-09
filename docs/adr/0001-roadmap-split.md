@@ -41,3 +41,7 @@ The north star asks for rapid prototypes in several languages. Each runs major A
 
 **Risks:**
 - A framework may lack native version routing. The feature then uses a convention-based loader.
+
+## Revision
+
+2026-12-09T22:55:16Z: the human named NestJS, Go, ASP.NET, and Laravel. The roadmap now holds seven rows: Python FastAPI, TypeScript NestJS, Go, PHP Laravel, ASP.NET Core, Java Spring Boot, and Rust axum. The roadmap drops Ruby Sinatra and Fastify. The build host cannot download the .NET SDK, so the ASP.NET feature may need a network change.
