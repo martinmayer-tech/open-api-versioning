@@ -14,7 +14,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 
 | Order | Feature id | Title | Outcome towards the north star | Status | PR |
 |-------|-----------|-------|-------------------------------|--------|----|
-| 1 | 0000001-python-fastapi-versions | Python FastAPI prototype | Walking skeleton: version packages auto-discovered, service injected with `Depends`, unit and API tests, CI job | planned | - |
+| 1 | 0000001-python-fastapi-versions | Python FastAPI prototype | Walking skeleton: version packages auto-discovered, service injected with `Depends`, unit and API tests, CI job | active | - |
 | 2 | 0000002-typescript-fastify-versions | TypeScript Fastify prototype | Version plugins loaded from a folder convention, service injected through a container | planned | - |
 | 3 | 0000003-go-versions | Go prototype | Version packages self-register through `init()`, service injected through an interface | planned | - |
 | 4 | 0000004-java-spring-versions | Java Spring Boot prototype | Version controllers in separate packages, routed by the framework's version support, service injected by Spring | planned | - |
@@ -26,3 +26,4 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 One line per change to the table after the first commit: `{ISO-8601 time}: {change} ({reason})`.
 
 - 2026-12-09T22:54:33Z: roadmap written from the north star.
+- 2026-12-09T22:54:56Z: 0000001-python-fastapi-versions set to active (first planned row).
