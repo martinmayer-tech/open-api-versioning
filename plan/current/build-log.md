@@ -100,3 +100,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-003: tests/unit/test_user_service.py, tests/unit/test_app_factory.py (2026-12-09T23:00:18Z) (2026-12-09T23:00:18Z)
 - Deviation: U1 runs inline in the orchestrator context, because batch 2 units import its factory and service. Batch 2 and 3 units run in subagents. (2026-12-09T23:00:18Z)
 - Done: U1 (code, inline, none, 2026-12-09T23:00:18Z)
+- RED: U2 (2026-12-09T23:00:58Z)
+- RED: U3 (2026-12-09T23:00:59Z)
+- GREEN: U2 (2026-12-09T23:01:03Z)
+- Done: U4 (config, cheaper, low, 2026-12-09T23:01:04Z)
+- GREEN: U3 (2026-12-09T23:01:04Z)
