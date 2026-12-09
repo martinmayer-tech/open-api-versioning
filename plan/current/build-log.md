@@ -53,3 +53,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): An unknown id or version returns 404, with USER_NOT_FOUND for an unknown id [source: agent] (2026-12-09T22:56:37Z)
 - Scope Lock (cross-session continuity): not applicable, the service holds no changing state [source: agent] (2026-12-09T22:56:37Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-09T22:56:37Z)
+- Version: 0.1.0 (first release, minor bump from 0.0.0) (2026-12-09T22:56:54Z)
+- Run speed: standard (2026-12-09T22:56:54Z) (2026-12-09T22:56:54Z)
+- Design confirmed: agent (2026-12-09T22:56:54Z) (2026-12-09T22:56:54Z)
