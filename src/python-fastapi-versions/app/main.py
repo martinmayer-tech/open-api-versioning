@@ -41,7 +41,7 @@ async def user_not_found_handler(_: Request, error: Exception) -> JSONResponse:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Users API (FastAPI versions prototype)", version="0.1.0")
+    app = FastAPI(title="Users API (FastAPI versions prototype)", version="0.2.0")
     app.add_exception_handler(UserNotFound, user_not_found_handler)
     retiring: dict[str, dict[str, str]] = {}
     for name, router, retirement in discover_versions():

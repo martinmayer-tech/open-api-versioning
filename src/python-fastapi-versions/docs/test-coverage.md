@@ -1,13 +1,13 @@
 # Test Coverage - python-fastapi-versions
 
-**Line coverage of `app/`:** 100% (26 tests, P2 full suite run)
+**Line coverage of `app/`:** 100% (40 tests, P2 full suite run)
 
 ## Test files
 
 | Folder | Level | Covers |
 |--------|-------|--------|
-| `tests/unit` | unit | `UserService` and the app factory |
-| `tests/api` | API | v1 and v2 endpoints through `TestClient` |
+| `tests/unit` | unit | `UserService`, `Retirement`, and the app factory |
+| `tests/api` | API | v1 and v2 endpoints, the retirement headers, and discovery through `TestClient` |
 | `tests/system` | system | A live uvicorn process and latency |
 
 ## Target

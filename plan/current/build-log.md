@@ -94,3 +94,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T18:58:49Z)
 - Tests run: REQ-001: tests/api/test_v1.py, tests/system/test_live_server.py, component suite 40 passed, coverage 100% (2026-12-10T18:58:49Z)
 - Done: U2 (code, inline, none, 2026-12-10T18:58:49Z)
+- RED: U3 (2026-12-10T18:59:13Z)
+- GREEN: U3 (2026-12-10T18:59:19Z)
+- Done: U3 (docs, inline, none, 2026-12-10T18:59:20Z)
+- Deviation: U3 ran inline after U2, not beside it. The docs change was small, so a subagent cost more than it saved (2026-12-10T18:59:20Z)

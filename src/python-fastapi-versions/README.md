@@ -27,6 +27,10 @@ docs/             component docs and OpenAPI spec
 
 Each route declares `Depends(get_user_service)`. The provider in `app/deps.py` returns one shared `UserService`. Tests replace it with `app.dependency_overrides[get_user_service]`. One override covers both versions.
 
+## How version retirement works
+
+A version package may export `RETIREMENT`, a `Retirement` from `app/core/lifecycle.py`. `create_app()` reads it, and one middleware adds `Deprecation` and `Sunset` to every response of that version. `app/api/v1/__init__.py` declares v1's dates (ADR-0021, ADR-0022).
+
 ## Add version 3
 
 Create `app/api/v3/__init__.py` that exports `router`. Make no other edit.

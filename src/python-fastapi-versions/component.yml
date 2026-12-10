@@ -2,7 +2,7 @@
 id: "python-fastapi-versions"
 name: "Python FastAPI Versions Prototype"
 feature: "0000001-python-fastapi-versions"
-version: "0.1.0"
+version: "0.2.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
