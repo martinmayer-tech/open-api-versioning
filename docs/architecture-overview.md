@@ -57,5 +57,5 @@ flowchart LR
 - ADR-0005: Tests use `httpx2` in place of `httpx`.
 - ADR-0006: `AppModule.register()` imports each `src/versions/vN` module by folder convention. `UsersCoreModule` exports one shared `UserService`.
 - ADR-0007: The NestJS component owns its own in-memory user seed.
-- ADR-0008 (proposed): Each `internal/versions/vN` package registers a factory in `init()`. `go generate` writes the blank imports.
-- ADR-0009 (proposed): The Go component owns its own in-memory user seed.
+- ADR-0008 (accepted): Each `internal/versions/vN` package registers a factory in `init()`. `go generate` writes the blank imports.
+- ADR-0009 (accepted): The Go component owns its own in-memory user seed.
