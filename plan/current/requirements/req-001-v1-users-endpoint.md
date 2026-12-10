@@ -20,11 +20,11 @@ As an API client, I fetch a user by id from `/api/v1/users/{id}`, so that I get 
 - The 200 body holds exactly two fields: `id` (integer) and `name` (string).
 - The seed holds user `1` (`Ada Lovelace`) and user `2` (`Alan Turing`).
 - An unknown `id` returns status `404` with body `{"error": {"code": "USER_NOT_FOUND", "message": "<human text>"}}`.
-- `Api.Users.ErrorBody` builds the 404 body.
+- `apiversions.users.ErrorBody` builds the 404 body.
 - The `message` value holds readable text that names the missing `id`.
-- `Api.Versions.V1.UsersController` declares `GET api/v{version:apiVersion}/users/{id}`. The namespace convention gives it version 1.
-- `Api.Versions.V1.UsersController` reads users only through the `Api.Users.IUserService` that the container injects.
-- No file in `Api/Versions/V1/` references another version namespace.
+- `apiversions.versions.v1.UsersController` declares `GET /users/{id}`. The package convention prefixes `/api/v{version}` and gives it version 1.
+- `apiversions.versions.v1.UsersController` reads users only through the `apiversions.users.UserService` bean that Spring injects.
+- No file in package `apiversions.versions.v1` references another version package.
 
 ## Acceptance Criteria
 - [ ] AC-1: Known user in v1 shape
@@ -43,12 +43,12 @@ As an API client, I fetch a user by id from `/api/v1/users/{id}`, so that I get 
   - Then the response status is `400`
 
 ## Dependencies
-- REQ-003 (the namespace convention versions the V1 controller, and the container supplies the shared `IUserService`).
+- REQ-003 (the package convention versions the v1 controller, and Spring supplies the shared `UserService`).
 
 ## Input Validation
 
 - [ ] Input source: the `{id}` path parameter of the request URL
-- [ ] Allowed character pattern: digits only, which `Api.Users.UserId.TryParse` enforces
+- [ ] Allowed character pattern: digits only, which `apiversions.users.UserId.parse` enforces
 - [ ] Maximum length: 9 digits, so every accepted value fits an `int`
 - [ ] Failure behaviour: a non-integer value returns `400` and the handler does not run
 - [ ] Logging policy: the app logs no request data
