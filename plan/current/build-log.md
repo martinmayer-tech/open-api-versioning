@@ -120,3 +120,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002: test/api/v2.spec.ts, test/unit (2026-12-10T04:39:27Z) (2026-12-10T04:39:27Z)
 - Done: U6 (test, primary, high, 2026-12-10T04:40:20Z)
 - Tests run: REQ-003: test/api/loading.spec.ts, test/system/live-server.spec.ts (2026-12-10T04:40:20Z) (2026-12-10T04:40:20Z)
+- RED: U5 (2026-12-10T04:40:48Z)
+- GREEN: U5 (2026-12-10T04:40:49Z)
+- Done: U5 (docs, primary, high, 2026-12-10T04:40:49Z)
