@@ -1,7 +1,7 @@
 ---
 title: "ADR 0005: httpx2 replaces httpx for tests"
 summary: "The FastAPI prototype tests use httpx2, because Starlette 1.10 deprecates httpx in its test client."
-status: "proposed"
+status: "accepted"
 component: "python-fastapi-versions"
 version: "0.1.0"
 ---

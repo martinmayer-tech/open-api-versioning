@@ -1,7 +1,7 @@
 ---
 title: "ADR 0002: FastAPI version discovery by package convention"
 summary: "The FastAPI app mounts every app.api.vN package router by naming convention and injects one shared UserService with Depends."
-status: "proposed"
+status: "accepted"
 component: "python-fastapi-versions"
 version: "0.1.0"
 ---

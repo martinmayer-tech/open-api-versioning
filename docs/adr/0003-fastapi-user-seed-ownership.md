@@ -1,7 +1,7 @@
 ---
 title: "ADR 0003: In-memory user seed owned by the FastAPI prototype"
 summary: "The python-fastapi-versions component owns its two-user in-memory seed, and no other component reads it."
-status: "proposed"
+status: "accepted"
 component: "python-fastapi-versions"
 version: "0.1.0"
 ---

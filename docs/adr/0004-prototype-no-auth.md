@@ -1,7 +1,7 @@
 ---
 title: "ADR 0004: No auth or rate limiting in local prototypes"
 summary: "The FastAPI prototype exposes public read endpoints with no auth and no rate limiting, because it runs only on a local host."
-status: "proposed"
+status: "accepted"
 component: "python-fastapi-versions"
 version: "0.1.0"
 ---
