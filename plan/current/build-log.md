@@ -91,3 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T20:43:40Z)
 - Tests run: REQ-001: tests/api/test_hardening.py, tests/system/test_live_server.py, full component pytest 62 passed (2026-12-10T20:43:40Z)
 - Done: U1 (code, inline, none, 2026-12-10T20:43:40Z)
+- RED: U2 (2026-12-10T20:44:02Z)
+- GREEN: U2 (2026-12-10T20:44:18Z)
+- Tests run: REQ-002: tests/unit/test_launcher.py, tests/system/test_launcher_process.py (2026-12-10T20:44:18Z)
+- Done: U2 (code, inline, none, 2026-12-10T20:44:18Z)
