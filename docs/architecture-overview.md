@@ -2,7 +2,7 @@
 
 ## System Summary
 
-The repository holds prototypes that show parallel major API versions in one codebase. Four prototypes exist: a FastAPI app, a NestJS app, a Go binary, and a Laravel app. Each serves the users contract in v1 and v2 and runs on a local host.
+The repository holds prototypes that show parallel major API versions in one codebase. Five prototypes exist: a FastAPI app, a NestJS app, a Go binary, a Laravel app, and an ASP.NET Core app. Each serves the users contract in v1 and v2 and runs on a local host.
 
 ## Components
 
@@ -12,6 +12,7 @@ The repository holds prototypes that show parallel major API versions in one cod
 | typescript-nestjs-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | go-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | php-laravel-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
+| dotnet-aspnet-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 
 ## Communication Patterns
 
@@ -37,6 +38,11 @@ flowchart LR
     PA -->|/api/v2| PV2[Versions/V2]
     PV1 -->|UserService| PS[SeedUserService]
     PV2 -->|UserService| PS
+    C5[API client] -->|HTTP| DA[ASP.NET Core app]
+    DA -->|/api/v1| DV1[Versions.V1]
+    DA -->|/api/v2| DV2[Versions.V2]
+    DV1 -->|IUserService| DS[SeedUserService]
+    DV2 -->|IUserService| DS
 ```
 
 ## Data Ownership
@@ -47,6 +53,7 @@ flowchart LR
 | In-memory user seed (2 users) | typescript-nestjs-versions | none |
 | In-memory user seed (2 users) | go-versions | none |
 | In-memory user seed (2 users) | php-laravel-versions | none |
+| In-memory user seed (2 users) | dotnet-aspnet-versions | none |
 
 ## External Dependencies
 
@@ -56,6 +63,7 @@ flowchart LR
 | `@nestjs/*`, `rxjs` | npm | typescript-nestjs-versions |
 | Go standard library | toolchain | go-versions |
 | `laravel/framework` | Packagist | php-laravel-versions |
+| `Asp.Versioning.Mvc` | NuGet | dotnet-aspnet-versions |
 
 ## Key Architectural Decisions
 
@@ -69,3 +77,5 @@ flowchart LR
 - ADR-0009 (accepted): The Go component owns its own in-memory user seed.
 - ADR-0010 (accepted): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The container binds one `UserService`.
 - ADR-0011 (accepted): The Laravel component owns its own in-memory user seed.
+- ADR-0012: `VersionByNamespaceConvention` gives each `Api.Versions.VN` controller version N. The container injects one `IUserService`.
+- ADR-0013 and ADR-0014: The ASP.NET Core component owns its own in-memory user seed. It targets .NET 10 LTS.

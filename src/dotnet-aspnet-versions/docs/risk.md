@@ -1,0 +1,13 @@
+# Risk - dotnet-aspnet-versions
+
+**Overall level:** low
+
+| Risk | Likelihood | Impact | Mitigation |
+|------|------------|--------|------------|
+| The version parser reads `v1.0`, `v01`, and `V1` as version 1, so a client sees more URLs than the contract lists | high | low | ADR-0012 records the aliases. A test pins `v1.0` to the v1 shape |
+| A controller in a namespace with no `VN` segment gets no version and no route | low | low | `ConventionTests` checks that every controller under `Api.Versions` carries one version |
+| An unknown version returns 404 with an empty body, not the shared error body | high | low | ADR-0012 records the gap. The contract documents it |
+| .NET 11 has shipped, and `Microsoft.AspNetCore.Mvc.Testing` 11 needs `net11.0` | high | low | Every Microsoft package stays on the 10.0 line (ADR-0014) |
+| A NuGet package gains a known vulnerability | low | medium | `dotnet list package --vulnerable --include-transitive` runs in P3 and in CI |
+| NuGet becomes unreachable from the build host or CI | low | high | None. A restore and the tests need NuGet |
+| Someone exposes the app to a public network | low | medium | The README warns that no auth exists (ADR-0004) |

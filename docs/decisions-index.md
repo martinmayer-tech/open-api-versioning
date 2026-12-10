@@ -15,6 +15,9 @@
 | [ADR-0009](adr/0009-go-user-seed-ownership.md) | In-memory user seed owned by the Go prototype | accepted |
 | [ADR-0010](adr/0010-laravel-version-route-loading.md) | Laravel version route files loaded by folder convention | accepted |
 | [ADR-0011](adr/0011-laravel-user-seed-ownership.md) | In-memory user seed owned by the Laravel prototype | accepted |
+| [ADR-0012](adr/0012-aspnet-namespace-versioning.md) | ASP.NET Core versions routed by namespace convention | accepted |
+| [ADR-0013](adr/0013-aspnet-user-seed-ownership.md) | In-memory user seed owned by the ASP.NET Core prototype | accepted |
+| [ADR-0014](adr/0014-dotnet-10-lts-target.md) | .NET 10 LTS as the ASP.NET Core target | accepted |
 
 ## Status key
 

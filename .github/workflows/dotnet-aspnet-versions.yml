@@ -1,0 +1,67 @@
+name: dotnet-aspnet-versions
+
+on:
+  pull_request:
+    branches: [ main, master ]
+    types: [ opened, synchronize, reopened ]
+    paths:
+      - 'src/dotnet-aspnet-versions/**'
+      - '.github/workflows/dotnet-aspnet-versions.yml'
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/dotnet-aspnet-versions/**'
+      - '.github/workflows/dotnet-aspnet-versions.yml'
+
+# The job reads the repo and nothing more.
+permissions:
+  contents: read
+
+concurrency:
+  group: dotnet-aspnet-versions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      TESTINGPLATFORM_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    defaults:
+      run:
+        working-directory: src/dotnet-aspnet-versions
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up the .NET SDK
+        uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: src/dotnet-aspnet-versions/global.json
+
+      - name: Restore packages from the lock files
+        run: dotnet restore --locked-mode
+
+      - name: Check formatting
+        run: dotnet format --verify-no-changes --no-restore
+
+      - name: Build
+        run: dotnet build --no-restore
+
+      # The 90% line coverage gate lives in Api.Tests/Api.Tests.csproj.
+      - name: Run the tests with the coverage gate
+        run: dotnet test --no-build
+
+      # dotnet list package exits 0 even when it finds a vulnerable package.
+      - name: Scan for known vulnerabilities
+        run: |
+          out="$(dotnet list package --vulnerable --include-transitive 2>&1)"
+          echo "$out"
+          if echo "$out" | grep -q "has the following vulnerable packages"; then
+            echo "Vulnerable packages found"
+            exit 1
+          fi

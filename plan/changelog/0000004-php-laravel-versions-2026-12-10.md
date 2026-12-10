@@ -2,7 +2,7 @@
 
 **Feature:** PHP Laravel versions prototype
 **Version:** 0.4.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#5](https://github.com/martinmayer-tech/open-api-versioning/pull/5). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 
