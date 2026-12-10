@@ -129,3 +129,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - 3 Docs edit pass: 1 cycle, 2 fixes (dependency-graph serial comma, interface-contract 405 line), prose-check exit 0 (2026-12-10T13:01:59Z)
 - 3 Library audit: standard library only, no avoided library (2026-12-10T13:01:59Z)
 - 3 Archetype gates: none installed, exit 0 (2026-12-10T13:01:59Z)
+- 3 Tests run: full suite: 77 passed, 0 failed (clean clone of a0fbf30) (2026-12-10T13:02:26Z)
+- 3 Baseline check: no failing suite, so no new or inherited suite (2026-12-10T13:02:26Z)
+- 3 Vulnerability scan: govulncheck can't run here, the host blocks vuln.go.dev. CI runs it. (2026-12-10T13:02:26Z)
+- 3 Security fix: cmd/server sets ReadHeaderTimeout 5s (S-001 now low, partly mitigated). Report line cites corrected against the code. (2026-12-10T13:03:54Z)
