@@ -108,12 +108,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T19:11:17Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T19:13:48Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `151` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
@@ -125,3 +125,23 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Archetype gates: none installed, exit 0 (2026-12-10T19:12:11Z)
 - Docs edit pass: dispatched to a subagent, 137 added lines (2026-12-10T19:12:11Z)
 - Docs edit pass: 2 cycles, 10 fixes, prose-check and docs-check exit 0. Main fix: the ADR-0023 context now names the filters that bypass an interceptor (2026-12-10T19:13:26Z)
+- Self-correction: configure-app.ts imported express types the component does not declare. It now uses the Node http types (2026-12-10T19:13:48Z)
+- Tests run: clean clone at f447ecb: 238 passed, 0 failed. No new or inherited failing suite (2026-12-10T19:13:48Z)
+- Accepted: 6 of 6 criteria verified, no finding above low (2026-12-10T19:13:48Z)
+- Complete: P3 (2026-12-10T19:13:48Z)
+- Complete: P3 (2026-12-10T19:13:48Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:13:48Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
