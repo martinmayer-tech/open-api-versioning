@@ -99,3 +99,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-10T20:58:27Z)
 - Docs: docs-check check and ship ok, prose-check ok on 10 changed docs (2026-12-10T20:58:27Z)
 - Done: U3 (content, inline, none, 2026-12-10T20:58:27Z)
+- Docs correction: docs-check ship names decisions-index.md. The ADR-0031 row lands at ship, when the ADR becomes accepted (2026-12-10T20:58:36Z)
