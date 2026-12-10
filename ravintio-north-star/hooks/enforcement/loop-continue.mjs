@@ -10,6 +10,9 @@
  * Blocked: or Question: lets the stop through. So does stop_hook_active,
  * plan/current/pause.md, and plan/current/park.md. Every path exits 0.
  *
+ * A launched background subagent with no task notification yet also lets
+ * the stop through, so a wait costs no extra response (0000076, ADR-0061).
+ *
  * Receives: JSON on stdin (Claude Code Stop payload).
  * Outputs: JSON { decision: "block", reason } on stdout when it blocks.
  */
@@ -90,6 +93,39 @@ function transcriptReply(path) {
   return "";
 }
 
+// Matches the tool result of a background Agent call.
+const LAUNCH_TEXT = /^Async agent launched/;
+// Matches the tool-use id that a task notification names.
+const NOTIFIED_ID = /<tool-use-id>([^<]+)<\/tool-use-id>/g;
+
+// Returns true when a launched subagent has no task notification yet.
+// One pass over the transcript lines (0000076 REQ-001).
+function pendingSubagent(path) {
+  if (typeof path !== "string" || !existsSync(path)) return false;
+  const launched = new Set();
+  const notified = new Set();
+  for (const line of readFileSync(path, "utf-8").split("\n")) {
+    if (line.includes("<task-notification>")) {
+      for (const m of line.matchAll(NOTIFIED_ID)) notified.add(m[1]);
+    }
+    if (!line.includes("Async agent launched")) continue;
+    let entry;
+    try {
+      entry = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    const content = (entry?.message ?? entry)?.content;
+    if (!Array.isArray(content)) continue;
+    for (const block of content) {
+      if (block?.type !== "tool_result" || typeof block.tool_use_id !== "string") continue;
+      if (LAUNCH_TEXT.test(textOf(block.content).trimStart())) launched.add(block.tool_use_id);
+    }
+  }
+  for (const id of launched) if (!notified.has(id)) return true;
+  return false;
+}
+
 try {
   const input = JSON.parse(await readStdin());
   const cwd = input?.cwd ?? process.cwd();
@@ -111,6 +147,7 @@ try {
   const reply = typeof given === "string" && given.trim() ? given : transcriptReply(input?.transcript_path);
   const firstLine = (reply.split("\n").find((l) => l.trim() !== "") ?? "").trim();
   if (STOP_LINE.test(firstLine)) process.exit(0);
+  if (pendingSubagent(input?.transcript_path)) process.exit(0);
 
   const reason =
     `[RAVINTIO] Loop continue: plan/north-star.md is active and roadmap row ${row.id} is ${row.status}. ` +

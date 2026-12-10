@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { PACK, runScript, tempDir } from "./helpers.mjs";
+import { PACK, runScript, tempDir, SOURCE_ONLY } from "./helpers.mjs";
 
 const ROOT = join(PACK, "..");
 const OLD = "ravintio-" + "zero/";
@@ -39,7 +39,7 @@ test("req-010-housekeeping: setup writes a prose-clean feature-structure.md", (t
   assert.equal(r.status, 0, r.stdout + r.stderr);
 });
 
-test("req-009-pack-tests: baseline-command prints the pack suite command", () => {
+test("req-009-pack-tests: baseline-command prints the pack suite command", SOURCE_ONLY, () => {
   const r = runScript("scripts/baseline-command.mjs", [], { cwd: ROOT });
   assert.equal(r.status, 0, r.stderr);
   assert.equal(r.stdout.trim(), "node --test --test-reporter=tap 'ravintio-north-star/tests/*.test.mjs'");

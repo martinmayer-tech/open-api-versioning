@@ -28,6 +28,14 @@ flowchart LR
     RM -->|no planned row| LE[Loop end]
 ```
 
+## Loop tail
+
+After the final merge, meter the last archived run with `node ravintio-north-star/scripts/token-meter.mjs plan/_archive/{{last run}}/build-log.md --until now`. Its post-merge row covers the loop end through the final merge. With no archived run, write `not recorded`.
+
+| Responses | Total tokens | Share of the run with the tail |
+|---|---|---|
+| {{post-merge responses}} | {{post-merge total}} | {{post-merge total / total}} |
+
 ## What changed
 
 - **{{feature}}:** {{one line per visible change}}
