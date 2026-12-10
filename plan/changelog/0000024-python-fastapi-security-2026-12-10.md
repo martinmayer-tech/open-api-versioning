@@ -22,6 +22,7 @@ Backlog 0000017 held 7 open findings from the 0000001 security review. ADR-0029 
 ## Deviations
 
 - The architecture overview decisions list moved the seed ownership note into one lead line, to stay under the 400-word limit.
+- The ship docs check found `api-index.md`, `component-registry.md`, and `dependency-graph.md` not updated. P4 updated them.
 - `baselineCommand` in `product.yml` installs `requirements-dev.lock` with `--require-hashes`.
 
 ## Validation results
