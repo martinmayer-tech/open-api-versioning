@@ -1,0 +1,95 @@
+# RAVINTIO Component Manifest
+id: "php-laravel-versions"
+name: "PHP Laravel Versions Prototype"
+feature: "0000004-php-laravel-versions"
+version: "0.4.0"
+status: "active"
+type: "microservice"
+domain: "api-versioning"
+summary: "Serves the users contract in v1 and v2 from one Laravel app, with a service provider that loads each version folder by name."
+systemContext: "The fourth of seven language prototypes. Each shows parallel major API versions in one codebase."
+
+purpose:
+  notResponsibleFor:
+    - "Authentication, rate limiting, or any write to user data"
+
+responsibilities:
+  - "Serve GET /api/v1/users/{id} and GET /api/v2/users/{id}"
+  - "Load each app/Versions/VN/routes.php under the api/vN prefix through VersionServiceProvider"
+  - "Bind one UserService to every version controller through the container"
+
+exceptions:
+  - "No version folder references another version folder"
+
+stack:
+  language: "php 8.3"
+  runtime: "php"
+  framework: "laravel 13"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "phpunit"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "src/php-laravel-versions/docs/openapi-spec.yaml"
+  inputs:
+    - name: "GET /api/v1/users/{id}"
+      type: "http"
+      description: "Reads a user in the v1 shape"
+    - name: "GET /api/v2/users/{id}"
+      type: "http"
+      description: "Reads a user in the v2 shape"
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "semver-major"
+
+data:
+  ownsData: true
+  dataContract: "src/php-laravel-versions/docs/data-contract.md"
+  tables: []
+  schemaVersion: "0.1.0"
+  migrationPath: "src/php-laravel-versions/docs/migrations/"
+
+scope:
+  inScope:
+    - "Two read endpoints, folder-convention route loading, and one container-bound service interface"
+  outOfScope:
+    - "Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI, the full Laravel skeleton"
+  deferred:
+    - "Deprecation and Sunset headers"
+
+risk:
+  level: "low"
+  items:
+    - "A stray VN folder with a routes.php file becomes a live version"
+
+quality:
+  testCoverage:
+    unit: 100
+    integration: 100
+    e2e: 100
+  techDebt: []
+  quirks:
+    - "The app has no config/ folder, so Laravel uses its framework defaults"
+    - "A developer adds a version by creating app/Versions/VN/routes.php and a controller, with no other edit"
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "src/php-laravel-versions/docs"
+
+metadata:
+  createdAt: "2026-12-10T13:12:52Z"
+  updatedAt: "2026-12-10T13:21:54Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"

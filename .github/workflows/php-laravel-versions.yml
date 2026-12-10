@@ -1,0 +1,58 @@
+name: php-laravel-versions
+
+on:
+  pull_request:
+    branches: [ main, master ]
+    types: [ opened, synchronize, reopened ]
+    paths:
+      - 'src/php-laravel-versions/**'
+      - '.github/workflows/php-laravel-versions.yml'
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/php-laravel-versions/**'
+      - '.github/workflows/php-laravel-versions.yml'
+
+# The job reads the repo and nothing more.
+permissions:
+  contents: read
+
+concurrency:
+  group: php-laravel-versions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: src/php-laravel-versions
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP and Composer
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.3'
+          coverage: pcov
+          tools: composer:v2
+
+      - name: Validate composer.json
+        run: composer validate --strict
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Scan for known vulnerabilities
+        run: composer audit
+
+      - name: Run the tests with coverage
+        run: vendor/bin/phpunit --coverage-clover=coverage.xml --coverage-text
+
+      - name: Enforce the 90% line coverage gate
+        run: |
+          php -r '$x = simplexml_load_file("coverage.xml"); if ($x === false) { fwrite(STDERR, "cannot parse coverage.xml\n"); exit(1); } $m = $x->project->metrics; $s = (int) $m["statements"]; $c = (int) $m["coveredstatements"]; if ($s === 0) { fwrite(STDERR, "coverage.xml reports zero statements\n"); exit(1); } $p = 100.0 * $c / $s; printf("Line coverage: %.2f%% (%d/%d)\n", $p, $c, $s); if ($p < 90.0) { fwrite(STDERR, "Coverage is below 90.0%\n"); exit(1); } exit(0);'

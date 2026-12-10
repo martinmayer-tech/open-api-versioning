@@ -2,7 +2,7 @@
 
 ## System Summary
 
-The repository holds prototypes that show parallel major API versions in one codebase. Three prototypes exist: a FastAPI app, a NestJS app and a Go binary. Each serves the users contract in v1 and v2 and runs on a local host.
+The repository holds prototypes that show parallel major API versions in one codebase. Four prototypes exist: a FastAPI app, a NestJS app, a Go binary, and a Laravel app. Each serves the users contract in v1 and v2 and runs on a local host.
 
 ## Components
 
@@ -11,6 +11,7 @@ The repository holds prototypes that show parallel major API versions in one cod
 | python-fastapi-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | typescript-nestjs-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | go-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
+| php-laravel-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 
 ## Communication Patterns
 
@@ -31,6 +32,11 @@ flowchart LR
     GA -->|/api/v2| GV2[versions/v2]
     GV1 -->|users.Service| GS[SeedStore]
     GV2 -->|users.Service| GS
+    C4[API client] -->|HTTP| PA[Laravel app]
+    PA -->|/api/v1| PV1[Versions/V1]
+    PA -->|/api/v2| PV2[Versions/V2]
+    PV1 -->|UserService| PS[SeedUserService]
+    PV2 -->|UserService| PS
 ```
 
 ## Data Ownership
@@ -40,6 +46,7 @@ flowchart LR
 | In-memory user seed (2 users) | python-fastapi-versions | none |
 | In-memory user seed (2 users) | typescript-nestjs-versions | none |
 | In-memory user seed (2 users) | go-versions | none |
+| In-memory user seed (2 users) | php-laravel-versions | none |
 
 ## External Dependencies
 
@@ -48,6 +55,7 @@ flowchart LR
 | `fastapi`, `uvicorn` | PyPI | python-fastapi-versions |
 | `@nestjs/*`, `rxjs` | npm | typescript-nestjs-versions |
 | Go standard library | toolchain | go-versions |
+| `laravel/framework` | Packagist | php-laravel-versions |
 
 ## Key Architectural Decisions
 
@@ -59,3 +67,5 @@ flowchart LR
 - ADR-0007: The NestJS component owns its own in-memory user seed.
 - ADR-0008 (accepted): Each `internal/versions/vN` package registers a factory in `init()`. `go generate` writes the blank imports.
 - ADR-0009 (accepted): The Go component owns its own in-memory user seed.
+- ADR-0010 (accepted): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The container binds one `UserService`.
+- ADR-0011 (accepted): The Laravel component owns its own in-memory user seed.

@@ -1,0 +1,110 @@
+openapi: 3.1.0
+info:
+  title: Users API (Laravel versions prototype)
+  version: 0.4.0
+  description: Two major versions of one users contract, served side by side.
+paths:
+  /api/v1/users/{id}:
+    get:
+      operationId: getUserV1
+      summary: Read a user in the v1 shape.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: The user in the v1 shape.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserV1'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+  /api/v2/users/{id}:
+    get:
+      operationId: getUserV2
+      summary: Read a user in the v2 shape.
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: The user in the v2 shape.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserV2'
+        '404':
+          $ref: '#/components/responses/UserNotFound'
+        '400':
+          $ref: '#/components/responses/InvalidId'
+components:
+  parameters:
+    UserId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+  responses:
+    UserNotFound:
+      description: No user has this id.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: USER_NOT_FOUND
+              message: No user has id 9.
+    InvalidId:
+      description: The id is not an integer.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            error:
+              code: INVALID_ID
+              message: The id "abc" is not an integer.
+  schemas:
+    UserV1:
+      type: object
+      additionalProperties: false
+      required: [id, name]
+      properties:
+        id:
+          type: integer
+          examples: [1]
+        name:
+          type: string
+          examples: [Ada Lovelace]
+    UserV2:
+      type: object
+      additionalProperties: false
+      required: [id, givenName, familyName]
+      properties:
+        id:
+          type: integer
+          examples: [1]
+        givenName:
+          type: string
+          examples: [Ada]
+        familyName:
+          type: string
+          examples: [Lovelace]
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              examples: [USER_NOT_FOUND]
+            message:
+              type: string

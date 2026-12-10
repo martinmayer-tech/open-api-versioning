@@ -7,3 +7,4 @@
 | [python-fastapi-versions](../src/python-fastapi-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one FastAPI app | active |
 | [typescript-nestjs-versions](../src/typescript-nestjs-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one NestJS app | active |
 | [go-versions](../src/go-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Go binary | active |
+| [php-laravel-versions](../src/php-laravel-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Laravel app | active |
