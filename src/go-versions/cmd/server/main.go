@@ -5,6 +5,7 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 
 	"goversions/internal/app"
 	"goversions/internal/users"
@@ -16,5 +17,10 @@ func main() {
 		addr = "127.0.0.1:8080"
 	}
 	log.Printf("listening on %s", addr)
-	log.Fatal(http.ListenAndServe(addr, app.New(users.NewSeedStore())))
+	srv := &http.Server{
+		Addr:              addr,
+		Handler:           app.New(users.NewSeedStore()),
+		ReadHeaderTimeout: 5 * time.Second,
+	}
+	log.Fatal(srv.ListenAndServe())
 }
