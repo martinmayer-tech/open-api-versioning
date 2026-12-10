@@ -1,7 +1,7 @@
 ---
 title: "ADR 0008: Go version packages register themselves in init()"
 summary: "Each internal/versions/vN package registers a factory in init(), go generate writes the blank imports, and app.New passes one users.Service to each factory."
-status: "proposed"
+status: "accepted"
 component: "go-versions"
 version: "0.3.0"
 ---

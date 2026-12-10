@@ -1,7 +1,7 @@
 ---
 title: "ADR 0009: In-memory user seed owned by the Go prototype"
 summary: "The go-versions component owns its two-user in-memory seed, and no other component reads it."
-status: "proposed"
+status: "accepted"
 component: "go-versions"
 version: "0.3.0"
 ---
