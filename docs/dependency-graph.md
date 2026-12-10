@@ -6,9 +6,10 @@
 flowchart LR
     A[python-fastapi-versions]
     B[typescript-nestjs-versions]
+    C[go-versions]
 ```
 
 ## Notes
 
-- Neither component depends on another component.
-- Library dependencies are in `src/python-fastapi-versions/docs/dependencies.md` and `src/typescript-nestjs-versions/docs/dependencies.md`.
+- No component depends on another component.
+- Library dependencies are in `src/python-fastapi-versions/docs/dependencies.md`, `src/typescript-nestjs-versions/docs/dependencies.md`, and `src/go-versions/docs/dependencies.md`.

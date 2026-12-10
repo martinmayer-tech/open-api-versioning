@@ -1,0 +1,94 @@
+# RAVINTIO Component Manifest
+id: "go-versions"
+name: "Go Versions Prototype"
+feature: "0000003-go-versions"
+version: "0.3.0"
+status: "active"
+type: "microservice"
+domain: "api-versioning"
+summary: "Serves the users contract in v1 and v2 from one Go binary, with each version package registering itself in init()."
+systemContext: "The third of seven language prototypes. Each shows parallel major API versions in one codebase."
+
+purpose:
+  notResponsibleFor:
+    - "Authentication, rate limiting, or any write to user data"
+
+responsibilities:
+  - "Serve GET /api/v1/users/{id} and GET /api/v2/users/{id}"
+  - "Register each internal/versions/vN package through versions.Register in init()"
+  - "Pass one shared users.Service to every version factory"
+
+exceptions:
+  - "No version package imports another version package"
+
+stack:
+  language: "go 1.27"
+  runtime: "go"
+  framework: "net/http"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "go test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "src/go-versions/docs/openapi-spec.yaml"
+  inputs:
+    - name: "GET /api/v1/users/{id}"
+      type: "http"
+      description: "Reads a user in the v1 shape"
+    - name: "GET /api/v2/users/{id}"
+      type: "http"
+      description: "Reads a user in the v2 shape"
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "semver-major"
+
+data:
+  ownsData: true
+  dataContract: "src/go-versions/docs/data-contract.md"
+  tables: []
+  schemaVersion: "0.1.0"
+  migrationPath: "src/go-versions/docs/migrations/"
+
+scope:
+  inScope:
+    - "Two read endpoints, init() self-registration, a generated import list, and one injected service interface"
+  outOfScope:
+    - "Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI"
+  deferred:
+    - "Deprecation and Sunset headers"
+
+risk:
+  level: "low"
+  items:
+    - "A stale all_gen.go hides a new version"
+
+quality:
+  testCoverage:
+    unit: 100
+    integration: 100
+    e2e: 100
+  techDebt: []
+  quirks:
+    - "A developer runs go generate after adding a version package"
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "src/go-versions/docs"
+
+metadata:
+  createdAt: "2026-12-10T12:56:04Z"
+  updatedAt: "2026-12-10T13:00:21Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"

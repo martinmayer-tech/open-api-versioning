@@ -2,7 +2,7 @@
 
 ## System Summary
 
-The repository holds prototypes that show parallel major API versions in one codebase. Two prototypes exist: a FastAPI app and a NestJS app. Each serves the users contract in v1 and v2 and runs on a local host.
+The repository holds prototypes that show parallel major API versions in one codebase. Three prototypes exist: a FastAPI app, a NestJS app and a Go binary. Each serves the users contract in v1 and v2 and runs on a local host.
 
 ## Components
 
@@ -10,6 +10,7 @@ The repository holds prototypes that show parallel major API versions in one cod
 |-----------|------|---------|--------|
 | python-fastapi-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | typescript-nestjs-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
+| go-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 
 ## Communication Patterns
 
@@ -25,6 +26,11 @@ flowchart LR
     N -->|/api/v2| NV2[v2 VersionModule]
     NV1 -->|constructor| NS[UserService]
     NV2 -->|constructor| NS
+    C3[API client] -->|HTTP| GA[app.New]
+    GA -->|/api/v1| GV1[versions/v1]
+    GA -->|/api/v2| GV2[versions/v2]
+    GV1 -->|users.Service| GS[SeedStore]
+    GV2 -->|users.Service| GS
 ```
 
 ## Data Ownership
@@ -33,6 +39,7 @@ flowchart LR
 |------------|-------|-----------|
 | In-memory user seed (2 users) | python-fastapi-versions | none |
 | In-memory user seed (2 users) | typescript-nestjs-versions | none |
+| In-memory user seed (2 users) | go-versions | none |
 
 ## External Dependencies
 
@@ -40,6 +47,7 @@ flowchart LR
 |-----------|------|----------------------|
 | `fastapi`, `uvicorn` | PyPI | python-fastapi-versions |
 | `@nestjs/*`, `rxjs` | npm | typescript-nestjs-versions |
+| Go standard library | toolchain | go-versions |
 
 ## Key Architectural Decisions
 
@@ -49,3 +57,5 @@ flowchart LR
 - ADR-0005: Tests use `httpx2` in place of `httpx`.
 - ADR-0006: `AppModule.register()` imports each `src/versions/vN` module by folder convention. `UsersCoreModule` exports one shared `UserService`.
 - ADR-0007: The NestJS component owns its own in-memory user seed.
+- ADR-0008 (accepted): Each `internal/versions/vN` package registers a factory in `init()`. `go generate` writes the blank imports.
+- ADR-0009 (accepted): The Go component owns its own in-memory user seed.

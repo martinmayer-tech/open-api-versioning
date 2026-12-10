@@ -1,0 +1,73 @@
+name: go-versions
+
+on:
+  pull_request:
+    branches: [ main, master ]
+    types: [ opened, synchronize, reopened ]
+    paths:
+      - 'src/go-versions/**'
+      - '.github/workflows/go-versions.yml'
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/go-versions/**'
+      - '.github/workflows/go-versions.yml'
+
+# The job reads the repo and nothing more.
+permissions:
+  contents: read
+
+concurrency:
+  group: go-versions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: src/go-versions
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: src/go-versions/go.mod
+          cache: false
+
+      - name: Check formatting
+        run: |
+          out="$(gofmt -l .)"
+          if [ -n "$out" ]; then
+            echo "Files need gofmt:"
+            echo "$out"
+            exit 1
+          fi
+
+      - name: Vet the code
+        run: go vet ./...
+
+      - name: Check generated files are current
+        run: |
+          go generate ./...
+          git diff --exit-code -- internal/versions/all/all_gen.go
+
+      - name: Run the tests with the race detector and coverage
+        run: go test -race -coverpkg=./internal/... -coverprofile=cover.out ./...
+
+      - name: Enforce the 90% coverage gate
+        run: |
+          total="$(go tool cover -func=cover.out | tail -1 | awk '{print $NF}' | tr -d '%')"
+          echo "Total coverage: ${total}%"
+          awk -v t="$total" 'BEGIN { exit !(t + 0 >= 90.0) }' || {
+            echo "Coverage ${total}% is below 90.0%"
+            exit 1
+          }
+
+      - name: Scan for known vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
