@@ -13,3 +13,12 @@ test("req-001-read-ranges: the boot template holds the read-range rule", () => {
   assert.match(line, /`grep -n`/);
   assert.match(line, /`sed/);
 });
+
+// 0000081 REQ-003: the boot names literal git add paths and the zsh word split (ADR-0067).
+test("req-003-shell-rules: the boot template names the two shell rules", () => {
+  const line = boot.split("\n").find((l) => l.includes("**Shell:**"));
+  assert.ok(line, "the boot has a Shell directive");
+  assert.match(line, /`git add`.*literal/);
+  assert.match(line, /zsh/);
+  assert.match(line, /\$VAR/);
+});

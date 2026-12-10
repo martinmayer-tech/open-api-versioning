@@ -263,3 +263,20 @@ test("req-001-until-flag: without --until a response at the latest End stays und
   assert.equal(out.phases.find((phase) => phase.phase === "post-merge"), undefined, r.stdout);
   assert.equal(out.phases.find((phase) => phase.phase === "between phases")?.responses, 1, r.stdout);
 });
+
+// 0000084 REQ-001: --until now reads the clock (ADR-0070).
+test("req-001-until-now: --until now counts a response after the latest End under post-merge", (t) => {
+  const p = project(t, { log: UNTIL_LOG, transcripts: UNTIL_TRANSCRIPTS });
+  const r = meter(p.dir, [p.log, "--transcripts", p.transcripts, "--until", "now", "--json"]);
+  assert.equal(r.status, 0, r.stderr);
+  const row = JSON.parse(r.stdout).phases.find((phase) => phase.phase === "post-merge");
+  assert.ok(row, r.stdout);
+  assert.equal(row.responses, 1);
+});
+
+test("req-001-until-now: --until soon exits 2 with one stderr line", (t) => {
+  const p = project(t, { log: UNTIL_LOG, transcripts: UNTIL_TRANSCRIPTS });
+  const r = meter(p.dir, [p.log, "--transcripts", p.transcripts, "--until", "soon"]);
+  assert.equal(r.status, 2);
+  assert.equal(r.stderr.trim().split("\n").length, 1);
+});

@@ -46,7 +46,7 @@ Perform in order, before the self-check begins:
     - Discard deletes the branch locally and on `origin`. Run `node scripts/park.mjs discard {branch} --confirmed`, then delete the parked entry folder with a build-log note, as for any discard.
     - Pickup never merges a pull request, never commits to `main`, and never force-pushes.
 
-12. <!-- rule: p0-start-discovery-md --> **Write `discovery.md`** (Hard Limit 12): copy `ravintio-north-star/templates/discovery.template.md` to `plan/current/discovery.md` and populate it with the findings from steps 2 to 11 plus a `ravintio-north-star/skills-inbox/` scan. Commit it on its own before the self-check begins. A section whose signal could not be read says so plainly: the self-check proceeds on the rest, never a hard block.
+12. <!-- rule: p0-start-discovery-md --> **Write `discovery.md`** (Hard Limit 12): copy `ravintio-north-star/templates/discovery.template.md` to `plan/current/discovery.md` and populate it with the findings from steps 2 to 11 plus a `ravintio-north-star/skills-inbox/` scan. Commit it on its own before the self-check begins. A section whose signal could not be read says so plainly: the self-check proceeds on the rest, never a hard block. If `run-start.mjs` prints a `Like run:` line, run its `Draft:` command first (ADR-0062). Then fix each `Review:` line and each fact that differs from this run.
 
 13. <!-- rule: p0-start-version-bump --> **Set the version bump**. A feature run defaults to a minor bump (x.Y.0). A breaking change is major. **Never downgrade**: the version is never lower than the last known one. Record the version in `design.md` and the build log.
 

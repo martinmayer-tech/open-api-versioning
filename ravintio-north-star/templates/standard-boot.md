@@ -18,10 +18,11 @@ At session start, load the `ravintio-north-star` skill. It reads the north star 
 
 ## Operational Directives
 
-- **Be succinct:** Minimal markdown prose.
+- **Be succinct:** Minimal markdown.
 - **Read ranges:** Find the line with `grep -n`, then read a range around it, never the whole file. To copy a file, pipe it through `sed` into the new file unread.
 - **Commit messages and PR descriptions:** Never add `Co-Authored-By`, `Generated with [Claude Code]`, `Claude-Session:`, or any AI attribution. The `commit-msg` hook is **blocking**: it rejects AI attribution, affirmatory language, and >72-char subjects. Follow `ravintio-north-star/standards/commit-standards.md`.
-- **Do not invent APIs:** Only call endpoints that explicitly exist in the provided OpenAPI interfaces.
+- **Do not invent APIs:** Only call endpoints that exist in the OpenAPI interfaces.
+- **Shell:** Write each `git add` path as a literal. In zsh an unquoted `$VAR` does not split, so pass lists as arguments.
 
 ## Hook Enforcement
 
@@ -44,7 +45,7 @@ Begin every reply in an active run with the time and a prefix. Use the form `hh:
 | `P3 Validate:` | Validate and accept |
 | `P4 Ship:` | Ship |
 
-Use `Supervise:` for out-of-phase work. Examples are roadmap upkeep, the merge between features, and answering questions outside a run. It takes the same status form, as in `Supervise: Complete: {one-liner}`.
+Use `Supervise:` for out-of-phase work. Examples are roadmap upkeep and the merge between features. It takes the same status form, as in `Supervise: Complete: {one-liner}`.
 
 **Reporting rule.** A reply reports results, deviations, failures, and decisions the human must make. A reply never states that the agent followed a standing rule. The exception is a rule that blocked an action or a rule the agent departed from.
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Reports a run's input tokens per build-log phase (0000043 ADR-0036).
 //
-// Usage: node token-meter.mjs <build-log> [--transcripts <dir>] [--until <time>] [--json]
+// Usage: node token-meter.mjs <build-log> [--transcripts <dir>] [--until <time|now>] [--json]
 //
 // The script reads the Pipeline start and each phase Start and End from the build log.
 // An End of "pending" reads as now. The run window runs from the Pipeline start to the
-// latest End. --until moves the window end to that time (ADR-0056). It reads every *.jsonl
+// latest End. --until moves the window end to that time (ADR-0056), and --until now to the clock. It reads every *.jsonl
 // file in the transcript folder and in each {session}/subagents/ folder. It counts each
 // assistant response once by message id and skips responses outside the window. A response
 // inside the window but outside every phase block counts under "between phases". A response
@@ -22,7 +22,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const USAGE = 'usage: token-meter.mjs <build-log> [--transcripts <dir>] [--until <time>] [--json]';
+const USAGE = 'usage: token-meter.mjs <build-log> [--transcripts <dir>] [--until <time|now>] [--json]';
 
 function refuse(message) {
   process.stderr.write(`token-meter: ${message}\n`);
@@ -43,7 +43,8 @@ function parseArgs(args) {
   if (untilFlag > 0) {
     const value = args[untilFlag + 1];
     if (!value || value.startsWith('--')) refuse('--until needs a time');
-    until = Date.parse(value);
+    // now reads the clock, so no one types a time (0000084, ADR-0070).
+    until = value === 'now' ? Date.now() : Date.parse(value);
     if (Number.isNaN(until)) refuse('--until is not a time');
   }
   return { log, folder, json: args.includes('--json'), until };

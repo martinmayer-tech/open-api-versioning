@@ -55,6 +55,9 @@ Always test the happy path for every acceptance criterion, error cases, boundary
 <!-- rule: tests-no-head-diff -->
 A test never compares the working tree with `HEAD` or another moving ref. After someone commits the work, the diff is empty and the test passes with no check. Diff against a fixed base commit, or plant a fixture in a scratch repo and diff that. `test-0000550-req-002-no-head-diffs.sh` fails any suite that runs `git diff` against `HEAD`, `HEAD~n`, `HEAD^`, `@`, `ORIG_HEAD`, or `FETCH_HEAD`.
 
+<!-- rule: tests-source-repo-only -->
+A pack test that reads a file outside the pack folder passes `SOURCE_ONLY` from `tests/helpers.mjs` as its options. Such files include `docs/`, `product.yml`, and the workflow copy. The test then skips in a repo that imports the pack. `consumer-suite.test.mjs` runs the pack suite in a scratch consumer repo and fails on a test that lacks the skip (ADR-0064).
+
 ---
 
 ## 4. Test Data
