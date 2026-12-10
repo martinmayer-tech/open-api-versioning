@@ -3,12 +3,23 @@ package v1
 
 import (
 	"net/http"
+	"time"
 
 	"goversions/internal/users"
 	"goversions/internal/versions"
 )
 
-func init() { versions.Register("v1", New) }
+// Retirement holds the v1 dates from ADR-0021: deprecated on 2026-12-01,
+// retiring at the end of 2027-06-30.
+var Retirement = versions.Retirement{
+	DeprecatedAt: time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC),
+	SunsetAt:     time.Date(2027, 6, 30, 23, 59, 59, 0, time.UTC),
+}
+
+func init() {
+	versions.Register("v1", New)
+	versions.Retire("v1", Retirement)
+}
 
 type userV1 struct {
 	ID   int    `json:"id"`

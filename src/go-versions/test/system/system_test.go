@@ -63,6 +63,26 @@ func TestContractOverTCP(t *testing.T) {
 	}
 }
 
+// Covers 0000012 REQ-001 over TCP.
+func TestRetirementHeadersOverTCP(t *testing.T) {
+	base := start(t)
+	for _, path := range []string{"/api/v1/users/1", "/api/v1/users/999", "/api/v2/users/1"} {
+		res, err := http.Get(base + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, _ = io.Copy(io.Discard, res.Body)
+		res.Body.Close()
+		want := ""
+		if path[5:7] == "v1" {
+			want = "@1796083200"
+		}
+		if got := res.Header.Get("Deprecation"); got != want {
+			t.Errorf("GET %s Deprecation = %q; want %q", path, got, want)
+		}
+	}
+}
+
 // Covers REQ-002 AC-1.
 func TestV2BodyHoldsOnlyThreeFields(t *testing.T) {
 	_, body := fetch(t, start(t)+"/api/v2/users/1")
