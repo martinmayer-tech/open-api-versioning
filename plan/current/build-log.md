@@ -95,3 +95,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T20:44:18Z)
 - Tests run: REQ-002: tests/unit/test_launcher.py, tests/system/test_launcher_process.py (2026-12-10T20:44:18Z)
 - Done: U2 (code, inline, none, 2026-12-10T20:44:18Z)
+- RED: U3 (2026-12-10T20:44:29Z)
+- GREEN: U3 (2026-12-10T20:45:37Z)
+- Tests run: REQ-003: tests/unit/test_supply_chain.py, plus fresh hashed installs on Python 3.12 and 3.13 with 87 passed each (2026-12-10T20:45:37Z)
+- Done: U3 (code, inline, none, 2026-12-10T20:45:37Z)
