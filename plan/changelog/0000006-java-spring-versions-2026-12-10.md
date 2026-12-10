@@ -2,7 +2,7 @@
 
 **Feature:** Java Spring Boot prototype
 **Version:** 0.6.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#7](https://github.com/martinmayer-tech/open-api-versioning/pull/7). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
