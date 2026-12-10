@@ -6,6 +6,7 @@
 - File-convention versioning through a build script that finds each `src/versions/vN.rs` file.
 - One `UserService` trait object that `AppState` passes to every version handler.
 - A CI workflow with two jobs. The test job checks format, runs the linter, and runs the tests with a coverage gate. The scan job checks the dependencies for known vulnerabilities.
+- `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
 
 ## Out of scope
 
@@ -15,4 +16,4 @@
 
 ## Deferred
 
-- `Deprecation` and `Sunset` headers. See the backlog entry `plan/backlog/0000008-version-sunset-headers/entry.md`.
+- None.

@@ -12,19 +12,22 @@ build/discover.rs        the file convention, shared by build.rs and the convent
 src/
   lib.rs                 exports the modules and the app builder
   main.rs                binds 127.0.0.1:8080, or the address in ADDR
-  app.rs                 ApiVersion, AppState, app, build_app, DEFAULT_ADDR, listen_addr, and serve
+  app.rs                 ApiVersion, AppState, app, build_app, with_retirements, DEFAULT_ADDR, listen_addr, and serve
+  retirement.rs          Retirement, the deprecation and sunset times
   users/mod.rs           User, UserService, SeedUserService, parse_user_id, ErrorBody, respond
   users/tests.rs         unit tests for the seed, the id parser, and the error bodies
-  versions/mod.rs        includes the generated module list and all()
-  versions/v1.rs         Version and UserV1 for /api/v1
+  versions/mod.rs        includes the generated module list, all(), and retirements()
+  versions/v1.rs         Version, its RETIREMENT, and UserV1 for /api/v1
   versions/v2.rs         Version and UserV2 for /api/v2
 tests/
   common/mod.rs          calls the app in process
   v1.rs, v2.rs           per-version contract
   convention.rs          discovery rule, unknown versions, and one service swap
+  retirement.rs          Retirement header formats
+  retirement_headers.rs  retirement headers on each response
   live_server.rs         real HTTP calls and the p95 latency check
 docs/                    component docs and openapi-spec.yaml
-Cargo.toml               axum, tokio, serde, and serde_json on edition 2024
+Cargo.toml               axum, httpdate, tokio, serde, and serde_json on edition 2024
 ```
 
 ## How versioning works
@@ -38,6 +41,10 @@ Each version file holds a `pub struct Version` that implements the `ApiVersion` 
 One `AppState` value holds an `Arc<dyn UserService>`. axum passes it to each version handler as state. The binary builds it from `SeedUserService`. A test passes a fake service to `app()`.
 
 axum matches the literal path segment, so the app has no version aliases. `/api/v01` and `/api/V1` return 404.
+
+## How version retirement works
+
+To retire a version, set `const RETIREMENT: Option<Retirement>` on the `Version` type in its file. `Retirement::new` takes the deprecation and sunset times as Unix seconds. A sunset that does not follow the deprecation fails the build. `build.rs` writes `versions::retirements()`, which lists each version's constant. The `with_retirements` middleware wraps the whole router. After the router answers, it sets `Deprecation` and `Sunset` on each response whose path starts with a retiring `/api/vN/`. Error responses carry them too. The app keeps serving the version after the sunset. `src/versions/v1.rs` declares v1's dates (ADR-0021, ADR-0028).
 
 ## Install
 

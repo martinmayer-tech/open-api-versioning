@@ -263,10 +263,11 @@ dependencies = [
 
 [[package]]
 name = "rust-axum-versions"
-version = "0.7.0"
+version = "0.8.0"
 dependencies = [
  "axum",
  "http-body-util",
+ "httpdate",
  "serde",
  "serde_json",
  "tokio",

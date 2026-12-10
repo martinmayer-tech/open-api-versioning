@@ -34,6 +34,43 @@ async fn http_get(addr: SocketAddr, path: &str) -> (u16, Value) {
     (status, body)
 }
 
+/// Sends one HTTP/1.1 GET and returns the lower-case header block.
+async fn http_head_block(addr: SocketAddr, path: &str) -> String {
+    let mut stream = TcpStream::connect(addr).await.unwrap();
+    let request = format!("GET {path} HTTP/1.1\r\nHost: {addr}\r\nConnection: close\r\n\r\n");
+    stream.write_all(request.as_bytes()).await.unwrap();
+    let mut raw = String::new();
+    stream.read_to_string(&mut raw).await.unwrap();
+    raw.split_once("\r\n\r\n")
+        .expect("a header block")
+        .0
+        .to_lowercase()
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn retirement_headers_reach_the_client() {
+    // Covers REQ-001 AC-1 to AC-3 over TCP.
+    let addr = start().await;
+    for path in [
+        "/api/v1/users/1",
+        "/api/v1/users/999",
+        "/api/v1/users/abc",
+        "/api/v1/nothing",
+    ] {
+        let head = http_head_block(addr, path).await;
+        assert!(head.contains("\r\ndeprecation: @1796083200"), "{path}");
+        assert!(
+            head.contains("\r\nsunset: wed, 30 jun 2027 23:59:59 gmt"),
+            "{path}"
+        );
+    }
+    for path in ["/api/v2/users/1", "/api/v9/users/1"] {
+        let head = http_head_block(addr, path).await;
+        assert!(!head.contains("deprecation:"), "{path}");
+        assert!(!head.contains("sunset:"), "{path}");
+    }
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn contract_holds_over_real_http() {
     let addr = start().await;

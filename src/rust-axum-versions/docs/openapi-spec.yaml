@@ -1,27 +1,51 @@
 openapi: 3.1.0
 info:
   title: Users API (Rust axum versions prototype)
-  version: 0.7.0
+  version: 0.8.0
   description: Two major versions of one users contract, served side by side.
 paths:
   /api/v1/users/{id}:
     get:
       operationId: getUserV1
       summary: Read a user in the v1 shape.
+      deprecated: true
       security: []
       parameters:
         - $ref: '#/components/parameters/UserId'
       responses:
         '200':
           description: The user in the v1 shape.
+          headers:
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/UserV1'
         '404':
-          $ref: '#/components/responses/UserNotFound'
+          description: No user has this id.
+          headers:
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
         '400':
-          $ref: '#/components/responses/InvalidId'
+          description: The id is not an integer.
+          headers:
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /api/v2/users/{id}:
     get:
       operationId: getUserV2
@@ -41,6 +65,17 @@ paths:
         '400':
           $ref: '#/components/responses/InvalidId'
 components:
+  headers:
+    Deprecation:
+      description: The time v1 became deprecated, in RFC 9745 form. Every v1 response carries it, errors included.
+      schema:
+        type: string
+        const: '@1796083200'
+    Sunset:
+      description: The time after which v1 may stop responding, in RFC 8594 form. Every v1 response carries it, errors included. The app does not enforce the sunset and keeps serving v1.
+      schema:
+        type: string
+        const: Wed, 30 Jun 2027 23:59:59 GMT
   parameters:
     UserId:
       name: id

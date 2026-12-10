@@ -8,12 +8,15 @@ use axum::{
 };
 use serde::Serialize;
 
-use crate::{ApiVersion, AppState, users};
+use crate::{ApiVersion, AppState, Retirement, users};
 
 /// `build.rs` finds this type by the file name `v1.rs`.
 pub struct Version;
 
 impl ApiVersion for Version {
+    /// Deprecated 2026-12-01T00:00:00Z, sunset 2027-06-30T23:59:59Z (ADR-0021).
+    const RETIREMENT: Option<Retirement> = Some(Retirement::new(1_796_083_200, 1_814_399_999));
+
     fn routes() -> Router<AppState> {
         Router::new().route("/users/{id}", get(get_user))
     }

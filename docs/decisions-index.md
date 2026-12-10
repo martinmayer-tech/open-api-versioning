@@ -31,6 +31,7 @@
 | [ADR-0025](adr/0025-laravel-retirement-middleware.md) | Laravel retirement middleware | accepted |
 | [ADR-0026](adr/0026-aspnet-retirement-middleware.md) | ASP.NET retirement middleware | accepted |
 | [ADR-0027](adr/0027-spring-retirement-filter.md) | Spring retirement filter | accepted |
+| [ADR-0028](adr/0028-axum-retirement-constant.md) | axum retirement constant | accepted |
 
 ## Status key
 
