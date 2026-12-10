@@ -96,3 +96,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, inline, none, 2026-12-10T19:29:58Z)
 - Deviation: the v1 and v2 header tests live in tests/Feature/RetirementTest.php, not V1Test.php and V2Test.php. One data provider covers every v1 status (2026-12-10T19:29:58Z)
 - Tests run: REQ-001 REQ-002: tests/Feature/RetirementTest.php, tests/System/LiveServerTest.php, component suite 41 passed, coverage 100% (2026-12-10T19:29:58Z)
+- RED: U3 (2026-12-10T19:30:24Z)
+- GREEN: U3 (2026-12-10T19:30:25Z)
+- Done: U3 (content, inline, none, 2026-12-10T19:30:25Z)
