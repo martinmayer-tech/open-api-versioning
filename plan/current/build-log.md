@@ -100,3 +100,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-10T21:11:15Z)
 - Tests run: REQ-003: test/system/ci_test.go passed (2026-12-10T21:11:15Z)
 - Done: U3 (code, inline, none, 2026-12-10T21:11:15Z)
+- RED: U4 (2026-12-10T21:11:27Z)
+- GREEN: U4 (2026-12-10T21:11:59Z)
+- Docs: docs-check check ok, prose-check ok on 10 changed docs. The ship check waits on the decisions-index row, which lands at ship (2026-12-10T21:11:59Z)
+- Done: U4 (content, inline, none, 2026-12-10T21:11:59Z)
