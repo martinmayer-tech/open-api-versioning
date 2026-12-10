@@ -76,9 +76,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T18:57:36Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T19:00:11Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `155` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -98,3 +98,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-10T18:59:19Z)
 - Done: U3 (docs, inline, none, 2026-12-10T18:59:20Z)
 - Deviation: U3 ran inline after U2, not beside it. The docs change was small, so a subagent cost more than it saved (2026-12-10T18:59:20Z)
+- Tests run: full suite: 216 passed, 0 failed (pytest 40, jest 28, go 23, phpunit 27, dotnet 36, java 38, rust 24) (2026-12-10T19:00:11Z)
+- Complete: P2 (2026-12-10T19:00:11Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:00:11Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
