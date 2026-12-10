@@ -8,11 +8,15 @@ An ASP.NET Core 10 prototype that serves two major API versions of one users con
 
 ```text
 Api/
-  AppSetup.cs                  registers IUserService and the versioning convention
+  AppSetup.cs                  registers IUserService, the versioning convention, and the retirement headers
   Program.cs                   entry point
   Users/                       User, IUserService, SeedUserService, UserId, UserResponder, ErrorBody
   Versions/
-    V1/                        UsersController and UserV1 for /api/v1
+    Retirement.cs              deprecation and sunset times
+    IVersionRetirement.cs      marks a version namespace as retiring
+    RetiringVersions.cs        finds each retiring version
+    RetirementHeaders.cs       middleware for the retirement headers
+    V1/                        UsersController, UserV1, and VersionRetirement for /api/v1
     V2/                        UsersController and UserV2 for /api/v2
   Api.csproj
 Api.Tests/
@@ -32,6 +36,10 @@ global.json                    SDK line and Microsoft.Testing.Platform
 `AppSetup` adds `Asp.Versioning.Mvc` with `UrlSegmentApiVersionReader` and `VersionByNamespaceConvention`. Each controller declares the route template `api/v{version:apiVersion}/users`. The convention reads the version from the `VN` segment of the controller namespace. `AppSetup` registers `SeedUserService` for `IUserService` as a singleton. Each controller takes `IUserService` by constructor injection. A test can swap it with `ConfigureTestServices`.
 
 The version parser also reads `v1.0`, `v01`, and `V1` as version 1 (ADR-0012).
+
+## How version retirement works
+
+To retire a version, add a class that implements `IVersionRetirement` to its `Api.Versions.VN` namespace. The class returns a `Retirement` that holds the deprecation and sunset times. `RetiringVersions` finds each such class in the application parts by its namespace. The `RetirementHeaders` middleware parses the version segment of each `/api/` path. For a retiring version, it sets `Deprecation` and `Sunset` before the endpoint runs, so error responses keep them. The app keeps serving the version after the sunset. `Api/Versions/V1/VersionRetirement.cs` declares v1's dates (ADR-0021, ADR-0026).
 
 ## Install
 
