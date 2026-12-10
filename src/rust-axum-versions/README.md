@@ -44,7 +44,7 @@ axum matches the literal path segment, so the app has no version aliases. `/api/
 
 ## How version retirement works
 
-To retire a version, set `const RETIREMENT: Option<Retirement>` on the `Version` type in its file. `Retirement::new` takes the deprecation and sunset times as Unix seconds. A sunset that does not follow the deprecation fails the build. `build.rs` writes `versions::retirements()`, which lists each version's constant. The `with_retirements` middleware wraps the whole router. It sets `Deprecation` and `Sunset` on every response under a retiring version's `/api/vN/` path, error responses included. The app keeps serving the version after the sunset. `src/versions/v1.rs` declares v1's dates (ADR-0021, ADR-0028).
+To retire a version, set `const RETIREMENT: Option<Retirement>` on the `Version` type in its file. `Retirement::new` takes the deprecation and sunset times as Unix seconds. A sunset that does not follow the deprecation fails the build. `build.rs` writes `versions::retirements()`, which lists each version's constant. The `with_retirements` middleware wraps the whole router. After the router answers, it sets `Deprecation` and `Sunset` on each response whose path starts with a retiring `/api/vN/`. Error responses carry them too. The app keeps serving the version after the sunset. `src/versions/v1.rs` declares v1's dates (ADR-0021, ADR-0028).
 
 ## Install
 

@@ -21,14 +21,14 @@ ADR-0021 sets the header values for every prototype. `build.rs` finds each `src/
 
 - `Retirement` holds both times as Unix seconds. Its `const fn new` refuses a sunset that does not follow the deprecation, so a bad declaration fails the build.
 - `ApiVersion` gains `const RETIREMENT: Option<Retirement> = None`. A version file sets it on its `Version` type. `build.rs` writes `retirements()`, which lists each version's constant.
-- `with_retirements` wraps the whole router in one `axum::middleware::from_fn` layer. If the path starts with `/api/vN/` for a retiring N, the layer sets both headers on the response.
+- `with_retirements` wraps the whole router in one `axum::middleware::from_fn` layer. If the raw path starts with `/api/vN/` for a retiring N, the layer adds both headers after the inner router answers.
 - The `Sunset` value comes from `httpdate::fmt_http_date`. `httpdate` 1.0.3 already sits in `Cargo.lock` through `hyper`, so the lock gains no crate.
 
 ## Alternatives Considered
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
-| A layer on each nested version router | Lives beside the version | Misses the outer fallback for an unmapped v1 path | Misses error responses |
+| A layer on each nested version router | Lives beside the version | Misses the outer fallback for an unmapped v1 path | ADR-0021 puts the headers on every v1 response |
 | Format the HTTP date by hand | No direct dependency | Adds calendar code to test and maintain | A maintained crate already in the lock does it |
 | A `retirement.rs` file per version folder | Mirrors ADR-0025 | Versions are single files, so a second file breaks the one-file convention | Breaks ADR-0018 |
 
@@ -42,7 +42,7 @@ ADR-0021 sets the header values for every prototype. `build.rs` finds each `src/
 
 **Positive:**
 - Every response under a v1 path carries the headers, error responses included.
-- A sunset before its deprecation fails at compile time.
+- A sunset that does not follow its deprecation fails at compile time.
 
 **Negative:**
 - The middleware compares the path of every request with each retiring prefix.
