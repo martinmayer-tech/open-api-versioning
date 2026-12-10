@@ -75,7 +75,7 @@ The OSV scan runs in CI only, because the review host cannot reach `api.osv.dev`
 | Cross-origin read of the local API | DNS rebinding from a web page to `127.0.0.1:8080` | rust-axum-versions | low | low | Synthetic data, no CORS headers | No host filter (S-002) |
 | Connection exhaustion | Slowloris or many idle sockets | rust-axum-versions | medium | medium | Loopback bind | No timeout or connection cap (S-003) |
 | Injection through the id | Crafted path value in `INVALID_ID` | rust-axum-versions | low | low | JSON escaping, JSON content type, 64 KB URI cap | Raw `<` and `>`, no length cap, no `nosniff` (S-004, S-005) |
-| Error format drift | Non-UTF-8 id hits axum's plain-text rejection | rust-axum-versions | medium | low | None | Unmapped `PathRejection` (S-006) |
+| Error format drift | Non-UTF-8 id hits axum's plain-text rejection | rust-axum-versions | medium | low | Mitigated in P3 | `users::respond` maps the rejection (S-006) |
 | Hidden code in a version file | Pull request adds a symlink `src/versions/vN.rs` | build script | low | medium | Code review | Build accepts symlinks and folders (S-007) |
 | Silent loss of a version | Misnamed or oversized version file | build script | medium | low | Convention test on names | No build warning (S-008) |
 | Id enumeration or request flood | Scripted `GET` calls to `/api/vN/users/{id}` | rust-axum-versions | medium | low | Two synthetic records, loopback bind | No auth or rate limit (S-009) |
@@ -101,7 +101,7 @@ Ordered by priority (critical first):
 1. Add a header read timeout, a request timeout and a connection cap (S-003).
 2. Add a host filter for the loopback names and a live server test for a foreign `Host` (S-002).
 3. Refuse or warn on a non-loopback `ADDR`, and parse it as a socket address (S-001).
-4. Map `PathRejection` to the JSON `INVALID_ID` body (S-006).
+4. Done in P3: `users::respond` maps `PathRejection` to the JSON `INVALID_ID` body (S-006).
 5. Cap the echoed id and add `nosniff` (S-004, S-005).
 6. Reject symlinks and folders in `build/discover.rs`, and warn on a skipped name (S-007, S-008).
 7. Add risk rows for S-002, S-003 and S-007, and align the R-005 likelihood with `docs/risk.md`.
