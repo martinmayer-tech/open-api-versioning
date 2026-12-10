@@ -21,7 +21,7 @@ Every earlier prototype runs a known-vulnerability scan in CI. Maven has no buil
 
 - CI runs OSV-Scanner over `src/java-spring-versions`. It resolves the Maven dependency tree and checks it against the OSV database.
 - Any known vulnerability fails the job.
-- The scan runs in CI only when the build host cannot reach the OSV API.
+- The scan runs in CI only, because the build host cannot reach the OSV API.
 
 ## Alternatives Considered
 
