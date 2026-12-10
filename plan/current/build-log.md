@@ -115,3 +115,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Deviation: the pom version moves to 0.7.0 to match component.yml, as earlier rows did for their manifests. mvnw verify passed after the change (2026-12-10T20:06:39Z)
+- Docs edit pass: 1 cycle, 7 fixes in ADR-0027, the component README, interface-contract, and test-coverage. Prose-check exit 0. (2026-12-10T20:06:39Z)
