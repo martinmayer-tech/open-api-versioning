@@ -98,3 +98,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: MTP replaces VSTest, because xunit.v3 4 refuses VSTest on the .NET 10 SDK. coverlet.MTP 10.1.1 replaces coverlet.msbuild. The VSTest adapter packages drop out (2026-12-10T13:40:35Z)
 - Version: coverlet.MTP 10.1.1 latest at nuget.org (2026-12-10T13:40:35Z)
 - Done: U1 (code, inline, none, 2026-12-10T13:40:35Z)
+- RED: U2 (2026-12-10T13:41:21Z)
+- GREEN: U2 (2026-12-10T13:41:37Z)
+- Self-correction: the first U2 run failed every test while the U4 subagent built the same bin and obj folders. A rerun passed 19 of 19 (2026-12-10T13:41:37Z)
+- Tests run: REQ-001: Api.Tests/Versions/V1Tests.cs, Api.Tests/Users (2026-12-10T13:41:37Z)
+- Done: U2 (code, inline, none, 2026-12-10T13:41:37Z)
