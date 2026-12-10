@@ -2,6 +2,9 @@
   "name": "typescript-nestjs-versions",
   "version": "0.2.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "jest",
