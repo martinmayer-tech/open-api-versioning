@@ -1,7 +1,7 @@
 ---
 title: "ADR 0011: In-memory user seed owned by the Laravel prototype"
 summary: "The php-laravel-versions component owns its two-user in-memory seed, and no other component reads it."
-status: "proposed"
+status: "accepted"
 component: "php-laravel-versions"
 version: "0.4.0"
 ---

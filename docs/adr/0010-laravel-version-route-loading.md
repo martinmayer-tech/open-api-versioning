@@ -1,7 +1,7 @@
 ---
 title: "ADR 0010: Laravel version route files loaded by folder convention"
 summary: "A service provider loads each app/Versions/VN/routes.php under the api/vN prefix, and the container binds one UserService for every version controller."
-status: "proposed"
+status: "accepted"
 component: "php-laravel-versions"
 version: "0.4.0"
 ---

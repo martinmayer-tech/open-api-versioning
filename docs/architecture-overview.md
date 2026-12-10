@@ -67,5 +67,5 @@ flowchart LR
 - ADR-0007: The NestJS component owns its own in-memory user seed.
 - ADR-0008 (accepted): Each `internal/versions/vN` package registers a factory in `init()`. `go generate` writes the blank imports.
 - ADR-0009 (accepted): The Go component owns its own in-memory user seed.
-- ADR-0010 (proposed): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The container binds one `UserService`.
-- ADR-0011 (proposed): The Laravel component owns its own in-memory user seed.
+- ADR-0010 (accepted): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The container binds one `UserService`.
+- ADR-0011 (accepted): The Laravel component owns its own in-memory user seed.

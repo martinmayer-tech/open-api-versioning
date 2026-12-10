@@ -13,8 +13,8 @@
 | [ADR-0007](adr/0007-nestjs-user-seed-ownership.md) | In-memory user seed owned by the NestJS prototype | accepted |
 | [ADR-0008](adr/0008-go-version-self-registration.md) | Go version packages register themselves in init() | accepted |
 | [ADR-0009](adr/0009-go-user-seed-ownership.md) | In-memory user seed owned by the Go prototype | accepted |
-| [ADR-0010](adr/0010-laravel-version-route-loading.md) | Laravel version route files loaded by folder convention | proposed |
-| [ADR-0011](adr/0011-laravel-user-seed-ownership.md) | In-memory user seed owned by the Laravel prototype | proposed |
+| [ADR-0010](adr/0010-laravel-version-route-loading.md) | Laravel version route files loaded by folder convention | accepted |
+| [ADR-0011](adr/0011-laravel-user-seed-ownership.md) | In-memory user seed owned by the Laravel prototype | accepted |
 
 ## Status key
 
