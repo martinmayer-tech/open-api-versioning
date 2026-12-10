@@ -124,3 +124,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- 3 Docs edit pass: 1 cycle, 0 fixes, prose-check exit 0 on the Markdown docs. The YAML spec trips the sentence rule, as for the other components. (2026-12-10T13:26:39Z)
+- 3 Library audit: laravel/framework and phpunit raise no avoid entry in the PHP list (2026-12-10T13:26:39Z)
+- 3 Archetype gates: none installed, exit 0 (2026-12-10T13:26:39Z)
+- 3 Rework: REQ-003 (U1): security S-001, Laravel serves the local disk at /storage with forgeable signatures. RED test added. (2026-12-10T13:28:18Z)
+- 3 Security fix: AppServiceProvider turns off local disk serving (S-001 mitigated), .gitignore lists .env and /storage/app/ (S-002). 27 tests pass, coverage 100.00%. (2026-12-10T13:28:56Z)

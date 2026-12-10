@@ -1,8 +1,8 @@
 # Test Coverage - php-laravel-versions
 
-**Line coverage of `app/`:** 100.00%, 31 of 31 lines (target 90% or more)
+**Line coverage of `app/`:** 100.00%, 32 of 32 lines (target 90% or more)
 
-**Test count:** 25 tests, all passing
+**Test count:** 27 tests, all passing
 
 ## Test files
 
@@ -15,6 +15,7 @@
 | `tests/Feature/V1Test.php` | API | The v1 shape, the 404 body, and the 400 rejection |
 | `tests/Feature/V2Test.php` | API | The v2 shape, the 404 body, and the 400 rejection |
 | `tests/Feature/ContainerTest.php` | API | The singleton binding and the unknown version 404 |
+| `tests/Feature/StorageRoutesTest.php` | API | No `/storage` route exists, and `PUT /storage/probe.txt` returns 404 |
 | `tests/Feature/VersionLoadingTest.php` | API | REQ-003: a new version folder mounts itself, one container swap replaces the service in every version, and other methods return 405 |
 | `tests/System/LiveServerTest.php` | system | A live built-in server over real HTTP, including the NFR-001 p95 latency check (100 sequential requests, p95 2.42 ms on the build host) |
 

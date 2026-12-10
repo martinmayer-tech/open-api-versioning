@@ -45,6 +45,8 @@ The north star asks for parallel major versions joined by injection and conventi
 
 **Negative:**
 - The provider reads the file system on each boot.
+- Framework CORS defaults allow any origin on `api/*`. The data is synthetic and read-only, so the prototype keeps them.
+- With no `config/` folder, Laravel would serve the local disk at `/storage`. `AppServiceProvider` turns that off.
 
 **Risks:**
 - A stray `VN` folder with a `routes.php` goes live. The name rule limits it.
