@@ -12,7 +12,7 @@ build/discover.rs        the file convention, shared by build.rs and the convent
 src/
   lib.rs                 exports the modules and the app builder
   main.rs                binds 127.0.0.1:8080, or the address in ADDR
-  app.rs                 ApiVersion, AppState, app, build_app, listen_addr, and serve
+  app.rs                 ApiVersion, AppState, app, build_app, DEFAULT_ADDR, listen_addr, and serve
   users/mod.rs           User, UserService, SeedUserService, parse_user_id, ErrorBody, respond
   users/tests.rs         unit tests for the seed, the id parser, and the error bodies
   versions/mod.rs        includes the generated module list and all()

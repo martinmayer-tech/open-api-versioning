@@ -5,7 +5,7 @@
 - `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}`.
 - File-convention versioning through a build script that finds each `src/versions/vN.rs` file.
 - One `UserService` trait object that `AppState` passes to every version handler.
-- A CI job that checks format and lints, runs the tests with a coverage gate, and scans the dependencies for known vulnerabilities.
+- A CI workflow with two jobs. The test job checks format, runs the linter, and runs the tests with a coverage gate. The scan job checks the dependencies for known vulnerabilities.
 
 ## Out of scope
 

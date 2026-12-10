@@ -43,7 +43,7 @@ Every data set maps to one owning component. ADR-0003, ADR-0007, ADR-0009, ADR-0
 - The seed repeats in a seventh place.
 
 **Risks:**
-- The seeds drift. The shared contract tests catch a drift in each component.
+- The seeds drift. Each component's own tests assert the seed values, so a drift fails that component's tests.
 
 ## Related ADRs
 

@@ -79,7 +79,7 @@ flowchart LR
 | `laravel/framework` | Packagist | php-laravel-versions |
 | `Asp.Versioning.Mvc` | NuGet | dotnet-aspnet-versions |
 | `spring-boot-starter-webmvc` | Maven Central | java-spring-versions |
-| `axum`, `tokio`, `serde` | crates.io | rust-axum-versions |
+| `axum`, `tokio`, `serde`, `serde_json` | crates.io | rust-axum-versions |
 
 ## Key Architectural Decisions
 

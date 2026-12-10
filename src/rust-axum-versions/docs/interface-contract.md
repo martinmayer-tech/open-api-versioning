@@ -7,7 +7,7 @@ The full contract is in `openapi-spec.yaml` in this folder. The app serves no ge
 | Method | Path | Success response |
 |--------|------|------------------|
 | GET | `/api/v1/users/{id}` | 200 with `id` and `name` |
-| GET | `/api/v2/users/{id}` | 200 with `id`, `givenName` and `familyName` |
+| GET | `/api/v2/users/{id}` | 200 with `id`, `givenName`, and `familyName` |
 
 A v1 request for user 1 returns this body:
 

@@ -15,8 +15,7 @@ None. The component calls no other component and no component calls it.
 - `tower` 0.5 with the `util` feature. Tests call the router in process through `oneshot`.
 - `http-body-util` 0.1 reads the response body in tests.
 - `tokio` with the `io-util` feature lets the live server test write raw HTTP requests.
-- `cargo-llvm-cov` measures line coverage and fails below 90% (ADR-0020).
 
 ## Notes
 
-The build script uses only the standard library. `Cargo.lock` pins every crate version. `rust-version = "1.100"` in `Cargo.toml` fails the build on an older toolchain. CI scans `Cargo.lock` with OSV-Scanner (ADR-0020).
+The build script uses only the standard library. `Cargo.lock` pins every crate version. `rust-version = "1.100"` in `Cargo.toml` fails the build on an older toolchain. CI scans `Cargo.lock` with OSV-Scanner. The Cargo tool `cargo-llvm-cov` measures line coverage and fails below 90%. It is not a crate dependency (ADR-0020).
