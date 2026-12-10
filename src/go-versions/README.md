@@ -14,10 +14,11 @@ internal/
   users/                     User, Service, SeedStore and the shared handler
   versions/
     registry.go              Registry, Register and All
+    retirement.go            Retirement, Retire and AllRetirements
     all/                     generate.go and the generated all_gen.go
     v1/                      v1 factory for /api/v1
     v2/                      v2 factory for /api/v2
-  app/                       app.New mounts each factory
+  app/                       app.New mounts each factory and wraps each retiring one
   genversions/               generator logic
 test/system/                 live process tests
 docs/                        component docs and openapi-spec.yaml
@@ -26,6 +27,10 @@ docs/                        component docs and openapi-spec.yaml
 ## How registration works
 
 Each `vN` package calls `versions.Register("vN", factory)` in `init()`. Go links only the packages that a build imports. `internal/versions/all/all_gen.go` holds one blank import per `vN` folder, so the binary links every version. `app.New(svc)` mounts each factory under `/api/vN/` and passes it one `users.Service`. A test can pass a fake service.
+
+## How version retirement works
+
+To retire a version, call `versions.Retire` in its `init()`, next to `versions.Register`. The call takes a `versions.Retirement` that holds the deprecation and sunset times. `app.New` wraps the handler of each retiring version. The wrapper sets `Deprecation` and `Sunset` before the version handler runs, so error responses keep them. The app keeps serving the version after the sunset. `internal/versions/v1/v1.go` declares v1's dates (ADR-0021, ADR-0024).
 
 ## Run
 

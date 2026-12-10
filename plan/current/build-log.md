@@ -95,3 +95,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T19:19:28Z)
 - Done: U2 (code, inline, none, 2026-12-10T19:19:28Z)
 - Tests run: REQ-001 REQ-002: internal/app/app_test.go, internal/versions/v1/v1_test.go, test/system/system_test.go, component suite 33 passed, coverage 100.0% (2026-12-10T19:19:28Z)
+- RED: U3 (2026-12-10T19:19:50Z)
+- GREEN: U3 (2026-12-10T19:19:54Z)
+- Done: U3 (content, inline, none, 2026-12-10T19:19:54Z)
