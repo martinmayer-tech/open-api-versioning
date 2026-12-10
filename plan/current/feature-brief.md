@@ -64,7 +64,7 @@ None.
 
 ### In Scope
 - A `Retirement` type that formats the `Deprecation` and `Sunset` values.
-- A a `VersionRetirement` bean declaration in `src/main/java/apiversions/versions/v1/V1Retirement.java`.
+- A `VersionRetirement` bean in `src/main/java/apiversions/versions/v1/V1Retirement.java`.
 - One step that adds the headers to each response of a retiring version.
 
 ### Out of Scope

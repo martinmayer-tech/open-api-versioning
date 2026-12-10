@@ -41,7 +41,7 @@
 - product.yml
 
 ## Scope
-- In: the `Retirement` type, v1's a `VersionRetirement` bean, the header step, tests, and docs
+- In: the `Retirement` type, v1's `VersionRetirement` bean, the header step, tests, and docs
 - Out: a `Link` header, a retirement notice page, removal of v1, and headers on v2
 - Deferred: none
 
