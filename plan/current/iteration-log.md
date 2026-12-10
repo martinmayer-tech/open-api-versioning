@@ -17,8 +17,8 @@ version: "0.1.0"
 | P0 - Discovery | pass | Design confirmed: yes | 0 coaching rounds |
 | P1 - Plan | pass | All artifacts produced: yes | 4 ADRs |
 | P2 - Implement | pass | Implementation complete: yes | 1 deviation |
-| P3 - Validate and Accept | pending | CI clean and accepted: pending | 0 cycles |
-| P4 - Ship | pending | Archived and PR raised: pending | |
+| P3 - Validate and Accept | pass | CI clean and accepted: yes | 2 cycles |
+| P4 - Ship | pass | Archived and PR raised: yes | |
 
 ## Requirement Changes During Run
 
@@ -28,7 +28,8 @@ version: "0.1.0"
 
 ## Self-Correct Log
 
-None recorded at the time of writing. The orchestrator adds P3 cycles.
+- P3 cycle 1: two mypy errors in `app/api/v2/users.py` and `app/main.py`.
+- P3 cycle 2: review findings for `fullmatch` and the v2 404 response, plus a lock refresh.
 
 ## Quirks
 
@@ -36,5 +37,5 @@ None.
 
 ## Recommended Improvements
 
-- Create `main` on the origin. P4 cannot merge a PR without it (R-001).
+- Start each repo with a `main` branch. Its absence stopped P4 until the human approved its creation (R-001).
 - Add `Deprecation` and `Sunset` headers in a later feature (backlog 0000008).
