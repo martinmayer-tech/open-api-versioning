@@ -15,7 +15,7 @@ version: "0.5.0"
 
 ## Context
 
-NuGet lists `Microsoft.AspNetCore.Mvc.Testing` 11.0.1, so .NET 11 has shipped. .NET 11 is a standard-term release. .NET 10 is the long-term release, and the build host has the .NET 10 SDK only.
+NuGet lists `Microsoft.AspNetCore.Mvc.Testing` 11.0.1, so .NET 11 has shipped. The library policy asks for the latest stable release. The build host offers the .NET 10 SDK only, and its network blocks the .NET install host. .NET 10 is the long-term release.
 
 ## Decision
 
@@ -27,7 +27,7 @@ NuGet lists `Microsoft.AspNetCore.Mvc.Testing` 11.0.1, so .NET 11 has shipped. .
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
-| `net11.0` | Newest runtime | Shorter support, and the host has no SDK for it | Long-term support suits a reference prototype |
+| `net11.0` | Newest runtime, as the library policy asks | The host cannot install its SDK, so P2 and P3 could not run | A toolchain constraint, recorded in `ravintio-overrides/library-standards/csharp/quirks.md` |
 | Multi-target `net10.0` and `net11.0` | Shows both | Doubles the test matrix | The north star asks for minimum logic |
 
 ## Affected Components

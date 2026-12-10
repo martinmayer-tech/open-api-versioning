@@ -69,3 +69,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Version: Asp.Versioning.Mvc 10.2.1 latest at nuget.org (2026-12-10T13:38:03Z)
+- Version: xunit.v3 4.0.4 latest at nuget.org (2026-12-10T13:38:03Z)
+- Version: xunit.runner.visualstudio 4.0.2 latest at nuget.org (2026-12-10T13:38:03Z)
+- Version: Microsoft.NET.Test.Sdk 18.13.0 latest at nuget.org (2026-12-10T13:38:03Z)
+- Version: coverlet.msbuild 10.1.1 latest at nuget.org (2026-12-10T13:38:03Z)
+- Version: Microsoft.AspNetCore.Mvc.Testing 10.0.16 latest on the 10.0 line at nuget.org. 11.0.1 needs net11.0, see ADR-0014 (2026-12-10T13:38:03Z)
+- Audit: not applicable at P1, no package restored yet. P3 and CI run the vulnerable package scan (2026-12-10T13:38:04Z)
