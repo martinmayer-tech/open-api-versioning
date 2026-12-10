@@ -26,11 +26,46 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T19:04:32Z` |
+| End | `2026-12-10T19:07:27Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `175` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Backlog: this row works on 0000008. The entry closes when row 14 ships (2026-12-10T19:07:14Z)
+- Adoption mode: standard-iterative (src/typescript-nestjs-versions exists) (2026-12-10T19:07:14Z)
+- P0 exchange (problem): Q: Who is the user? / A: An API client that must learn when v1 retires. Source: backlog 0000008. (2026-12-10T19:07:14Z)
+- P0 exchange (contract): Q: Which header values? / A: Deprecation @1796083200 and Sunset 30 Jun 2027 on every v1 response. Source: ADR-0021. (2026-12-10T19:07:14Z)
+- P0 exchange (convention): Q: Where does a version declare retirement? / A: A RETIREMENT export in its own version.module file. Source: ADR-0006. (2026-12-10T19:07:14Z)
+- P0 exchange (stack): Q: Which runtime? / A: Unchanged, Node 22 with NestJS 12.6. Source: discovery. (2026-12-10T19:07:14Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 1 point, inside the medium budget. Source: discovery coaching. (2026-12-10T19:07:14Z)
+- P0 exchange (scope): Q: What is out? / A: A Link header, a notice page, removal of v1, headers on v2. Source: ADR-0021. (2026-12-10T19:07:14Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000002 precedent. (2026-12-10T19:07:14Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The headers hold fixed dates and no request data. (2026-12-10T19:07:14Z)
+- P0 exchange (risks): Q: Main risks? / A: A clock-bound test (medium, low). A loose path prefix match (low, low). (2026-12-10T19:07:15Z)
+- Scope Lock (happy path): A client calls v1 and gets the user with both retirement headers [source: agent] (2026-12-10T19:07:15Z)
+- Scope Lock (first-run path): The server starts with v1 marked as retiring and needs no set-up [source: agent] (2026-12-10T19:07:15Z)
+- Scope Lock (error path): A v1 404 or 400 carries both headers. v2 and unknown versions carry neither [source: agent] (2026-12-10T19:07:15Z)
+- Scope Lock (cross-session continuity): not applicable, the dates are constants [source: agent] (2026-12-10T19:07:15Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T19:07:15Z)
+- Baseline: clean clone at main plus the run start, 216 passed across seven components, 0 failed (2026-12-10T19:07:24Z)
+- Design confirmed: agent (2026-12-10T19:07:27Z)
+- Complete: P0 (2026-12-10T19:07:27Z)
+- Complete: P0 (2026-12-10T19:07:27Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:07:27Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
