@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"goversions/internal/users"
 	"goversions/internal/versions"
@@ -82,5 +83,75 @@ func TestUnknownVersionOverTCPReturns404(t *testing.T) {
 	_, _ = io.Copy(io.Discard, res.Body)
 	if res.StatusCode != http.StatusNotFound {
 		t.Errorf("status = %d; want 404", res.StatusCode)
+	}
+}
+
+func headers(t *testing.T, h http.Handler, method, path string) (int, http.Header) {
+	t.Helper()
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(method, path, nil))
+	return rec.Code, rec.Header()
+}
+
+// Covers 0000012 REQ-001 AC-1 and AC-2.
+func TestV1ResponsesCarryRetirementHeaders(t *testing.T) {
+	h := New(users.NewSeedStore())
+	cases := []struct {
+		method, path string
+		status       int
+	}{
+		{http.MethodGet, "/api/v1/users/1", 200},
+		{http.MethodGet, "/api/v1/users/999", 404},
+		{http.MethodGet, "/api/v1/users/abc", 400},
+		{http.MethodPost, "/api/v1/users/1", 405},
+		{http.MethodGet, "/api/v1/nothing", 404},
+	}
+	for _, c := range cases {
+		code, h := headers(t, h, c.method, c.path)
+		if code != c.status {
+			t.Errorf("%s %s = %d; want %d", c.method, c.path, code, c.status)
+		}
+		if got := h.Get("Deprecation"); got != "@1796083200" {
+			t.Errorf("%s %s Deprecation = %q", c.method, c.path, got)
+		}
+		if got := h.Get("Sunset"); got != "Wed, 30 Jun 2027 23:59:59 GMT" {
+			t.Errorf("%s %s Sunset = %q", c.method, c.path, got)
+		}
+	}
+}
+
+// Covers 0000012 REQ-001 AC-3 and REQ-002 AC-3.
+func TestOtherVersionsCarryNoRetirementHeader(t *testing.T) {
+	h := New(users.NewSeedStore())
+	for _, path := range []string{"/api/v2/users/1", "/api/v2/users/999", "/api/v9/users/1", "/api/v10/users/1", "/api/v1x/users/1"} {
+		_, hdr := headers(t, h, http.MethodGet, path)
+		if hdr.Get("Deprecation") != "" || hdr.Get("Sunset") != "" {
+			t.Errorf("GET %s carries a retirement header: %v", path, hdr)
+		}
+	}
+}
+
+// Covers 0000012 REQ-002 AC-2.
+func TestNewWithAddsDeclaredRetirement(t *testing.T) {
+	v3 := func(svc users.Service) http.Handler {
+		return users.Handler(svc, func(u users.User) any { return map[string]any{"v3id": u.ID} })
+	}
+	reg := versions.Registry{"v3": v3, "v4": v3}
+	ret := versions.Retirements{}
+	ret.Retire("v3", versions.Retirement{
+		DeprecatedAt: time.Date(2030, 1, 1, 0, 0, 0, 0, time.UTC),
+		SunsetAt:     time.Date(2031, 1, 1, 0, 0, 0, 0, time.UTC),
+	})
+	ret.Retire("v7", ret["v3"])
+	h := NewWith(reg, ret, fakeService{})
+	code, hdr := headers(t, h, http.MethodGet, "/api/v3/users/7")
+	if code != 200 || hdr.Get("Deprecation") != "@1893456000" || hdr.Get("Sunset") != "Wed, 01 Jan 2031 00:00:00 GMT" {
+		t.Errorf("GET /api/v3/users/7 = %d %v", code, hdr)
+	}
+	if _, hdr := headers(t, h, http.MethodGet, "/api/v4/users/7"); hdr.Get("Deprecation") != "" {
+		t.Errorf("v4 carries a retirement header: %v", hdr)
+	}
+	if code, _ := headers(t, h, http.MethodGet, "/api/v7/users/7"); code != 404 {
+		t.Errorf("GET /api/v7/users/7 = %d; want 404 for a retired but unregistered name", code)
 	}
 }

@@ -27,6 +27,7 @@
 | [ADR-0021](adr/0021-sunset-headers-split-and-contract.md) | Sunset header contract | accepted |
 | [ADR-0022](adr/0022-fastapi-retirement-middleware.md) | FastAPI retirement middleware | accepted |
 | [ADR-0023](adr/0023-nestjs-retirement-middleware.md) | NestJS retirement middleware | accepted |
+| [ADR-0024](adr/0024-go-retirement-wrapper.md) | Go retirement wrapper | accepted |
 
 ## Status key
 

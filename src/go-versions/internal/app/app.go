@@ -9,17 +9,38 @@ import (
 	_ "goversions/internal/versions/all" // links every vN package, so each one registers in init()
 )
 
-// New serves every version in the process-wide registry from svc.
+// New serves every version in the process-wide registry from svc, with the
+// retirement headers of each version that called versions.Retire.
 func New(svc users.Service) http.Handler {
-	return NewFrom(versions.All(), svc)
+	return NewWith(versions.All(), versions.AllRetirements(), svc)
 }
 
 // NewFrom mounts each factory's handler under /api/{name}/ and passes it svc.
 func NewFrom(reg versions.Registry, svc users.Service) http.Handler {
+	return NewWith(reg, nil, svc)
+}
+
+// NewWith works as NewFrom. It also wraps the handler of each version in ret,
+// so every response of that version carries the Deprecation and Sunset headers.
+func NewWith(reg versions.Registry, ret versions.Retirements, svc users.Service) http.Handler {
 	mux := http.NewServeMux()
 	for _, name := range reg.Names() {
 		prefix := "/api/" + name
-		mux.Handle(prefix+"/", http.StripPrefix(prefix, reg[name](svc)))
+		h := http.StripPrefix(prefix, reg[name](svc))
+		if r, ok := ret[name]; ok {
+			h = retiring(r, h)
+		}
+		mux.Handle(prefix+"/", h)
 	}
 	return mux
+}
+
+// retiring sets the headers before next runs, so error responses keep them.
+func retiring(r versions.Retirement, next http.Handler) http.Handler {
+	deprecation, sunset := r.Headers()
+	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		w.Header().Set("Deprecation", deprecation)
+		w.Header().Set("Sunset", sunset)
+		next.ServeHTTP(w, req)
+	})
 }
