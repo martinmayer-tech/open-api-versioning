@@ -1,7 +1,7 @@
 ---
 title: "ADR 0030: FastAPI security findings fixed by surface cuts, a loopback launcher, and hashed locks"
 summary: "The FastAPI prototype drops its docs routes, bounds the id, sends nosniff, starts only on loopback, and installs hashed, scanned locks. Two residual points stay accepted."
-status: "proposed"
+status: "accepted"
 component: "python-fastapi-versions"
 version: "0.15.0"
 ---

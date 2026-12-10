@@ -4,8 +4,8 @@
 
 | Method | Path | Component | Description | Auth |
 |--------|------|-----------|-------------|------|
-| GET | /api/v1/users/{id} | python-fastapi-versions | Reads a user with `id` and `name`. Deprecated | none |
-| GET | /api/v2/users/{id} | python-fastapi-versions | Reads a user with `id`, `givenName` and `familyName` | none |
+| GET | /api/v1/users/{id} | python-fastapi-versions | Reads a user with `id` and `name`. Deprecated. Takes an id from 1 to 2147483647 | none |
+| GET | /api/v2/users/{id} | python-fastapi-versions | Reads a user with `id`, `givenName` and `familyName`. Takes an id from 1 to 2147483647 | none |
 | GET | /api/v1/users/{id} | typescript-nestjs-versions | Reads a user with `id` and `name`. Deprecated | none |
 | GET | /api/v2/users/{id} | typescript-nestjs-versions | Reads a user with `id`, `givenName` and `familyName` | none |
 | GET | /api/v1/users/{id} | go-versions | Reads a user with `id` and `name`. Deprecated | none |
