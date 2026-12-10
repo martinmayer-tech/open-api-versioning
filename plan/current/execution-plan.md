@@ -26,7 +26,7 @@
 | ID | Category | Requirement | Target | Measurement |
 |----|----------|------------|--------|-------------|
 | NFR-001 | Performance | Read latency on the local host | p95 under 50 ms | 100 sequential requests in the system test |
-| NFR-002 | Quality | Statement coverage of `internal/` and `tools/` | 90% or more | `go test -coverpkg=./internal/...,./tools/... ./...` |
+| NFR-002 | Quality | Statement coverage of `internal/` | 90% or more | `go test -coverpkg=./internal/... ./...` |
 | NFR-003 | Security | Known vulnerabilities in reachable code | 0 | `govulncheck ./...` in P3 and in CI |
 
 ## API Summary
@@ -80,7 +80,8 @@ flowchart LR
 | `src/go-versions/internal/users/` | new | U1 |
 | `src/go-versions/internal/versions/registry.go` | new | U1 |
 | `src/go-versions/internal/app/` | new | U1 |
-| `src/go-versions/tools/genversions/` | new | U1 |
+| `src/go-versions/internal/genversions/` | new | U1 |
+| `src/go-versions/cmd/genversions/` | new | U1 |
 | `src/go-versions/internal/versions/all/` | new | U1 |
 | `src/go-versions/internal/versions/v1/` | new | U2 |
 | `src/go-versions/internal/versions/v2/` | new | U3 |
@@ -99,7 +100,7 @@ Units: U1 users core, registry, generator, app builder, and server. U2 v1 packag
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | `go.mod`, `cmd/server/`, `internal/users/`, `internal/versions/registry.go`, `internal/app/`, `tools/genversions/`, `internal/versions/all/`, `product.yml` | 1 | Every later unit imports the registry and the users core | none |
+| U1 | none | `go.mod`, `cmd/server/`, `internal/users/`, `internal/versions/registry.go`, `internal/app/`, `internal/genversions/`, `cmd/genversions/`, `internal/versions/all/`, `product.yml` | 1 | Every later unit imports the registry and the users core | none |
 | U2 | U1 | `internal/versions/v1/` | 2 | none | none |
 | U3 | U1 | `internal/versions/v2/` | 2 | none | none |
 | U4 | U1 | `.github/workflows/go-versions.yml` | 2 | none | none |

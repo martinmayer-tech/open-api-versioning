@@ -83,7 +83,7 @@ None.
 | NFR | Target | Measurement |
 |-----|--------|-------------|
 | Latency | p95 under 50 ms per request on the local host | 100 sequential requests in the system test |
-| Test coverage | 90% statement coverage or more for `internal/` and `tools/` | `go test -coverpkg` |
+| Test coverage | 90% statement coverage or more for `internal/` | `go test -coverpkg` |
 | Security | No known vulnerability | `govulncheck ./...` in P3 |
 
 ## Constraints and Assumptions

@@ -85,3 +85,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-10T12:57:18Z)
+- 2 Rework: REQ-003 (U1): gofmt sorts import lines lexically, so the generator test expects lexical order (2026-12-10T12:58:01Z)
+- GREEN: U1 (2026-12-10T12:58:01Z)
+- 2 Deviation: the generator lives in internal/genversions with a thin cmd/genversions, since a test can't import package main. Plan, REQ-003, and ADR-0008 updated. (2026-12-10T12:58:14Z)
+- 2 Tests run: REQ-003: internal/users, internal/versions, internal/genversions, internal/versions/all, internal/app (2026-12-10T12:58:14Z)
+- Done: U1 (code, inline, none, 2026-12-10T12:58:14Z)

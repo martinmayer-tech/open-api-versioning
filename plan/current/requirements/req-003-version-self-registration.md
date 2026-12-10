@@ -20,9 +20,9 @@ As a developer, I add a `vN` package and run `go generate`, so that the app serv
 - `Register` panics on a name that does not match `^v[0-9]+$`, and on a name it already holds.
 - A `Factory` takes a `users.Service` and returns an `http.Handler` for the routes of one version.
 - Each `internal/versions/vN` package calls `versions.Register` in its `init()` function.
-- `tools/genversions` lists the folders under `internal/versions/` whose name matches `^v[0-9]+$`.
-- `tools/genversions` writes `internal/versions/all/all_gen.go` with one blank import per folder, in name order.
-- A test fails when `all_gen.go` differs from the output that `tools/genversions` writes for the current folders.
+- `internal/genversions` lists the folders under `internal/versions/` whose name matches `^v[0-9]+$`.
+- `cmd/genversions` writes `internal/versions/all/all_gen.go` with one blank import per folder, in name order.
+- A test fails when `all_gen.go` differs from the output that `cmd/genversions` writes for the current folders.
 - `app.New(svc users.Service)` mounts each registered handler under `/api/vN/` on one `http.ServeMux`.
 - No version package imports another version package.
 - A request to an unmounted version, such as `/api/v9/users/1`, returns status `404`.
@@ -33,7 +33,7 @@ As a developer, I add a `vN` package and run `go generate`, so that the app serv
   - Given a registry entry `v3` with a factory, as a new `internal/versions/v3` package adds in `init()`
   - When `app.New` builds the handler
   - Then the app serves that factory's routes under `/api/v3/`
-  - And `tools/genversions` adds the `v3` import with no hand edit to other files
+  - And `go generate` adds the `v3` import with no hand edit to other files
 - [ ] AC-2: Unknown version returns 404
   - Given the app mounts only `v1` and `v2`
   - When a client sends `GET /api/v9/users/1`
