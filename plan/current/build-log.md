@@ -108,12 +108,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T19:31:10Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T19:43:25Z` |
+| Wall clock | `12` |
+| Wall clock (s) | `735` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
@@ -125,3 +125,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Archetype gates: none installed, exit 0 (2026-12-10T19:33:36Z)
 - Docs edit pass: dispatched to a subagent, 124 added lines (2026-12-10T19:33:36Z)
 - Docs edit pass: 2 cycles, 8 fixes, prose-check and docs-check exit 0. Main fix: the header descriptions now say times, not dates (2026-12-10T19:34:59Z)
+- Tests run: clean clone at 0003368: 262 passed, 0 failed. No new or inherited failing suite (2026-12-10T19:43:25Z)
+- Accepted: 6 of 6 criteria verified, no finding above low (2026-12-10T19:43:25Z)
+- Complete: P3 (2026-12-10T19:43:25Z)
+- Complete: P3 (2026-12-10T19:43:25Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:43:25Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
