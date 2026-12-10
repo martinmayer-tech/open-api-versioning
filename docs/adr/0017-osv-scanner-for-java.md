@@ -1,7 +1,7 @@
 ---
 title: "ADR 0017: OSV-Scanner as the Java dependency scan"
 summary: "CI scans the Spring Boot component's Maven dependencies with OSV-Scanner, which needs no API key."
-status: "proposed"
+status: "accepted"
 component: "java-spring-versions"
 version: "0.6.0"
 ---

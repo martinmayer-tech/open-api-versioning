@@ -1,7 +1,7 @@
 ---
 title: "ADR 0015: Spring Boot versions routed by package convention"
 summary: "A handler mapping reads vN from each controller package, prefixes the path, and sets the Spring Framework 7 API version. Spring injects one UserService bean."
-status: "proposed"
+status: "accepted"
 component: "java-spring-versions"
 version: "0.6.0"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0016: In-memory user seed owned by the Spring Boot prototype"
 summary: "The java-spring-versions component owns its two-user in-memory seed, and no other component reads it."
-status: "proposed"
+status: "accepted"
 component: "java-spring-versions"
 version: "0.6.0"
 ---
