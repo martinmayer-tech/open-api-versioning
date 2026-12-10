@@ -76,14 +76,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T12:56:04Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T13:00:51Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `287` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U1 (2026-12-10T12:57:18Z)
 - 2 Rework: REQ-003 (U1): gofmt sorts import lines lexically, so the generator test expects lexical order (2026-12-10T12:58:01Z)
@@ -108,3 +108,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U5 (2026-12-10T13:00:21Z)
 - GREEN: U5 (2026-12-10T13:00:22Z)
 - Done: U5 (docs, primary, high, 2026-12-10T13:00:22Z)
+- 2 Tests run: full suite: 77 passed, 0 failed (2026-12-10T13:00:51Z)
+- Complete: P2 (2026-12-10T13:00:51Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:00:51Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
