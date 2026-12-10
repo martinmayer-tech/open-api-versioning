@@ -124,14 +124,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:45:31Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T13:52:22Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `411` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Library audit: pass, the C# prefer and avoid list holds no entries (2026-12-10T13:46:36Z)
 - Semantic correctness: 9 of 9 criteria map to tests tagged Covers REQ-nnn AC-n (2026-12-10T13:46:36Z)
@@ -142,3 +142,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-001 (U1): S-005, the id pattern accepted a trailing newline. The pattern now ends with backslash z, and a test rejects 1 plus newline (2026-12-10T13:50:33Z)
 - Security: critical 0, high 0, medium 2 open, low 7, informational 9. S-005 fixed in P3 (2026-12-10T13:50:33Z)
 - Tests run: REQ-001: Api.Tests/Users/UsersCoreTests.cs and the full dotnet suite, 36 passed (2026-12-10T13:50:33Z)
+- Tests run: full suite: clean clone at 74ffb02: 140 passed, 0 failed (2026-12-10T13:52:22Z)
+- Accepted: all criteria verified or not-verifiable with a reason, no open critical or high finding (2026-12-10T13:52:22Z)
+- Complete: P3 (2026-12-10T13:52:22Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:52:22Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
