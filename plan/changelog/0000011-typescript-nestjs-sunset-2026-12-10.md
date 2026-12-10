@@ -2,7 +2,7 @@
 
 **Feature:** NestJS sunset headers
 **Version:** 0.9.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#11](https://github.com/martinmayer-tech/open-api-versioning/pull/11). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
