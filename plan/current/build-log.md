@@ -96,3 +96,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T19:09:40Z)
 - Done: U2 (code, inline, none, 2026-12-10T19:09:40Z)
 - Tests run: REQ-001 REQ-002: test/api/retirement.spec.ts, test/api/v1.spec.ts, test/api/v2.spec.ts, test/system/live-server.spec.ts (2026-12-10T19:09:40Z)
+- RED: U3 (2026-12-10T19:10:24Z)
+- GREEN: U3 (2026-12-10T19:10:25Z)
+- Done: U3 (content, inline, none, 2026-12-10T19:10:25Z)

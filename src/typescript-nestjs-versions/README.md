@@ -10,11 +10,12 @@ A NestJS prototype that serves two major API versions of one users contract side
 src/
   main.ts                    bootstrap
   app.module.ts              AppModule.register()
-  configure-app.ts           prefix api and URI versioning
+  configure-app.ts           prefix api, URI versioning, retirement headers
   users/                     user, UserService, in-memory repository, not-found error and filter
     users-core.module.ts     UsersCoreModule exports UserService
   versions/
-    load-version-modules.ts  folder loader
+    load-version-modules.ts  folder loader and RETIREMENT reader
+    retirement.ts            Retirement: deprecation and sunset times
     v1/                      version.module.ts, controller and DTO for /api/v1
     v2/                      version.module.ts, controller and DTO for /api/v2
 test/
@@ -31,6 +32,10 @@ docs/                        component docs and openapi-spec.yaml
 ## How dependency injection works
 
 `UsersCoreModule` provides and exports `UserService`. Each version module imports it. Each controller takes `UserService` through its constructor. A test can call `overrideProvider` to replace the service for both versions at once.
+
+## How version retirement works
+
+A version module file may export `RETIREMENT`, a `Retirement` from `src/versions/retirement.ts`. `loadRetirements()` reads it. `configureApp` then registers one Express middleware before the routes. It adds `Deprecation` and `Sunset` to every response under that version's path, errors included. `src/versions/v1/version.module.ts` declares v1's dates (ADR-0021, ADR-0023).
 
 ## Add version 3
 
