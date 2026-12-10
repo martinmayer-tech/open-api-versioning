@@ -114,3 +114,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3 (2026-12-10T04:39:14Z)
 - GREEN: U3 (2026-12-10T04:39:17Z)
 - Done: U4 (config, cheaper, low, 2026-12-10T04:39:17Z)
+- Done: U2 (code, primary, medium, 2026-12-10T04:39:21Z)
+- Tests run: REQ-001: test/api/v1.spec.ts, test/unit (2026-12-10T04:39:21Z) (2026-12-10T04:39:21Z)
