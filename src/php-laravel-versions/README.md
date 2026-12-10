@@ -10,10 +10,14 @@ A Laravel prototype that serves two major API versions of one users contract sid
 app/
   Providers/
     AppServiceProvider.php       binds UserService to SeedUserService
-    VersionServiceProvider.php   loads each Versions/VN/routes.php
+    VersionServiceProvider.php   loads each Versions/VN/routes.php and retirement.php
+  Http/
+    AddRetirementHeaders.php     global middleware for the retirement headers
   Users/                         User, UserService, SeedUserService, UserId and the error classes
   Versions/
-    V1/                          routes.php and UserController for /api/v1
+    Retirement.php               deprecation and sunset times
+    RetiringVersions.php         retiring versions by path prefix
+    V1/                          routes.php, retirement.php and UserController for /api/v1
     V2/                          routes.php and UserController for /api/v2
 bootstrap/
   app.php                        Application::configure
@@ -34,6 +38,10 @@ phpunit.xml
 ## How loading works
 
 `VersionServiceProvider` lists the folders under `app/Versions/` whose name matches `^V[0-9]+$` and that hold a `routes.php`. It loads each file inside `Route::prefix('api/vN')`. `AppServiceProvider` binds the `UserService` interface to `SeedUserService` as a singleton. Each controller takes `UserService` by method injection. A test can swap it with `$this->app->instance()`.
+
+## How version retirement works
+
+To retire a version, add `retirement.php` to its folder. The file returns an `App\Versions\Retirement` that holds the deprecation and sunset times. `VersionServiceProvider` reads each file and binds the `RetiringVersions` map. The global middleware `AddRetirementHeaders` then adds `Deprecation` and `Sunset` to every response under `/api/vN/`, errors included. The app keeps serving the version after the sunset. `app/Versions/V1/retirement.php` declares v1's dates (ADR-0021, ADR-0025).
 
 ## Install
 
