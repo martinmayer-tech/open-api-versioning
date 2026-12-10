@@ -94,14 +94,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T04:36:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T04:41:11Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `252` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement,ravintio-test-writer,ravintio-implementer,ravintio-refactor |
-| Agents spawned | `0` |
+| Agents spawned | `6` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `3` |
 | Notes | `none` |
 - RED: U1 (2026-12-10T04:38:05Z)
 - GREEN: U1 (2026-12-10T04:38:24Z)
@@ -123,3 +123,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U5 (2026-12-10T04:40:48Z)
 - GREEN: U5 (2026-12-10T04:40:49Z)
 - Done: U5 (docs, primary, high, 2026-12-10T04:40:49Z)
+- Tests run: full suite: 54 passed, 0 failed (2026-12-10T04:41:11Z) (2026-12-10T04:41:11Z)
+- Deviation: the improvement loop runs once for the component as the P3 fresh-context review. (2026-12-10T04:41:11Z)
+- Complete: P2 (2026-12-10T04:41:11Z)
