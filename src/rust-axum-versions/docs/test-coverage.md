@@ -1,6 +1,8 @@
 # Test Coverage - rust-axum-versions
 
-**Line coverage of the app:** 90% placeholder, until the agent records the measured figure (target 90% or more)
+**Line coverage of the app:** 92%, 88 of 95 lines (target 90% or more)
+
+**Test count:** 22
 
 ## Test files
 

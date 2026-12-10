@@ -105,3 +105,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U6 (test, inline, none, 2026-12-10T17:50:38Z)
 - Done: U4 (config, cheaper, low, 2026-12-10T17:50:38Z)
 - Version: dtolnay/rust-toolchain v1, taiki-e/install-action v2.90.19, Swatinem/rust-cache v2.9.3, each checked with git ls-remote (2026-12-10T17:50:38Z)
+- RED: U5 (2026-12-10T17:51:25Z)
+- GREEN: U5 (2026-12-10T17:51:26Z)
+- Done: U5 (docs, primary, high, 2026-12-10T17:51:26Z)
