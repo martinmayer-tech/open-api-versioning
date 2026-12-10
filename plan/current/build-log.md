@@ -115,3 +115,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Library audit: pass, httpdate 1.0.3 is latest and was already locked through hyper (2026-12-10T20:17:13Z)
+- Semantic correctness: 6 of 6 criteria map to tests in tests/retirement.rs and tests/retirement_headers.rs (2026-12-10T20:17:13Z)
+- Lint and typecheck: cargo fmt --check and cargo clippy -D warnings clean (2026-12-10T20:17:13Z)
+- Live check: 6 of 6 criteria verified on the release binary, REQ-002 AC-2 with a temporary v3.rs (2026-12-10T20:17:13Z)
+- Security review: inline, 8 low findings, none open above low (2026-12-10T20:17:13Z)
+- Archetype gates: none installed, exit 0 (2026-12-10T20:17:13Z)
+- Docs edit pass: dispatched to a subagent, more than 30 added lines (2026-12-10T20:17:13Z)
