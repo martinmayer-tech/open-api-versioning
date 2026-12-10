@@ -26,11 +26,45 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:54:45Z` |
+| End | `2026-12-10T13:58:22Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `217` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Baseline: clean clone at main plus record, pytest 26, jest 28, go test, phpunit 27, dotnet 36, all passed (2026-12-10T13:58:21Z)
+- Backlog: leave 0000008. Spring 7 could send the headers, but this row does not need them (2026-12-10T13:58:21Z)
+- Adoption mode: standard-iterative (src/ beside archive 0000005) (2026-12-10T13:58:21Z)
+- P0 exchange (problem): Q: Who is the user? / A: A developer who wants two API versions in one Spring Boot codebase. Source: roadmap row 6. (2026-12-10T13:58:21Z)
+- P0 exchange (contract): Q: Which contract? / A: The shared users contract from ADR-0001, with 400 INVALID_ID as in Go. Source: ADR-0001. (2026-12-10T13:58:21Z)
+- P0 exchange (convention): Q: How do versions join? / A: A handler mapping reads vN from each controller package and sets the Spring version. Source: spike. (2026-12-10T13:58:21Z)
+- P0 exchange (stack): Q: Which runtime? / A: Java 25 LTS, Spring Boot 4.2, Maven 3.10 through the wrapper. Source: discovery. (2026-12-10T13:58:21Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size M, 2 points, inside the medium budget. Source: discovery coaching. (2026-12-10T13:58:21Z)
+- P0 exchange (scope): Q: What is out? / A: Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI, Actuator. Source: ADR-0004. (2026-12-10T13:58:21Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms locally, 90% line coverage, no known vulnerable dependency. Source: 0000005 precedent. (2026-12-10T13:58:21Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. Synthetic public data, no PII. (2026-12-10T13:58:21Z)
+- P0 exchange (risks): Q: Main risks? / A: The handler mapping relies on Spring internals (medium, medium). Version aliases such as v1.0 (high, low). (2026-12-10T13:58:21Z)
+- Scope Lock (happy path): A client fetches user 1 on v1 and v2 and gets the shape for each version [source: agent] (2026-12-10T13:58:22Z)
+- Scope Lock (first-run path): The app starts with two seeded users and needs no set-up beyond the Maven build [source: agent] (2026-12-10T13:58:22Z)
+- Scope Lock (error path): An unknown id returns 404 USER_NOT_FOUND, a bad id 400, an unknown version 404 [source: agent] (2026-12-10T13:58:22Z)
+- Scope Lock (cross-session continuity): not applicable, the service holds no changing state [source: agent] (2026-12-10T13:58:22Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T13:58:22Z)
+- Design confirmed: agent (2026-12-10T13:58:22Z)
+- Complete: P0 (2026-12-10T13:58:22Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:58:22Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
