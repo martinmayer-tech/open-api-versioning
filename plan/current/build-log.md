@@ -124,3 +124,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Security review: inline, 8 low findings, none open above low (2026-12-10T19:12:11Z)
 - Archetype gates: none installed, exit 0 (2026-12-10T19:12:11Z)
 - Docs edit pass: dispatched to a subagent, 137 added lines (2026-12-10T19:12:11Z)
+- Docs edit pass: 2 cycles, 10 fixes, prose-check and docs-check exit 0. Main fix: the ADR-0023 context now names the filters that bypass an interceptor (2026-12-10T19:13:26Z)
