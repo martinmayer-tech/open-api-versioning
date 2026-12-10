@@ -38,6 +38,7 @@
 - plan/
 - .github/workflows/
 - product.yml
+- ravintio-overrides/library-standards/csharp/
 
 ## Scope
 - In: v1 and v2 users endpoints, namespace-convention versioning, one container-registered service, CI job
