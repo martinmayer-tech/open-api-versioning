@@ -12,5 +12,8 @@ final class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->singleton(UserService::class, SeedUserService::class);
+
+        // The API serves no files. Laravel would add /storage routes for the local disk.
+        config(['filesystems.disks.local.serve' => false]);
     }
 }
