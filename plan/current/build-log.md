@@ -35,3 +35,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- 0 Baseline: clean clone at e8cf594, pytest 26, jest 28, go test 8 packages, all passed (2026-12-10T13:10:51Z)
+- 0 Backlog: leave 0000008, it serves no Laravel row (2026-12-10T13:10:51Z)
+- 0 Adoption mode: standard-iterative (src/ beside archive 0000003) (2026-12-10T13:10:51Z)
+- 0 P0 exchange (problem): Q: Who is the user and what is the problem? / A: A developer who wants two major API versions side by side in one Laravel codebase. Source: north-star goal, roadmap row 4. (2026-12-10T13:11:43Z)
+- 0 P0 exchange (contract): Q: Which contract? / A: The shared users contract from ADR-0001. A non-integer id returns 400 INVALID_ID, as in Go. Source: ADR-0001. (2026-12-10T13:11:43Z)
+- 0 P0 exchange (convention): Q: How do versions join by convention? / A: A service provider loads each app/Versions/VN/routes.php under the api/vN prefix. Source: north-star goal. (2026-12-10T13:11:43Z)
+- 0 P0 exchange (stack): Q: Which skeleton and test toolchain? / A: Laravel 13 with no config folder, PHPUnit 12 on PHP 8.3. PHPUnit 13 needs PHP 8.4. Source: Packagist metadata. (2026-12-10T13:11:43Z)
+- 0 P0 exchange (decomposition): Q: Does it fit the budget? / A: Size M, 2 points, inside the medium budget. Source: discovery coaching. (2026-12-10T13:11:43Z)
+- 0 P0 exchange (scope): Q: What is out? / A: Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI, the full skeleton. Source: ADR-0004. (2026-12-10T13:11:43Z)
+- 0 P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms locally, 90% line coverage, no composer audit advisory. Source: 0000003 precedent. (2026-12-10T13:11:43Z)
+- 0 P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. Synthetic public data, no PII. (2026-12-10T13:11:43Z)
+- 0 P0 exchange (risks): Q: Main risks? / A: Laravel boot time may breach the p95 target (medium, medium). A stray VN folder goes live (low, low). (2026-12-10T13:11:43Z)
+- 0 Scope Lock (happy path): A client fetches user 1 on v1 and v2 and gets the shape for each version [source: agent] (2026-12-10T13:11:43Z)
+- 0 Scope Lock (first-run path): The app starts with two seeded users and needs no set-up beyond composer install [source: agent] (2026-12-10T13:11:43Z)
+- 0 Scope Lock (error path): An unknown id returns 404 USER_NOT_FOUND, a bad id 400, an unknown version 404 [source: agent] (2026-12-10T13:11:43Z)
+- 0 Scope Lock (cross-session continuity): not applicable, the service holds no changing state [source: agent] (2026-12-10T13:11:43Z)
+- 0 Scope Lock complete. All four scenario paths captured. (2026-12-10T13:11:44Z)
