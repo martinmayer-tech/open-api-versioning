@@ -19,7 +19,7 @@ The north star asks for parallel major versions joined by injection and conventi
 
 ## Decision
 
-- Stack: Go 1.24 with the standard library only. `net/http` routes `GET /users/{id}` patterns, and `go test` with `httptest` runs the tests.
+- Stack: Go 1.27 with the standard library only. P4 moved it from Go 1.24, because CI showed Go 1.24 past end of life and `govulncheck` needs Go 1.26 or later. `net/http` routes `GET /users/{id}` patterns, and `go test` with `httptest` runs the tests.
 - `internal/versions` holds a registry. Each `vN` package calls `versions.Register("vN", factory)` in `init()`.
 - `internal/genversions` builds `internal/versions/all/all_gen.go` with one blank import per `vN` folder. `cmd/genversions` writes it, and a `//go:generate` line runs that command.
 - A test compares `all_gen.go` with fresh generator output, so a missed `go generate` fails CI.

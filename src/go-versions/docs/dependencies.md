@@ -14,4 +14,4 @@ None. `go test` and `net/http/httptest` run the tests.
 
 ## Notes
 
-`go.mod` declares `go 1.24` and holds no `require` lines. `govulncheck` runs in CI as a tool outside `go.mod`.
+`go.mod` declares `go 1.27` and holds no `require` lines. `govulncheck` runs in CI as a tool outside `go.mod`.
