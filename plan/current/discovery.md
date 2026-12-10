@@ -26,4 +26,4 @@ summary: "Raw discovery-pass findings: what the orchestrator knew before coachin
 - `create_app()` already finds each `app.api.vN` package. It can also read a `RETIREMENT` value from the package.
 - A route dependency cannot add headers to the 404 handler response or to a 422 validation error. An HTTP middleware sees every response.
 - The v1 id route returns 422 for a non-integer id, as ADR-0002 records. This run keeps that status.
-- Baseline: pending.
+- Baseline: 202 tests passed, 0 failed, in a clean clone.
