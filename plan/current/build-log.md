@@ -35,3 +35,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- 0 Baseline: clean clone at e1bbf16, pytest 26, jest 28, go test, phpunit 27, all passed (2026-12-10T13:35:34Z)
+- 0 Backlog: leave 0000008, it serves no ASP.NET row (2026-12-10T13:35:34Z)
+- 0 Adoption mode: standard-iterative (src/ beside archive 0000004) (2026-12-10T13:35:34Z)
+- 0 P0 exchange (problem): Q: Who is the user? / A: A developer who wants two API versions in one ASP.NET Core codebase. Source: roadmap row 5. (2026-12-10T13:35:34Z)
+- 0 P0 exchange (contract): Q: Which contract? / A: The shared users contract from ADR-0001, with 400 INVALID_ID as in Go. Source: ADR-0001. (2026-12-10T13:35:34Z)
+- 0 P0 exchange (convention): Q: How do versions join? / A: Asp.Versioning maps the namespace segment VN to version N. Source: spike. (2026-12-10T13:35:34Z)
+- 0 P0 exchange (stack): Q: Which runtime? / A: .NET 10 LTS with xUnit v3. The host has no .NET 11 SDK. Source: discovery. (2026-12-10T13:35:34Z)
+- 0 P0 exchange (decomposition): Q: Does it fit the budget? / A: Size M, 2 points, inside the medium budget. Source: discovery coaching. (2026-12-10T13:35:34Z)
+- 0 P0 exchange (scope): Q: What is out? / A: Auth, rate limiting, writes, persistence, header versioning, Swagger. Source: ADR-0004. (2026-12-10T13:35:34Z)
+- 0 P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms locally, 90% line coverage, no vulnerable package. Source: 0000004 precedent. (2026-12-10T13:35:34Z)
+- 0 P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. Synthetic public data, no PII. (2026-12-10T13:35:34Z)
+- 0 P0 exchange (risks): Q: Main risks? / A: Version aliases such as v1.0 (high, low). A controller outside a VN namespace gets no route (low, low). (2026-12-10T13:35:34Z)
+- 0 Scope Lock (happy path): A client fetches user 1 on v1 and v2 and gets the shape for each version [source: agent] (2026-12-10T13:35:34Z)
+- 0 Scope Lock (first-run path): The app starts with two seeded users and needs no set-up beyond dotnet restore [source: agent] (2026-12-10T13:35:34Z)
+- 0 Scope Lock (error path): An unknown id returns 404 USER_NOT_FOUND, a bad id 400, an unknown version 404 [source: agent] (2026-12-10T13:35:34Z)
+- 0 Scope Lock (cross-session continuity): not applicable, the service holds no changing state [source: agent] (2026-12-10T13:35:34Z)
+- 0 Scope Lock complete. All four scenario paths captured. (2026-12-10T13:35:34Z)
+- Design confirmed: agent (2026-12-10T13:35:35Z)
