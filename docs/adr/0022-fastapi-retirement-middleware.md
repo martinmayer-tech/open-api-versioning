@@ -1,7 +1,7 @@
 ---
 title: "ADR 0022: FastAPI retirement headers from a package value and one middleware"
 summary: "A FastAPI version package exports RETIREMENT, and one HTTP middleware adds the Deprecation and Sunset headers to that version's responses."
-status: "proposed"
+status: "accepted"
 component: "python-fastapi-versions"
 version: "0.8.0"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0021: Sunset headers split by prototype, with one shared header contract"
 summary: "Backlog 0000008 ships as one roadmap row per prototype. Every v1 response carries the same Deprecation and Sunset values, declared in the v1 module."
-status: "proposed"
+status: "accepted"
 component: "-"
 version: "0.8.0"
 ---
