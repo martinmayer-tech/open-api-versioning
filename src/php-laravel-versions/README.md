@@ -41,7 +41,7 @@ phpunit.xml
 
 ## How version retirement works
 
-To retire a version, add `retirement.php` to its folder. The file returns an `App\Versions\Retirement` that holds the deprecation and sunset times. `VersionServiceProvider` reads each file and binds the `RetiringVersions` map. The global middleware `AddRetirementHeaders` then adds `Deprecation` and `Sunset` to every response under that version's path, errors included. The app keeps serving the version after the sunset. `app/Versions/V1/retirement.php` declares v1's dates (ADR-0021, ADR-0025).
+To retire a version, add `retirement.php` to its folder. The file returns an `App\Versions\Retirement` that holds the deprecation and sunset times. `VersionServiceProvider` reads each file and binds the `RetiringVersions` map. The global middleware `AddRetirementHeaders` then adds `Deprecation` and `Sunset` to every response under `/api/vN/`, errors included. The app keeps serving the version after the sunset. `app/Versions/V1/retirement.php` declares v1's dates (ADR-0021, ADR-0025).
 
 ## Install
 

@@ -12,12 +12,12 @@
 | `tests/Unit/SeedUserServiceTest.php` | unit | The two seed users and the unknown id |
 | `tests/Unit/ErrorBodyTest.php` | unit | The 404 and 400 error bodies and the skipped log |
 | `tests/Unit/VersionDiscoveryTest.php` | unit | The folder rule of `VersionServiceProvider::discover` |
-| `tests/Unit/RetirementTest.php` | unit | The `Retirement` header formats and date rule |
+| `tests/Unit/RetirementTest.php` | unit | The `Retirement` header formats, the GMT conversion, and the sunset-after-deprecation check |
 | `tests/Feature/V1Test.php` | API | The v1 shape, the 404 body, and the 400 rejection |
 | `tests/Feature/V2Test.php` | API | The v2 shape, the 404 body, and the 400 rejection |
 | `tests/Feature/ContainerTest.php` | API | The singleton binding and the unknown version 404 |
 | `tests/Feature/StorageRoutesTest.php` | API | No `/storage` route exists, and `PUT /storage/probe.txt` returns 404 |
-| `tests/Feature/RetirementTest.php` | API | The v1 retirement headers on 200, 404, 400, and 405, no header on other versions, and a new `retirement.php` |
+| `tests/Feature/RetirementTest.php` | API | The v1 headers on 200, 404, 400, and 405 responses. No headers on v2, unknown versions, or near prefixes. A new version's `retirement.php` takes effect |
 | `tests/Feature/VersionLoadingTest.php` | API | REQ-003: a new version folder mounts itself, one container swap replaces the service in every version, and other methods return 405 |
 | `tests/System/LiveServerTest.php` | system | A live built-in server over real HTTP, including the NFR-001 p95 latency check (100 sequential requests, p95 2.42 ms on the build host) |
 

@@ -67,12 +67,12 @@ paths:
 components:
   headers:
     Deprecation:
-      description: RFC 9745 deprecation date. Every v1 response carries it, errors included.
+      description: The time v1 became deprecated, in RFC 9745 form. Every v1 response carries it, errors included.
       schema:
         type: string
         const: '@1796083200'
     Sunset:
-      description: RFC 8594 sunset date. Every v1 response carries it, errors included. The app does not enforce the sunset and still serves v1 after this time.
+      description: The time after which v1 may stop responding, in RFC 8594 form. Every v1 response carries it, errors included. The app does not enforce the sunset and keeps serving v1.
       schema:
         type: string
         const: Wed, 30 Jun 2027 23:59:59 GMT
