@@ -2,7 +2,7 @@
 
 **Feature:** TypeScript NestJS versions prototype
 **Version:** 0.2.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit.
+**PR:** [#2](https://github.com/martinmayer-tech/open-api-versioning/pull/2). The north-star skill sets the link in its post-merge commit.
 
 ## What changed
 

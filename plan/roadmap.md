@@ -15,7 +15,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | Order | Feature id | Title | Outcome towards the north star | Status | PR |
 |-------|-----------|-------|-------------------------------|--------|----|
 | 1 | 0000001-python-fastapi-versions | Python FastAPI prototype | Walking skeleton: version packages auto-discovered, service injected with `Depends`, unit and API tests, CI job | shipped | [#1](https://github.com/martinmayer-tech/open-api-versioning/pull/1) |
-| 2 | 0000002-typescript-nestjs-versions | TypeScript NestJS prototype | Version controllers in separate modules, routed by NestJS URI versioning, service injected by the Nest container | active | - |
+| 2 | 0000002-typescript-nestjs-versions | TypeScript NestJS prototype | Version controllers in separate modules, routed by NestJS URI versioning, service injected by the Nest container | shipped | [#2](https://github.com/martinmayer-tech/open-api-versioning/pull/2) |
 | 3 | 0000003-go-versions | Go prototype | Version packages self-register through `init()`, service injected through an interface | planned | - |
 | 4 | 0000004-php-laravel-versions | PHP Laravel prototype | Version route files and controllers loaded by folder convention, service bound in the Laravel container | planned | - |
 | 5 | 0000005-dotnet-aspnet-versions | ASP.NET Core prototype | Version controllers in separate namespaces, routed by API versioning, service injected by the built-in container | planned | - |
@@ -31,3 +31,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-09T22:55:12Z: replaced Fastify with NestJS, replaced Sinatra with Laravel, added ASP.NET Core as row 5 (the human named NestJS, Go, ASP.NET, and Laravel).
 - 2026-12-10T04:33:56Z: 0000001-python-fastapi-versions set to shipped (PR 1 squashed into main).
 - 2026-12-10T04:34:25Z: 0000002-typescript-nestjs-versions set to active (first planned row).
+- 2026-12-10T12:46:18Z: 0000002-typescript-nestjs-versions set to shipped (PR 2 squashed into main).
