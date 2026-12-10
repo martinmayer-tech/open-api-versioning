@@ -108,14 +108,30 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T21:00:55Z` |
+| End | `2026-12-10T21:03:01Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `126` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | `none` |
+- Docs edit pass: 1 cycle, 12 fixes across 7 docs. The main fix: the ADR and contract now say only the /api 404 echoes the path as JSON. prose-check exit 0 (2026-12-10T21:03:00Z)
+- Self-corrections: 0 (2026-12-10T21:03:00Z)
+- Complete: P3 (2026-12-10T21:03:01Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T21:03:01Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Docs edit pass: 1 cycle, 12 fixes across 7 docs. The main fix: the ADR and contract now say only the /api 404 echoes the path as JSON. prose-check exit 0 (2026-12-10T21:03:00Z)
-- Self-corrections: 0 (2026-12-10T21:03:00Z)
