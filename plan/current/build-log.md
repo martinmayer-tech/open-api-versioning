@@ -132,14 +132,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T04:41:16Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T04:43:31Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `135` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Docs edit pass: 13 docs, 1 cycle, 16 fixes, prose-check exit 0. The orchestrator restored the latency mention in test-coverage.md. (2026-12-10T04:42:11Z)
 - Improve: REQ-003 (U4): CI audit step and a Node engines field, from the fresh-context review (2026-12-10T04:43:02Z) (2026-12-10T04:43:03Z)
+- Complete: P3 (2026-12-10T04:43:31Z)
