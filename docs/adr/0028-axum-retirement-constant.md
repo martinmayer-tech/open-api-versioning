@@ -1,7 +1,7 @@
 ---
 title: "ADR 0028: axum retirement headers from a version constant and a router middleware"
 summary: "An axum version file sets RETIREMENT on its Version type. One middleware around the router adds the Deprecation and Sunset headers to each response under that version's path."
-status: "proposed"
+status: "accepted"
 component: "rust-axum-versions"
 version: "0.14.0"
 ---
