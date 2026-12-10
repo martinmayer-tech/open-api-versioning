@@ -124,3 +124,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Security review: inline, 8 low findings, none open above low (2026-12-10T19:33:36Z)
 - Archetype gates: none installed, exit 0 (2026-12-10T19:33:36Z)
 - Docs edit pass: dispatched to a subagent, 124 added lines (2026-12-10T19:33:36Z)
+- Docs edit pass: 2 cycles, 8 fixes, prose-check and docs-check exit 0. Main fix: the header descriptions now say times, not dates (2026-12-10T19:34:59Z)
