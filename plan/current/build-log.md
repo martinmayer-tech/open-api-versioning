@@ -120,3 +120,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Live check: 6 of 6 criteria verified on uvicorn, REQ-002 AC-2 with a temporary v3 package (2026-12-10T19:01:13Z)
 - Security review: inline, 7 low findings, none open above low (2026-12-10T19:01:13Z)
 - Archetype gates: none installed, exit 0 (2026-12-10T19:01:13Z)
+- Docs edit pass: 3 cycles, 13 fixes, prose-check and docs-check exit 0. The live probe confirms the 405 claim (2026-12-10T19:02:27Z)

@@ -15,7 +15,7 @@ version: "0.8.0"
 
 ## Context
 
-ADR-0021 sets the header values for every prototype. The FastAPI app finds each version package by name (ADR-0002). The 404 handler and the 422 validation response run outside the route.
+ADR-0021 sets the header values for every prototype. The FastAPI app finds each version package by name (ADR-0002). The 404 handler, the 422 validation response, and the 405 response all run outside the route.
 
 ## Decision
 
@@ -44,6 +44,7 @@ ADR-0021 sets the header values for every prototype. The FastAPI app finds each 
 
 **Negative:**
 - The middleware checks the path of every request.
+- The app still serves v1 after the sunset time. No code enforces it.
 
 **Risks:**
 - A loose prefix gives `/api/v10/` the v1 headers. The prefix ends with a slash, and a test checks it.

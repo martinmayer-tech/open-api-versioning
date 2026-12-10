@@ -29,7 +29,7 @@ Each route declares `Depends(get_user_service)`. The provider in `app/deps.py` r
 
 ## How version retirement works
 
-A version package may export `RETIREMENT`, a `Retirement` from `app/core/lifecycle.py`. `create_app()` reads it, and one middleware adds `Deprecation` and `Sunset` to every response of that version. `app/api/v1/__init__.py` declares v1's dates (ADR-0021, ADR-0022).
+A version package may export `RETIREMENT`. Its value is a `Retirement` from `app/core/lifecycle.py`, which holds the deprecation and sunset times. `create_app()` reads it. One middleware then adds `Deprecation` and `Sunset` to every response under that version's path. `app/api/v1/__init__.py` declares v1's dates (ADR-0021, ADR-0022).
 
 ## Add version 3
 

@@ -28,7 +28,7 @@ Version 1 is retiring. Every response under `/api/v1/` carries two headers, erro
 | Header | Value | Meaning |
 |--------|-------|---------|
 | `Deprecation` | `@1796083200` | v1 became deprecated at 2026-12-01T00:00:00Z (RFC 9745) |
-| `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | v1 stops responding after this time (RFC 8594) |
+| `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | RFC 8594 expects v1 to stop responding at this time. The app does not enforce it and still serves v1 |
 
 v2 responses and unknown versions carry neither header. ADR-0021 sets the values for every prototype.
 
