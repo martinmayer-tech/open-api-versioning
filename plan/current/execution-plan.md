@@ -58,7 +58,7 @@ flowchart LR
 | Cause | Test | Unit |
 |-------|------|------|
 | New test file | `tests/unit/test_lifecycle.py`, `tests/api/test_retirement.py` | U1 |
-| Public interface change | `create_app()` keeps its signature. none found | U1 |
+| Public interface change | `discover_versions()` now yields a third item. `tests/unit/test_app_factory.py` unpacks it | U1 |
 | Header change on v1 | `tests/api/test_v1.py` and `tests/system/test_live_server.py` check bodies, not headers. none found | U2 |
 
 ## Branch-point reads

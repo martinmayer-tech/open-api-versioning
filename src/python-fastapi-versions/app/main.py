@@ -3,19 +3,20 @@
 import importlib
 import pkgutil
 import re
-from collections.abc import Iterator
+from collections.abc import Awaitable, Callable, Iterator
 
 from fastapi import APIRouter, FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 
 from app import api
+from app.core.lifecycle import Retirement
 from app.core.users import UserNotFound
 
 VERSION_PACKAGE = re.compile(r"v[0-9]+")
 
 
-def discover_versions() -> Iterator[tuple[str, APIRouter]]:
-    """Yield (name, router) for each version package, in version order."""
+def discover_versions() -> Iterator[tuple[str, APIRouter, Retirement | None]]:
+    """Yield (name, router, retirement) for each version package, in version order."""
     names = sorted(
         (
             module.name
@@ -25,9 +26,11 @@ def discover_versions() -> Iterator[tuple[str, APIRouter]]:
         key=lambda name: int(name[1:]),
     )
     for name in names:
-        router = getattr(importlib.import_module(f"{api.__name__}.{name}"), "router", None)
+        package = importlib.import_module(f"{api.__name__}.{name}")
+        router = getattr(package, "router", None)
+        retirement = getattr(package, "RETIREMENT", None)
         if isinstance(router, APIRouter):
-            yield name, router
+            yield name, router, retirement if isinstance(retirement, Retirement) else None
 
 
 async def user_not_found_handler(_: Request, error: Exception) -> JSONResponse:
@@ -40,8 +43,23 @@ async def user_not_found_handler(_: Request, error: Exception) -> JSONResponse:
 def create_app() -> FastAPI:
     app = FastAPI(title="Users API (FastAPI versions prototype)", version="0.1.0")
     app.add_exception_handler(UserNotFound, user_not_found_handler)
-    for name, router in discover_versions():
+    retiring: dict[str, dict[str, str]] = {}
+    for name, router, retirement in discover_versions():
         app.include_router(router, prefix=f"/api/{name}")
+        if retirement is not None:
+            retiring[f"/api/{name}/"] = retirement.headers()
+
+    @app.middleware("http")
+    async def add_retirement_headers(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        """Add the retirement headers to each response of a version that declares RETIREMENT."""
+        response = await call_next(request)
+        for prefix, headers in retiring.items():
+            if request.url.path.startswith(prefix):
+                response.headers.update(headers)
+        return response
+
     return app
 
 
