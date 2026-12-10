@@ -133,3 +133,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Library audit: pass, the C# prefer and avoid list holds no entries (2026-12-10T13:46:36Z)
+- Semantic correctness: 9 of 9 criteria map to tests tagged Covers REQ-nnn AC-n (2026-12-10T13:46:36Z)
+- Live check: 8 of 9 criteria verified on Kestrel with a temporary V3. REQ-003 AC-3 is not-verifiable live (2026-12-10T13:46:36Z)
+- Archetype gates: none installed, exit 0 (2026-12-10T13:46:36Z)
