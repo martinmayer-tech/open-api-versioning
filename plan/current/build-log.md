@@ -113,3 +113,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U6 (2026-12-10T13:44:33Z)
 - Tests run: REQ-003: Api.Tests/ConventionTests.cs, Api.Tests/System/LiveServerTests.cs, 35 passed, p95 1.28 ms, line coverage 100% (2026-12-10T13:44:33Z)
 - Done: U6 (test, inline, none, 2026-12-10T13:44:33Z)
+- RED: U5 (2026-12-10T13:44:53Z)
+- GREEN: U5 (2026-12-10T13:45:01Z)
+- Done: U5 (docs, primary, high, 2026-12-10T13:45:01Z)

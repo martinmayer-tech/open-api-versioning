@@ -1,0 +1,67 @@
+# dotnet-aspnet-versions
+
+An ASP.NET Core 10 prototype that serves two major API versions of one users contract side by side. Each version lives in its own folder and namespace. A namespace convention gives each controller its version.
+
+> **Warning:** The prototype has no auth and no rate limiting. Run it on a local host only. Do not expose it to a public network (ADR-0004).
+
+## Layout
+
+```text
+Api/
+  AppSetup.cs                  registers IUserService and the versioning convention
+  Program.cs                   entry point
+  Users/                       User, IUserService, SeedUserService, UserId, UserResponder, ErrorBody
+  Versions/
+    V1/                        UsersController and UserV1 for /api/v1
+    V2/                        UsersController and UserV2 for /api/v2
+  Api.csproj
+Api.Tests/
+  Users/                       id parser, seed, error bodies, container
+  Versions/                    per-version contract
+  System/                      live server tests
+  ConventionTests.cs           version per controller, one container swap
+  Api.Tests.csproj             test runner and coverage gate
+docs/                          component docs and openapi-spec.yaml
+Directory.Build.props          net10.0 and the build rules for both projects
+DotnetAspnetVersions.slnx
+global.json                    SDK line and Microsoft.Testing.Platform
+```
+
+## How versioning works
+
+`AppSetup` adds `Asp.Versioning.Mvc` with `UrlSegmentApiVersionReader` and `VersionByNamespaceConvention`. Each controller declares the route template `api/v{version:apiVersion}/users`. The convention reads the version from the `VN` segment of the controller namespace. `AppSetup` registers `SeedUserService` for `IUserService` as a singleton. Each controller takes `IUserService` by constructor injection. A test can swap it with `ConfigureTestServices`.
+
+The version parser also reads `v1.0`, `v01`, and `V1` as version 1 (ADR-0012).
+
+## Install
+
+```bash
+dotnet restore
+```
+
+Set `DOTNET_CLI_TELEMETRY_OPTOUT=1` and `TESTINGPLATFORM_TELEMETRY_OPTOUT=1` to stop the telemetry calls.
+
+## Run
+
+```bash
+dotnet run --project Api
+```
+
+Call `/api/v1/users/1` on the address that Kestrel prints to read a user.
+
+## Test
+
+```bash
+dotnet test
+```
+
+`global.json` selects Microsoft.Testing.Platform. `coverlet.MTP` fails the run below 90% line coverage of the `Api` assembly.
+
+## Add a version
+
+1. Create the folder `Api/Versions/VN/`.
+2. Add a controller in the namespace `Api.Versions.VN` with the route template `api/v{version:apiVersion}/users`.
+
+No other file changes. The convention gives the controller version N on the next start.
+
+See `docs/purpose.md` and `docs/interface-contract.md` for the contract.

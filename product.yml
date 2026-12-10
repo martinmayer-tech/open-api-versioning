@@ -14,3 +14,5 @@ components:
     path: "src/go-versions/component.yml"
   - id: "php-laravel-versions"
     path: "src/php-laravel-versions/component.yml"
+  - id: "dotnet-aspnet-versions"
+    path: "src/dotnet-aspnet-versions/component.yml"
