@@ -109,14 +109,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T19:52:37Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T19:55:30Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `173` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Library audit: pass, no new dependency (2026-12-10T19:53:24Z)
 - Semantic correctness: 6 of 6 criteria map to tests in RetirementTests.cs and RetirementHeaderTests.cs (2026-12-10T19:53:24Z)
@@ -127,3 +127,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: dispatched to a subagent, 128 added lines (2026-12-10T19:53:25Z)
 - Docs edit pass: 2 cycles, 7 fixes in ADR-0026, api-index, and the component README. Prose-check exit 0. (2026-12-10T19:54:45Z)
 - Tests run: clean clone at 367dc0c: 285 passed, 0 failed. No new or inherited failing suite (2026-12-10T19:55:27Z)
+- Complete: P3 (2026-12-10T19:55:30Z)
