@@ -126,3 +126,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: full suite: 54 passed, 0 failed (2026-12-10T04:41:11Z) (2026-12-10T04:41:11Z)
 - Deviation: the improvement loop runs once for the component as the P3 fresh-context review. (2026-12-10T04:41:11Z)
 - Complete: P2 (2026-12-10T04:41:11Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T04:41:16Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
