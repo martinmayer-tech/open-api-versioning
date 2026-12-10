@@ -51,3 +51,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): A v1 404, 400, or 405 carries both headers. v2 and unknown versions carry neither [source: agent] (2026-12-10T19:58:53Z)
 - Scope Lock (cross-session continuity): not applicable, the dates are constants [source: agent] (2026-12-10T19:58:53Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-10T19:58:53Z)
+- Baseline: clean clone at main plus the run start, 285 passed across seven components, 0 failed (2026-12-10T19:59:54Z)
+- Design confirmed: agent (2026-12-10T19:59:54Z)
