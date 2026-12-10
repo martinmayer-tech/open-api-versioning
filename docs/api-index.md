@@ -11,7 +11,7 @@
 
 ## Versioning Strategy
 
-URI versioning. Each `app.api.vN` package and each `src/versions/vN` folder serves `/api/vN/`.
+URI versioning. The FastAPI app serves each `app.api.vN` package at `/api/vN/`. The NestJS app serves each `src/versions/vN` folder at the same path.
 
 ## Full Specifications
 

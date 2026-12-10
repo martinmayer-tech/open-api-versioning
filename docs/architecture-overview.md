@@ -45,7 +45,7 @@ flowchart LR
 
 - ADR-0002: `app.main` mounts each `app.api.vN` package by naming convention. A `Depends` provider injects one shared `UserService`.
 - ADR-0003: The component owns its in-memory user seed.
-- ADR-0004: The prototype has no auth or rate limiting. It must not face a public network.
+- ADR-0004: The prototypes have no auth or rate limiting. Run them on a local host only.
 - ADR-0005: Tests use `httpx2` in place of `httpx`.
 - ADR-0006: `AppModule.register()` imports each `src/versions/vN` module by folder convention. `UsersCoreModule` exports one shared `UserService`.
 - ADR-0007: The NestJS component owns its own in-memory user seed.

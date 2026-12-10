@@ -20,9 +20,9 @@ version: "0.1.0"
 
 | Column | Type | Nullable | Default | Constraints |
 |--------|------|----------|---------|------------|
-| id | number | no | none | PK, positive |
-| givenName | string | no | none | non-empty |
-| familyName | string | no | none | non-empty |
+| id | number | no | none | PK |
+| givenName | string | no | none | none enforced |
+| familyName | string | no | none | none enforced |
 
 **Indexes:**
 - A `Map` keyed by `id`.
@@ -40,6 +40,7 @@ version: "0.1.0"
 ## Invariants
 
 - Nothing writes to the store after start-up.
+- The seed holds only positive ids and non-empty names.
 - v1 `name` equals `givenName`, a space, and `familyName`.
 
 ## Migration History

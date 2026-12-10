@@ -30,6 +30,6 @@ None. The component calls no other component and no component calls it.
 
 ## Notes
 
-NestJS 12 ships as ESM only. Jest runs CommonJS, so `jest.config.js` has `@swc/jest` compile the `@nestjs` packages (ADR-0006, revision). The built app runs on Node 22, which can `require()` ESM.
+NestJS 12 ships as ESM only. Jest runs CommonJS, so `jest.config.js` has `@swc/jest` compile the `@nestjs` packages (ADR-0006, revision). The built app needs a Node release that can `require()` ESM, such as Node 22.
 
 `package.json` and `package-lock.json` pin each version.

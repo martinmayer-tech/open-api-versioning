@@ -1,6 +1,6 @@
 # Purpose - typescript-nestjs-versions
 
-The component shows how one NestJS codebase serves two major API versions side by side. It is the second of seven language prototypes.
+The component shows how one NestJS codebase serves two major API versions side by side. It is the NestJS counterpart of `python-fastapi-versions`.
 
 ## Responsibilities
 
@@ -10,7 +10,8 @@ The component shows how one NestJS codebase serves two major API versions side b
 
 ## Not responsible for
 
-- Authentication, rate limiting, or any write to user data.
+- Authentication and rate limiting.
+- Any write to user data.
 
 ## Users
 
