@@ -47,7 +47,7 @@ Backlog 0000019 lists 7 open findings from the 0000003 security review. ADR-0029
 - A developer can't serve the prototype on a LAN, even on purpose.
 
 **Risks:**
-- A planted `vN` package still runs at start. Review catches it.
+- A planted `vN` package still runs at start. Code review is the only check against it.
 
 ## Related ADRs
 

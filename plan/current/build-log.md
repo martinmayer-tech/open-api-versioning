@@ -121,3 +121,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 1 cycle, 9 fixes across 5 docs. The main fix: the risk doc no longer says Register panics catch a missing init call. prose-check exit 0 (2026-12-10T21:16:55Z)
+- Self-corrections: 1 (2026-12-10T21:16:55Z)

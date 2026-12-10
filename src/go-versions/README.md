@@ -11,14 +11,14 @@ cmd/
   server/                    bootstrap
   genversions/               writes all_gen.go
 internal/
-  users/                     User, Service, SeedStore and the shared handler
+  users/                     User, Service, SeedStore, and the shared handler
   versions/
     registry.go              Registry, Register and All
     retirement.go            Retirement, Retirements, Retire and AllRetirements
     all/                     generate.go and the generated all_gen.go
     v1/                      v1 factory for /api/v1
     v2/                      v2 factory for /api/v2
-  app/                       app.New mounts each factory and wraps each retiring one
+  app/                       app.New mounts and wraps each factory. ListenAddr checks ADDR
   genversions/               generator logic
 test/system/                 live process tests
 docs/                        component docs and openapi-spec.yaml

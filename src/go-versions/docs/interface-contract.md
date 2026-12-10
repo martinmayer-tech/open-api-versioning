@@ -9,7 +9,7 @@ The full contract is in `openapi-spec.yaml` in this folder. The app serves no ge
 | GET | `/api/v1/users/{id}` | 200 with `id` and `name` |
 | GET | `/api/v2/users/{id}` | 200 with `id`, `givenName` and `familyName` |
 
-The `id` path parameter is an integer. A non-integer value returns 400 with the error body below.
+The `id` path parameter is an integer.
 
 ## Error body
 
@@ -27,13 +27,13 @@ A non-integer id returns 400 on both versions with this body:
 
 The message quotes at most the first 64 bytes of the id, followed by `...` when it is longer (ADR-0032).
 
-## Security headers
-
-Every response carries `X-Content-Type-Options: nosniff`, the mux 404 and 405 included (ADR-0029).
-
 An unknown version such as `/api/v9/users/1` returns 404 with the plain text body of `net/http`.
 
 A method other than GET on a user path returns 405.
+
+## Security headers
+
+Every response carries `X-Content-Type-Options: nosniff`, the mux 404 and 405 included (ADR-0029, ADR-0032).
 
 ## Retirement headers
 
@@ -44,7 +44,7 @@ Version 1 is retiring. Every response under `/api/v1/` carries two headers, erro
 | `Deprecation` | `@1796083200` | v1 became deprecated at 2026-12-01T00:00:00Z (RFC 9745) |
 | `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | v1 may stop responding after this time (RFC 8594). The app does not enforce the sunset and still serves v1 |
 
-v2 responses and unknown versions carry neither header. A request to `/api/v1` gets a 307 redirect to `/api/v1/` without the headers. ADR-0021 sets the values for every prototype.
+v2 responses and unknown versions carry neither header. A request to `/api/v1` gets a redirect to `/api/v1/` without the headers. ADR-0021 sets the values for every prototype.
 
 ## Breaking changes
 
