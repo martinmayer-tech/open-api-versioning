@@ -12,3 +12,5 @@ components:
     path: "src/typescript-nestjs-versions/component.yml"
   - id: "go-versions"
     path: "src/go-versions/component.yml"
+  - id: "php-laravel-versions"
+    path: "src/php-laravel-versions/component.yml"

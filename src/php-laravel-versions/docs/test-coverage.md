@@ -1,0 +1,23 @@
+# Test Coverage - php-laravel-versions
+
+**Line coverage of `app/`:** 100.00%, 31 of 31 lines (target 90% or more)
+
+**Test count:** 25 tests, all passing
+
+## Test files
+
+| Location | Level | Covers |
+|----------|-------|--------|
+| `tests/Unit/UserIdTest.php` | unit | The id parser, including signs, decimals, empty values, and 19 digits |
+| `tests/Unit/SeedUserServiceTest.php` | unit | The two seed users and the unknown id |
+| `tests/Unit/ErrorBodyTest.php` | unit | The 404 and 400 error bodies and the skipped log |
+| `tests/Unit/VersionDiscoveryTest.php` | unit | The folder rule of `VersionServiceProvider::discover` |
+| `tests/Feature/V1Test.php` | API | The v1 shape, the 404 body, and the 400 rejection |
+| `tests/Feature/V2Test.php` | API | The v2 shape, the 404 body, and the 400 rejection |
+| `tests/Feature/ContainerTest.php` | API | The singleton binding and the unknown version 404 |
+| `tests/Feature/VersionLoadingTest.php` | API | REQ-003: a new version folder mounts itself, one container swap replaces the service in every version, and other methods return 405 |
+| `tests/System/LiveServerTest.php` | system | A live built-in server over real HTTP, including the NFR-001 p95 latency check (100 sequential requests, p95 2.42 ms on the build host) |
+
+## Target
+
+90% line coverage or more for `app/` (NFR-002). Run `vendor/bin/phpunit --coverage-text` with PCOV to measure it.

@@ -104,3 +104,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - 2 Tests run: REQ-003: tests/Feature/VersionLoadingTest.php, tests/System/LiveServerTest.php, p95 2.42 ms (2026-12-10T13:22:18Z)
 - Done: U6 (test, inline, none, 2026-12-10T13:22:18Z)
 - Done: U4 (config, cheaper, low, 2026-12-10T13:22:18Z)
+- RED: U5 (2026-12-10T13:23:26Z)
+- GREEN: U5 (2026-12-10T13:23:27Z)
+- Done: U5 (docs, primary, high, 2026-12-10T13:23:27Z)

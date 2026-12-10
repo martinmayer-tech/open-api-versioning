@@ -8,7 +8,7 @@ version: "0.4.0"
 # ADR-0011 - In-memory user seed owned by the Laravel prototype
 
 **Skill:** [plan](../../ravintio-north-star/skills/ravintio-plan/SKILL.md)
-**Feature:** 0000003-php-laravel-versions
+**Feature:** 0000004-php-laravel-versions
 **Component:** php-laravel-versions
 **Decided by:** agent
 **Date:** 2026-12-10T13:12:37Z
