@@ -1,0 +1,14 @@
+import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { UserService } from '../../users/user.service';
+import { UserV2 } from './user-v2';
+
+@Controller({ path: 'users', version: '2' })
+export class UsersController {
+  constructor(private readonly users: UserService) {}
+
+  @Get(':id')
+  get(@Param('id', ParseIntPipe) id: number): UserV2 {
+    const { givenName, familyName } = this.users.get(id);
+    return { id, givenName, familyName };
+  }
+}

@@ -1,0 +1,47 @@
+name: typescript-nestjs-versions
+
+on:
+  pull_request:
+    branches: [ main, master ]
+    types: [ opened, synchronize, reopened ]
+    paths:
+      - 'src/typescript-nestjs-versions/**'
+      - '.github/workflows/typescript-nestjs-versions.yml'
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/typescript-nestjs-versions/**'
+      - '.github/workflows/typescript-nestjs-versions.yml'
+
+# The job reads the repo and nothing more.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: src/typescript-nestjs-versions
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # No actions/setup-node: no pinned SHA is available, so the job uses the runner's Node.
+      - name: Show the Node version
+        run: node --version
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Type-check the project
+        run: npx tsc --noEmit
+
+      - name: Run the tests with coverage
+        run: npx jest --coverage --coverageThreshold='{"global":{"lines":90}}'

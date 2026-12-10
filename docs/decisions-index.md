@@ -9,6 +9,8 @@
 | [ADR-0003](adr/0003-fastapi-user-seed-ownership.md) | In-memory user seed owned by the FastAPI prototype | accepted |
 | [ADR-0004](adr/0004-prototype-no-auth.md) | No auth or rate limiting in local prototypes | accepted |
 | [ADR-0005](adr/0005-httpx2-test-client.md) | httpx2 replaces httpx for tests | accepted |
+| [ADR-0006](adr/0006-nestjs-version-module-loading.md) | NestJS version modules loaded by folder convention | accepted |
+| [ADR-0007](adr/0007-nestjs-user-seed-ownership.md) | In-memory user seed owned by the NestJS prototype | accepted |
 
 ## Status key
 

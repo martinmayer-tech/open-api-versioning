@@ -1,0 +1,93 @@
+# RAVINTIO Component Manifest
+id: "typescript-nestjs-versions"
+name: "TypeScript NestJS Versions Prototype"
+feature: "0000002-typescript-nestjs-versions"
+version: "0.2.0"
+status: "active"
+type: "microservice"
+domain: "api-versioning"
+summary: "Serves the users contract in v1 and v2 from one NestJS app, with version modules loaded by folder convention."
+systemContext: "The second of seven language prototypes. Each shows parallel major API versions in one codebase."
+
+purpose:
+  notResponsibleFor:
+    - "Authentication, rate limiting, or any write to user data"
+
+responsibilities:
+  - "Serve GET /api/v1/users/{id} and GET /api/v2/users/{id}"
+  - "Load each src/versions/vN module by folder convention"
+  - "Inject one shared UserService into every version"
+
+exceptions:
+  - "No version module imports another version module"
+
+stack:
+  language: "typescript"
+  runtime: "node"
+  framework: "nestjs"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "jest"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "src/typescript-nestjs-versions/docs/openapi-spec.yaml"
+  inputs:
+    - name: "GET /api/v1/users/{id}"
+      type: "http"
+      description: "Reads a user in the v1 shape"
+    - name: "GET /api/v2/users/{id}"
+      type: "http"
+      description: "Reads a user in the v2 shape"
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "semver-major"
+
+data:
+  ownsData: true
+  dataContract: "src/typescript-nestjs-versions/docs/data-contract.md"
+  tables: []
+  schemaVersion: "0.1.0"
+  migrationPath: "src/typescript-nestjs-versions/docs/migrations/"
+
+scope:
+  inScope:
+    - "Two read endpoints, folder-convention module loading, and one injected service"
+  outOfScope:
+    - "Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI"
+  deferred:
+    - "Deprecation and Sunset headers"
+
+risk:
+  level: "low"
+  items:
+    - "A stray src/versions/vN folder becomes a live version"
+
+quality:
+  testCoverage:
+    unit: 100
+    integration: 100
+    e2e: 100
+  techDebt: []
+  quirks: []
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "greenfield"
+  domainKnowledgePath: "src/typescript-nestjs-versions/docs"
+
+metadata:
+  createdAt: "2026-12-10T04:36:25Z"
+  updatedAt: "2026-12-10T04:41:11Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-implement"
+  tool: "claude-code"
+  model: "primary tier"

@@ -5,9 +5,10 @@
 ```mermaid
 flowchart LR
     A[python-fastapi-versions]
+    B[typescript-nestjs-versions]
 ```
 
 ## Notes
 
-- The system has one component. It depends on no other component.
-- Library dependencies are in `src/python-fastapi-versions/docs/dependencies.md`.
+- Neither component depends on another component.
+- Library dependencies are in `src/python-fastapi-versions/docs/dependencies.md` and `src/typescript-nestjs-versions/docs/dependencies.md`.
