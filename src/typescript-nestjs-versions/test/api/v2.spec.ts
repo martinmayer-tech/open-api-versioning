@@ -34,6 +34,16 @@ describe('v2 users endpoint', () => {
     await request(app.getHttpServer()).get('/api/v2/users/abc').expect(400);
   });
 
+  it.each([
+    ['/api/v2/users/1', 200],
+    ['/api/v2/users/999', 404],
+    ['/api/v9/users/1', 404],
+  ])('0000011 req-001 AC-3 %s carries no retirement header', async (url, status) => {
+    const res = await request(app.getHttpServer()).get(url).expect(status);
+    expect(res.headers['deprecation']).toBeUndefined();
+    expect(res.headers['sunset']).toBeUndefined();
+  });
+
   it('req-002 reads users only through the shared UserService', async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule.register()],

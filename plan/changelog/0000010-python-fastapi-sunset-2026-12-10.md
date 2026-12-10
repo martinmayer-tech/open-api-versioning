@@ -2,7 +2,7 @@
 
 **Feature:** FastAPI sunset headers
 **Version:** 0.8.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#10](https://github.com/martinmayer-tech/open-api-versioning/pull/10). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 

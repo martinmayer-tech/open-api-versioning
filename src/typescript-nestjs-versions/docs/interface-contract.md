@@ -21,6 +21,17 @@ An unknown id returns 404 on both versions with this body:
 
 An unknown version such as `/api/v9/users/1` also returns 404, with the default Nest body.
 
+## Retirement headers
+
+Version 1 is retiring. Every response under `/api/v1/` carries two headers, errors included:
+
+| Header | Value | Meaning |
+|--------|-------|---------|
+| `Deprecation` | `@1796083200` | v1 became deprecated at 2026-12-01T00:00:00Z (RFC 9745) |
+| `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | v1 may stop responding after this time (RFC 8594). The app does not enforce the sunset and still serves v1 |
+
+The `/api/v1/` match ignores case, as Express routing does. v2 responses and unknown versions carry neither header. ADR-0021 sets the values for every prototype.
+
 ## Breaking changes
 
 A breaking change needs a new major version folder. See `breakingChangePolicy` in `component.yml`.
