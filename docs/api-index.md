@@ -4,7 +4,7 @@
 
 | Method | Path | Component | Description | Auth |
 |--------|------|-----------|-------------|------|
-| GET | /api/v1/users/{id} | python-fastapi-versions | Reads a user with `id` and `name` | none |
+| GET | /api/v1/users/{id} | python-fastapi-versions | Reads a user with `id` and `name`. Deprecated. Responses carry `Deprecation` and `Sunset` headers | none |
 | GET | /api/v2/users/{id} | python-fastapi-versions | Reads a user with `id`, `givenName` and `familyName` | none |
 | GET | /api/v1/users/{id} | typescript-nestjs-versions | Reads a user with `id` and `name` | none |
 | GET | /api/v2/users/{id} | typescript-nestjs-versions | Reads a user with `id`, `givenName` and `familyName` | none |

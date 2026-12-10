@@ -84,8 +84,7 @@ flowchart LR
 ## Key Architectural Decisions
 
 - ADR-0002 and ADR-0003: `app.main` mounts each `app.api.vN` package by naming convention. The FastAPI component owns its own user seed.
-- ADR-0004: The prototypes have no auth or rate limiting. Run them on a local host only.
-- ADR-0005: Tests use `httpx2` in place of `httpx`.
+- ADR-0004 and ADR-0005: No auth or rate limiting, so run prototypes locally. FastAPI tests use `httpx2`.
 - ADR-0006 and ADR-0007: `AppModule.register()` imports each `src/versions/vN` module by folder convention. The NestJS component owns its own user seed.
 - ADR-0008 and ADR-0009 (accepted): Each `internal/versions/vN` package registers a factory in `init()`. The Go component owns its own user seed.
 - ADR-0010 and ADR-0011 (accepted): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The Laravel component owns its own user seed.
@@ -95,3 +94,4 @@ flowchart LR
 - ADR-0016 and ADR-0017: The Spring Boot component owns its own user seed. CI scans its dependencies with OSV-Scanner.
 - ADR-0018: `build.rs` finds each `src/versions/vN.rs` file, and `app()` nests its router under `/api/vN`.
 - ADR-0019 and ADR-0020: The axum component owns its own user seed. CI gates coverage and scans `Cargo.lock` with OSV-Scanner.
+- ADR-0021 and ADR-0022: v1 declares retirement dates, sent as `Deprecation` and `Sunset` headers.

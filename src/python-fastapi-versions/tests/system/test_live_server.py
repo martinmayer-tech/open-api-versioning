@@ -88,3 +88,11 @@ def test_nfr_001_live_p95_latency_under_50ms(base_url: str) -> None:
             durations.append(time.perf_counter() - start)
             assert response.status_code == 200
     assert statistics.quantiles(durations, n=20)[18] < 0.050
+
+
+def test_req_001_live_v1_carries_retirement_headers(base_url: str) -> None:
+    # Covers REQ-001 AC-1 over real HTTP
+    response = httpx2.get(f"{base_url}/api/v1/users/1")
+    assert response.headers["Deprecation"] == "@1796083200"
+    assert response.headers["Sunset"] == "Wed, 30 Jun 2027 23:59:59 GMT"
+    assert "Deprecation" not in httpx2.get(f"{base_url}/api/v2/users/1").headers

@@ -21,6 +21,17 @@ An unknown id returns 404 on both versions with this body:
 
 An unknown version such as `/api/v9/` also returns 404, with the default FastAPI body.
 
+## Retirement headers
+
+Version 1 is retiring. Every response under `/api/v1/` carries two headers, errors included:
+
+| Header | Value | Meaning |
+|--------|-------|---------|
+| `Deprecation` | `@1796083200` | v1 became deprecated at 2026-12-01T00:00:00Z (RFC 9745) |
+| `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | RFC 8594 expects v1 to stop responding at this time. The app does not enforce it and still serves v1 |
+
+v2 responses and unknown versions carry neither header. ADR-0021 sets the values for every prototype.
+
 ## Breaking changes
 
 A breaking change needs a new major version package. See `breakingChangePolicy` in `component.yml`.

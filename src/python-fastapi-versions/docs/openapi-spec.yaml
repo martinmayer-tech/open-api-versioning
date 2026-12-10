@@ -1,19 +1,25 @@
 openapi: 3.1.0
 info:
   title: Users API (FastAPI versions prototype)
-  version: 0.1.0
+  version: 0.2.0
   description: Two major versions of one users contract, served side by side.
 paths:
   /api/v1/users/{id}:
     get:
       operationId: getUserV1
       summary: Read a user in the v1 shape.
+      deprecated: true
       security: []
       parameters:
         - $ref: '#/components/parameters/UserId'
       responses:
         '200':
           description: The user in the v1 shape.
+          headers:
+            Deprecation:
+              $ref: '#/components/headers/Deprecation'
+            Sunset:
+              $ref: '#/components/headers/Sunset'
           content:
             application/json:
               schema:
@@ -41,6 +47,17 @@ paths:
         '422':
           description: The id is not an integer.
 components:
+  headers:
+    Deprecation:
+      description: RFC 9745 deprecation date. Every v1 response carries it, errors included.
+      schema:
+        type: string
+        const: '@1796083200'
+    Sunset:
+      description: RFC 8594 sunset date. Every v1 response carries it, errors included.
+      schema:
+        type: string
+        const: Wed, 30 Jun 2027 23:59:59 GMT
   parameters:
     UserId:
       name: id
