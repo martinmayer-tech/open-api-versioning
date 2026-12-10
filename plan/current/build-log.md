@@ -52,3 +52,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - 0 Scope Lock (error path): An unknown id returns 404 USER_NOT_FOUND, a bad id 400, an unknown version 404 [source: agent] (2026-12-10T13:11:43Z)
 - 0 Scope Lock (cross-session continuity): not applicable, the service holds no changing state [source: agent] (2026-12-10T13:11:43Z)
 - 0 Scope Lock complete. All four scenario paths captured. (2026-12-10T13:11:44Z)
+- Design confirmed: agent (2026-12-10T13:11:44Z)
