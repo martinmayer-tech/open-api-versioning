@@ -99,3 +99,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-10T20:45:37Z)
 - Tests run: REQ-003: tests/unit/test_supply_chain.py, plus fresh hashed installs on Python 3.12 and 3.13 with 87 passed each (2026-12-10T20:45:37Z)
 - Done: U3 (code, inline, none, 2026-12-10T20:45:37Z)
+- RED: U4 (2026-12-10T20:46:09Z)
+- GREEN: U4 (2026-12-10T20:46:41Z)
+- Docs: docs-check check and ship ok, prose-check ok on 7 changed docs. The overview decisions list moved the seed ownership note into one lead line to stay under the 400-word limit (2026-12-10T20:46:41Z)
+- Done: U4 (content, inline, none, 2026-12-10T20:46:41Z)

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Users API (FastAPI versions prototype)
-  version: 0.2.0
+  version: 0.3.0
   description: Two major versions of one users contract, served side by side.
 paths:
   /api/v1/users/{id}:
@@ -27,7 +27,7 @@ paths:
         '404':
           $ref: '#/components/responses/UserNotFound'
         '422':
-          description: The id is not an integer.
+          description: The id is not an integer from 1 to 2147483647.
   /api/v2/users/{id}:
     get:
       operationId: getUserV2
@@ -45,7 +45,7 @@ paths:
         '404':
           $ref: '#/components/responses/UserNotFound'
         '422':
-          description: The id is not an integer.
+          description: The id is not an integer from 1 to 2147483647.
 components:
   headers:
     Deprecation:
@@ -65,6 +65,8 @@ components:
       required: true
       schema:
         type: integer
+        minimum: 1
+        maximum: 2147483647
   responses:
     UserNotFound:
       description: No user has this id.

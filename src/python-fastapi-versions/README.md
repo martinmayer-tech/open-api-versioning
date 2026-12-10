@@ -39,11 +39,23 @@ Create `app/api/v3/__init__.py` that exports `router`. Make no other edit.
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install -r requirements.lock
-.venv/bin/pip install --no-deps -e .
-.venv/bin/uvicorn app.main:app --reload
+.venv/bin/pip install --require-hashes -r requirements-dev.lock
+.venv/bin/python -m app
 ```
 
 Call `http://127.0.0.1:8000/api/v1/users/1` to read a user. To run the tests, use `.venv/bin/pytest`.
+
+`python -m app` binds to `127.0.0.1:8000` and never reloads. Set `HOST` and `PORT` to change the address. It refuses any address that isn't loopback, because the app has no auth (ADR-0004, ADR-0030). Use `uvicorn --reload` for local development only, and never with `--host 0.0.0.0`.
+
+The app serves no `/docs` or `/openapi.json` route. `docs/openapi-spec.yaml` holds the contract.
+
+## Update the locks
+
+```bash
+pip-compile --generate-hashes --strip-extras --allow-unsafe --extra dev -o requirements-dev.lock pyproject.toml
+pip-compile --generate-hashes --strip-extras --allow-unsafe -o requirements.lock pyproject.toml
+```
+
+Run both on Python 3.12, the version CI uses.
 
 See `docs/purpose.md` and `docs/interface-contract.md` for the contract.

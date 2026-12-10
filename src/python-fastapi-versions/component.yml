@@ -2,7 +2,7 @@
 id: "python-fastapi-versions"
 name: "Python FastAPI Versions Prototype"
 feature: "0000001-python-fastapi-versions"
-version: "0.2.0"
+version: "0.3.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
@@ -17,6 +17,7 @@ responsibilities:
   - "Serve GET /api/v1/users/{id} and GET /api/v2/users/{id}"
   - "Mount each app.api.vN package by naming convention"
   - "Inject one shared UserService into every version"
+  - "Start only on a loopback address through python -m app"
 
 exceptions:
   - "No version package imports another version package"
@@ -61,6 +62,7 @@ scope:
   inScope:
     - "Two read endpoints, version discovery, and one injected service"
     - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
+    - "nosniff, id bounds, no docs routes, and hashed locks (ADR-0030)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, header versioning"
   deferred: []
@@ -69,6 +71,7 @@ risk:
   level: "low"
   items:
     - "A stray vN folder becomes a live version"
+    - "A direct uvicorn call skips the loopback check (ADR-0030)"
 
 quality:
   testCoverage:
@@ -85,7 +88,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-09T22:58:47Z"
-  updatedAt: "2026-12-09T23:04:01Z"
+  updatedAt: "2026-12-10T20:46:09Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

@@ -83,15 +83,15 @@ flowchart LR
 
 ## Key Architectural Decisions
 
-- ADR-0002 and ADR-0003: `app.main` mounts each `app.api.vN` package by naming convention. The FastAPI component owns its own user seed.
+Each component owns its own user seed. `docs/decisions-index.md` lists every ADR.
+
+- ADR-0002: `app.main` mounts each `app.api.vN` package by naming convention.
 - ADR-0004 and ADR-0005: No auth or rate limiting, so run prototypes locally. FastAPI tests use `httpx2`.
-- ADR-0006 and ADR-0007: `AppModule.register()` imports each `src/versions/vN` module by folder convention. The NestJS component owns its own user seed.
-- ADR-0008 and ADR-0009 (accepted): Each `internal/versions/vN` package registers a factory in `init()`. The Go component owns its own user seed.
-- ADR-0010 and ADR-0011 (accepted): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The Laravel component owns its own user seed.
-- ADR-0012: `VersionByNamespaceConvention` gives each `Api.Versions.VN` controller version N. The container injects one `IUserService`.
-- ADR-0013 and ADR-0014: The ASP.NET Core component owns its own in-memory user seed. It targets .NET 10 LTS.
-- ADR-0015: `VersionedHandlerMapping` gives each `apiversions.versions.vN` controller the prefix `/api/vN` and version N.
-- ADR-0016 and ADR-0017: The Spring Boot component owns its own user seed. CI scans its dependencies with OSV-Scanner.
-- ADR-0018: `build.rs` finds each `src/versions/vN.rs` file, and `app()` nests its router under `/api/vN`.
-- ADR-0019 and ADR-0020: The axum component owns its own user seed. CI gates coverage and scans `Cargo.lock` with OSV-Scanner.
+- ADR-0006: `AppModule.register()` imports each `src/versions/vN` module by folder convention.
+- ADR-0008: Each Go `internal/versions/vN` package registers a factory in `init()`.
+- ADR-0010: `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`.
+- ADR-0012 and ADR-0014: `VersionByNamespaceConvention` gives each `Api.Versions.VN` controller version N, on .NET 10 LTS.
+- ADR-0015 and ADR-0017: `VersionedHandlerMapping` maps each `apiversions.versions.vN` controller to `/api/vN`. CI runs OSV-Scanner.
+- ADR-0018 and ADR-0020: `build.rs` finds each `src/versions/vN.rs` file. CI scans `Cargo.lock`.
 - ADR-0021 to ADR-0028: v1 sends its retirement dates as `Deprecation` and `Sunset` headers.
+- ADR-0029 and ADR-0030 (proposed): Each prototype closes its security findings under one baseline. FastAPI adds `nosniff`, a loopback launcher, and hashed locks.
