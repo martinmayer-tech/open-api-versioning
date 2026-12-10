@@ -35,7 +35,7 @@ docs/                        component docs and openapi-spec.yaml
 
 ## How version retirement works
 
-A version module file may export `RETIREMENT`, a `Retirement` from `src/versions/retirement.ts`. `loadRetirements()` reads it. `configureApp` then registers one Express middleware before the routes. It adds `Deprecation` and `Sunset` to every response under that version's path, errors included. `src/versions/v1/version.module.ts` declares v1's dates (ADR-0021, ADR-0023).
+To retire a version, export `RETIREMENT` from its `version.module.ts`. The value is a `Retirement` from `src/versions/retirement.ts` that holds the deprecation and sunset dates. `loadRetirements()` reads each export. `configureApp` then registers one Express middleware before the routes. The middleware adds `Deprecation` and `Sunset` to every response under that version's path, errors included. The app keeps serving the version after the sunset. `src/versions/v1/version.module.ts` declares v1's dates (ADR-0021, ADR-0023).
 
 ## Add version 3
 
