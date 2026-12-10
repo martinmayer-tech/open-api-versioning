@@ -73,8 +73,6 @@ flowchart LR
 | `src/php-laravel-versions/app/Versions/V1/retirement.php` | new | U2 |
 | `src/php-laravel-versions/bootstrap/app.php` | 50a2219 | U2 |
 | `src/php-laravel-versions/tests/Feature/RetirementTest.php` | new | U2 |
-| `src/php-laravel-versions/tests/Feature/V1Test.php` | 50a2219 | U2 |
-| `src/php-laravel-versions/tests/Feature/V2Test.php` | 50a2219 | U2 |
 | `src/php-laravel-versions/tests/System/LiveServerTest.php` | 50a2219 | U2 |
 
 ## Concurrency plan
@@ -84,7 +82,7 @@ Units: U1, U2, U3
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `app/Versions/Retirement.php`, `tests/Unit/RetirementTest.php` | 1 | U2 needs the class | none |
-| U2 | U1 | `app/Providers/VersionServiceProvider.php`, `app/Http/AddRetirementHeaders.php`, `app/Versions/RetiringVersions.php`, `app/Versions/V1/retirement.php`, `bootstrap/app.php`, `tests/Feature/RetirementTest.php`, `tests/Feature/V1Test.php`, `tests/Feature/V2Test.php`, `tests/System/LiveServerTest.php` | 2 | It needs U1 | none |
+| U2 | U1 | `app/Providers/VersionServiceProvider.php`, `app/Http/AddRetirementHeaders.php`, `app/Versions/RetiringVersions.php`, `app/Versions/V1/retirement.php`, `bootstrap/app.php`, `tests/Feature/RetirementTest.php`, `tests/System/LiveServerTest.php` | 2 | It needs U1 | none |
 | U3 | U2 | `src/php-laravel-versions/docs/`, `README.md`, `component.yml`, `docs/api-index.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/dependency-graph.md` | 3 | Living docs describe the built code | none |
 
 ## Assumptions
