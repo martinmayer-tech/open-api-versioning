@@ -60,9 +60,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:35:49Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T13:38:06Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `137` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -76,3 +76,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Version: coverlet.msbuild 10.1.1 latest at nuget.org (2026-12-10T13:38:03Z)
 - Version: Microsoft.AspNetCore.Mvc.Testing 10.0.16 latest on the 10.0 line at nuget.org. 11.0.1 needs net11.0, see ADR-0014 (2026-12-10T13:38:03Z)
 - Audit: not applicable at P1, no package restored yet. P3 and CI run the vulnerable package scan (2026-12-10T13:38:04Z)
+- Complete: P1 (2026-12-10T13:38:06Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:38:06Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
