@@ -35,3 +35,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000008. The entry closes when this row ships (2026-12-10T20:11:18Z)
+- Adoption mode: standard-iterative (src/rust-axum-versions exists) (2026-12-10T20:11:19Z)
+- P0 exchange (problem): Q: Who is the user? / A: An API client that must learn when v1 retires. Source: backlog 0000008. (2026-12-10T20:11:19Z)
+- P0 exchange (contract): Q: Which header values? / A: Deprecation @1796083200 and Sunset 30 Jun 2027 on every v1 response. Source: ADR-0021. (2026-12-10T20:11:19Z)
+- P0 exchange (convention): Q: Where does a version declare retirement? / A: A RETIREMENT constant on the Version type in its own vN.rs file. Source: ADR-0018. (2026-12-10T20:11:19Z)
+- P0 exchange (stack): Q: Which runtime? / A: Unchanged, Rust 1.100 with axum 0.8.9. httpdate 1.0.3, already in Cargo.lock through hyper, becomes direct. Source: discovery. (2026-12-10T20:11:19Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 1 point, inside the medium budget. Source: discovery coaching. (2026-12-10T20:11:19Z)
+- P0 exchange (scope): Q: What is out? / A: A Link header, a notice page, removal of v1, headers on v2. Source: ADR-0021. (2026-12-10T20:11:19Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000007 precedent. (2026-12-10T20:11:19Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The headers hold fixed dates and no request data. (2026-12-10T20:11:19Z)
+- P0 exchange (risks): Q: Main risks? / A: The fallback or a 405 skipping the headers (medium, medium). A loose prefix matching v10 (medium, low). (2026-12-10T20:11:19Z)
+- Scope Lock (happy path): A client calls v1 and gets the user with both retirement headers [source: agent] (2026-12-10T20:11:19Z)
+- Scope Lock (first-run path): The server starts with v1 marked as retiring and needs no set-up [source: agent] (2026-12-10T20:11:19Z)
+- Scope Lock (error path): A v1 404, 400, or 405 carries both headers. v2 and unknown versions carry neither [source: agent] (2026-12-10T20:11:19Z)
+- Scope Lock (cross-session continuity): not applicable, the dates are constants [source: agent] (2026-12-10T20:11:19Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T20:11:19Z)
