@@ -78,9 +78,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T19:47:53Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T19:52:37Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `284` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -100,3 +100,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-10T19:51:26Z)
 - Done: U3 (content, inline, none, 2026-12-10T19:51:26Z)
 - Deviation: the api-index v1 rows now read Deprecated, and one strategy sentence names the headers, to stay under the 300-word limit (2026-12-10T19:51:43Z)
+- Tests run: full suite: 285 passed, 0 failed (pytest 40, jest 50, go 33, phpunit 41, dotnet 59, java 38, rust 24), exit 0 (2026-12-10T19:52:36Z)
+- Complete: P2 (2026-12-10T19:52:37Z)
+- Complete: P2 (2026-12-10T19:52:37Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:52:37Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
