@@ -35,3 +35,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- 0 Baseline: clean clone at 5332ad4, pytest 26 passed, jest 28 passed, output in the scratchpad (2026-12-10T12:53:29Z)
+- 0 Backlog: leave 0000008, it serves no Go row (2026-12-10T12:53:29Z)
+- 0 Scope Lock (happy path): A client fetches user 1 on v1 and v2 and gets the shape for each version [source: agent] (2026-12-10T12:53:47Z)
+- 0 Scope Lock (first-run path): The server starts with two seeded users and needs no set-up [source: agent] (2026-12-10T12:53:47Z)
+- 0 Scope Lock (error path): An unknown id returns 404 USER_NOT_FOUND, a bad id 400, an unknown version 404 [source: agent] (2026-12-10T12:53:47Z)
+- 0 Scope Lock (cross-session continuity): not applicable, the service holds no changing state [source: agent] (2026-12-10T12:53:47Z)
+- 0 Scope Lock complete. All four scenario paths captured. (2026-12-10T12:53:47Z)
+- 0 Adoption mode: standard-iterative (src/ beside archive 0000002) (2026-12-10T12:53:54Z)
+- 0 P0 exchange (problem): Q: Who is the user and what is the problem? / A: A developer who wants two major API versions side by side in one Go codebase. Source: north-star goal, roadmap row 3. (2026-12-10T12:53:54Z)
+- 0 P0 exchange (contract): Q: Which contract? / A: The shared users contract from ADR-0001. A non-integer id returns 400, as in NestJS. Source: ADR-0001. (2026-12-10T12:53:54Z)
+- 0 P0 exchange (stack): Q: Which router and test toolchain? / A: Standard library net/http with Go 1.22 patterns, go test, httptest. No third-party module. Source: good practice. (2026-12-10T12:53:54Z)
+- 0 P0 exchange (decomposition): Q: Does it fit the budget? / A: Size M, 2 points, inside the medium budget. Source: discovery coaching. (2026-12-10T12:53:54Z)
+- 0 P0 exchange (scope): Q: What is out? / A: Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI. Sunset headers stay in backlog 0000008. Source: ADR-0004. (2026-12-10T12:53:54Z)
+- 0 P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms locally, 90% statement coverage, no govulncheck finding. Source: 0000001 precedent. (2026-12-10T12:53:54Z)
+- 0 P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. Synthetic public data, no PII. (2026-12-10T12:53:54Z)
+- 0 P0 exchange (risks): Q: Main risks? / A: A stale generated import file hides a new version (medium, medium), a test guards it. The host blocks go.dev, so the latest Go is unknown (high, low). (2026-12-10T12:53:54Z)
+- 0 P0 exchange (convention): Q: How do versions join by convention? / A: Each vN package registers itself in init(). go generate writes the blank imports from the folder list. A test fails if that file is stale. Source: north-star goal. (2026-12-10T12:53:58Z)
