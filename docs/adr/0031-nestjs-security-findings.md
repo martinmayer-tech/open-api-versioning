@@ -1,7 +1,7 @@
 ---
 title: "ADR 0031: NestJS security findings fixed by header changes, an id pipe, and a scriptless install"
 summary: "The NestJS prototype drops X-Powered-By, sends nosniff, bounds the id, turns off package scripts, and pins its runner. The 404 path echo stays accepted."
-status: "proposed"
+status: "accepted"
 component: "typescript-nestjs-versions"
 version: "0.16.0"
 ---
