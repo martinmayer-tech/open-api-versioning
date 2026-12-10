@@ -38,3 +38,14 @@ async fn non_integer_id_rejected() {
     assert_eq!(status, 400);
     assert_eq!(body["error"]["code"], "INVALID_ID");
 }
+
+#[tokio::test]
+async fn non_utf8_id_gets_json_error() {
+    // Covers REQ-001 AC-3
+    let (status, body) = get(seed_app(), "/api/v1/users/%FF%FE").await;
+    assert_eq!(status, 400);
+    assert_eq!(
+        body,
+        json!({"error": {"code": "INVALID_ID", "message": "The id is not valid UTF-8."}})
+    );
+}

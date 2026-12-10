@@ -1,8 +1,8 @@
 # Test Coverage - rust-axum-versions
 
-**Line coverage of the app:** 92%, 88 of 95 lines (target 90% or more)
+**Line coverage of the app:** 93%, 97 of 104 lines (target 90% or more)
 
-**Test count:** 22
+**Test count:** 24
 
 ## Test files
 

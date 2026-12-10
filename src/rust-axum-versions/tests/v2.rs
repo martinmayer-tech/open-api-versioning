@@ -37,3 +37,11 @@ async fn non_integer_id_rejected() {
         json!({"error": {"code": "INVALID_ID", "message": "The id \"abc\" is not an integer."}})
     );
 }
+
+#[tokio::test]
+async fn non_utf8_id_gets_json_error() {
+    // Covers REQ-002 AC-3
+    let (status, body) = get(seed_app(), "/api/v2/users/%FF%FE").await;
+    assert_eq!(status, 400);
+    assert_eq!(body["error"]["code"], "INVALID_ID");
+}

@@ -2,6 +2,7 @@
 
 use axum::{
     Json,
+    extract::{Path, rejection::PathRejection},
     http::StatusCode,
     response::{IntoResponse, Response},
 };
@@ -72,6 +73,10 @@ impl ErrorBody {
         Self::new("INVALID_ID", format!("The id \"{raw}\" is not an integer."))
     }
 
+    pub fn unreadable_id() -> Self {
+        Self::new("INVALID_ID", "The id is not valid UTF-8.".into())
+    }
+
     fn new(code: &'static str, message: String) -> Self {
         Self {
             error: Detail { code, message },
@@ -80,13 +85,21 @@ impl ErrorBody {
 }
 
 /// Parses the raw id, reads the user, and returns 200 with the version's shape, 400, or 404.
+/// A path segment that is not valid UTF-8 also gets the JSON 400 body.
 pub fn respond<T: Serialize>(
     state: &AppState,
-    raw_id: &str,
+    path: Result<Path<String>, PathRejection>,
     shape: impl Fn(&User) -> T,
 ) -> Response {
-    let Some(id) = parse_user_id(raw_id) else {
-        return (StatusCode::BAD_REQUEST, Json(ErrorBody::invalid_id(raw_id))).into_response();
+    let Ok(Path(raw_id)) = path else {
+        return (StatusCode::BAD_REQUEST, Json(ErrorBody::unreadable_id())).into_response();
+    };
+    let Some(id) = parse_user_id(&raw_id) else {
+        return (
+            StatusCode::BAD_REQUEST,
+            Json(ErrorBody::invalid_id(&raw_id)),
+        )
+            .into_response();
     };
     match state.users.find(id) {
         Some(user) => Json(shape(&user)).into_response(),

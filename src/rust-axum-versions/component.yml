@@ -74,9 +74,9 @@ risk:
 
 quality:
   testCoverage:
-    unit: 92
-    integration: 92
-    e2e: 92
+    unit: 93
+    integration: 93
+    e2e: 93
   techDebt: []
   quirks:
     - "build.rs writes the version modules and versions::all() to OUT_DIR, because Rust has no runtime reflection"

@@ -9,4 +9,4 @@
 | The version list lives in `OUT_DIR`, so a reader sees it only in the build output | high | low | A convention test checks that the app holds exactly the two version files |
 | A crate gains a known vulnerability | low | medium | OSV-Scanner checks `Cargo.lock` in CI (ADR-0020) |
 | crates.io becomes unreachable from the build host or CI | low | high | None. A build and the tests need crates.io |
-| Someone binds the app to a public interface through `ADDR` | low | medium | The default address is `127.0.0.1:8080`. The README warns that no auth exists (ADR-0004) |
+| Someone binds the app to a public interface through `ADDR` | medium | medium | The default address is `127.0.0.1:8080`. The README warns that no auth exists (ADR-0004) |

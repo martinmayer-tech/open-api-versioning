@@ -21,7 +21,7 @@ A v2 request for user 1 returns this body:
 {"id":1,"givenName":"Ada","familyName":"Lovelace"}
 ```
 
-The `id` path parameter is an integer of one to nine ASCII digits. Any other value returns 400 with the error body below.
+The `id` path parameter is an integer of one to nine ASCII digits. Any other value returns 400 with the error body below. A segment that is not valid UTF-8 gets the message `The id is not valid UTF-8.`
 
 ## Error body
 

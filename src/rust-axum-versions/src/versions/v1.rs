@@ -2,7 +2,7 @@
 
 use axum::{
     Router,
-    extract::{Path, State},
+    extract::{Path, State, rejection::PathRejection},
     response::Response,
     routing::get,
 };
@@ -25,8 +25,8 @@ struct UserV1 {
     name: String,
 }
 
-async fn get_user(State(state): State<AppState>, Path(raw_id): Path<String>) -> Response {
-    users::respond(&state, &raw_id, |user| UserV1 {
+async fn get_user(State(state): State<AppState>, path: Result<Path<String>, PathRejection>) -> Response {
+    users::respond(&state, path, |user| UserV1 {
         id: user.id,
         name: format!("{} {}", user.given_name, user.family_name),
     })

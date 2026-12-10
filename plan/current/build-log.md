@@ -131,3 +131,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Live check: 8 of 9 criteria verified with a temporary v3.rs. REQ-003 AC-3 is not-verifiable live. p95 2.09 ms (2026-12-10T17:55:36Z)
 - Archetype gates: none installed, exit 0 (2026-12-10T17:55:36Z)
 - Docs edit pass: 2 cycles, 10 fixes, prose-check and docs-check exit 0 (2026-12-10T17:55:50Z)
+- Rework: REQ-001 (U1): security S-006, a non-UTF-8 id got a plain-text 400. respond now maps the path rejection to INVALID_ID (2026-12-10T18:02:55Z)
+- Tests run: REQ-001, REQ-002: crate suite 24 passed, line coverage 93.27%, clippy clean (2026-12-10T18:02:55Z)
