@@ -20,7 +20,11 @@ ADR-0021 sets the header values for every prototype. Each Go version package joi
 ## Decision
 
 - `versions.Retirement` holds both times and formats both headers.
-- A version package calls `versions.Retire(name, retirement)` in `init()`, next to `versions.Register`. `Retire` panics on a bad name, a duplicate, or a sunset that is not after the deprecation.
+- A version package calls `versions.Retire(name, retirement)` in `init()`, next to `versions.Register`. `Retire` panics on any of these inputs:
+  - a name that does not match `v[0-9]+`
+  - a zero deprecation or sunset time
+  - a sunset that does not come after the deprecation
+  - a name that already has a retirement
 - `app.NewWith` wraps the handler of each retiring version. The wrapper sets the headers before the version handler runs. `app.NewFrom` keeps its signature and declares no retirements.
 
 ## Alternatives Considered
@@ -41,7 +45,7 @@ ADR-0021 sets the header values for every prototype. Each Go version package joi
 
 **Positive:**
 - Every v1 response that reaches the v1 handler carries the headers, errors included.
-- `/api/v10/` cannot get the v1 headers, because only v1's own handler adds them.
+- `/api/v10/` cannot get the v1 headers, because the mux mounts the wrapper only under `/api/v1/`.
 
 **Negative:**
 - The mux redirect from `/api/v1` to `/api/v1/` carries no header. It is not a v1 response.

@@ -14,7 +14,7 @@ internal/
   users/                     User, Service, SeedStore and the shared handler
   versions/
     registry.go              Registry, Register and All
-    retirement.go            Retirement, Retire and AllRetirements
+    retirement.go            Retirement, Retirements, Retire and AllRetirements
     all/                     generate.go and the generated all_gen.go
     v1/                      v1 factory for /api/v1
     v2/                      v2 factory for /api/v2
