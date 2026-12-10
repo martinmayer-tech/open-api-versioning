@@ -90,3 +90,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T20:13:19Z)
 - Done: U1 (code, inline, none, 2026-12-10T20:13:19Z)
 - Tests run: REQ-002: tests/retirement.rs (2026-12-10T20:13:19Z)
+- RED: U2 (2026-12-10T20:13:40Z)
+- GREEN: U2 (2026-12-10T20:14:21Z)
+- Done: U2 (code, inline, none, 2026-12-10T20:14:21Z)
+- Tests run: REQ-001, REQ-002: tests/retirement_headers.rs, tests/convention.rs, tests/live_server.rs. cargo test passed 34 tests, cargo llvm-cov 95.36% lines, fmt and clippy clean (2026-12-10T20:14:22Z)

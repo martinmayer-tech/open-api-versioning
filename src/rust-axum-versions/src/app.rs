@@ -2,10 +2,16 @@
 
 use std::{io, sync::Arc};
 
-use axum::{Router, http::StatusCode};
+use axum::{
+    Router,
+    extract::Request,
+    http::{HeaderValue, StatusCode},
+    middleware::{self, Next},
+    response::Response,
+};
 use tokio::net::TcpListener;
 
-use crate::users::UserService;
+use crate::{Retirement, users::UserService};
 
 /// The router state. One service reaches every version handler.
 #[derive(Clone)]
@@ -23,12 +29,51 @@ impl AppState {
 
 /// Each `src/versions/vN.rs` file holds a `Version` type that implements this trait.
 pub trait ApiVersion {
+    /// A retiring version sets its deprecation and sunset times here (ADR-0028).
+    const RETIREMENT: Option<Retirement> = None;
+
     fn routes() -> Router<AppState>;
 }
 
 /// Builds the app from every version that `build.rs` found.
 pub fn app(state: AppState) -> Router {
-    build_app(state, crate::versions::all())
+    with_retirements(
+        build_app(state, crate::versions::all()),
+        crate::versions::retirements(),
+    )
+}
+
+/// Adds `Deprecation` and `Sunset` to every response under `/api/vN/` for each retiring N.
+/// The layer wraps the whole router, so fallback and 405 responses carry the headers too.
+pub fn with_retirements(router: Router, retirements: Vec<(u32, Option<Retirement>)>) -> Router {
+    let retiring: Arc<Vec<(String, HeaderValue, HeaderValue)>> = Arc::new(
+        retirements
+            .into_iter()
+            .filter_map(|(n, retirement)| retirement.map(|r| (n, r)))
+            .map(|(n, r)| {
+                (
+                    format!("/api/v{n}/"),
+                    HeaderValue::from_str(&r.deprecation_header()).expect("an ASCII value"),
+                    HeaderValue::from_str(&r.sunset_header()).expect("an ASCII value"),
+                )
+            })
+            .collect(),
+    );
+    router.layer(middleware::from_fn(move |request: Request, next: Next| {
+        let retiring = Arc::clone(&retiring);
+        async move {
+            let found = retiring
+                .iter()
+                .find(|(prefix, _, _)| request.uri().path().starts_with(prefix.as_str()))
+                .map(|(_, deprecation, sunset)| (deprecation.clone(), sunset.clone()));
+            let mut response: Response = next.run(request).await;
+            if let Some((deprecation, sunset)) = found {
+                response.headers_mut().insert("deprecation", deprecation);
+                response.headers_mut().insert("sunset", sunset);
+            }
+            response
+        }
+    }))
 }
 
 /// Nests each version router under `/api/vN`. Any other path returns 404 with an empty body.

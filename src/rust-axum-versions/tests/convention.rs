@@ -59,6 +59,7 @@ async fn new_version_file_mounts_itself() {
     let generated = discover::render(&dir, &[1, 2, 3]);
     assert!(generated.contains("pub mod v3;"));
     assert!(generated.contains("(3, <v3::Version as crate::ApiVersion>::routes()),"));
+    assert!(generated.contains("(3, <v3::Version as crate::ApiVersion>::RETIREMENT),"));
     fs::remove_dir_all(&dir).unwrap();
 
     let mut found = versions::all();

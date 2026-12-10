@@ -39,5 +39,11 @@ pub fn render(dir: &Path, versions: &[u32]) -> String {
         out += &format!("        ({v}, <v{v}::Version as crate::ApiVersion>::routes()),\n");
     }
     out += "    ]\n}\n";
+    out += "\n/// Every version, in order, with its retirement or `None`.\n";
+    out += "pub fn retirements() -> Vec<(u32, Option<crate::Retirement>)> {\n    vec![\n";
+    for v in versions {
+        out += &format!("        ({v}, <v{v}::Version as crate::ApiVersion>::RETIREMENT),\n");
+    }
+    out += "    ]\n}\n";
     out
 }
