@@ -35,6 +35,7 @@ public sealed class UsersCoreTests
     [InlineData(" 1")]
     [InlineData("1000000000")]
     [InlineData("١")]
+    [InlineData("1\n")]
     public void TryParseRejectsOtherValues(string raw) => Assert.False(UserId.TryParse(raw, out _));
 
     [Fact]

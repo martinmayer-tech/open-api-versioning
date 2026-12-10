@@ -139,3 +139,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Archetype gates: none installed, exit 0 (2026-12-10T13:46:36Z)
 - Tests run: clean clone at 4967ad7: 139 passed, 0 failed. No new or inherited failing suite (2026-12-10T13:47:14Z)
 - Docs edit pass: 2 cycles, 7 subagent fixes, prose-check and docs-check exit 0. The agent reverted one fix: live output writes quotes as a backslash escape, not u0022 (2026-12-10T13:47:29Z)
+- Rework: REQ-001 (U1): S-005, the id pattern accepted a trailing newline. The pattern now ends with backslash z, and a test rejects 1 plus newline (2026-12-10T13:50:33Z)
+- Security: critical 0, high 0, medium 2 open, low 7, informational 9. S-005 fixed in P3 (2026-12-10T13:50:33Z)
+- Tests run: REQ-001: Api.Tests/Users/UsersCoreTests.cs and the full dotnet suite, 36 passed (2026-12-10T13:50:33Z)

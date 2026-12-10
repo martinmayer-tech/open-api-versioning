@@ -2,7 +2,7 @@
 
 **Line coverage of the `Api` assembly:** 100% (target 90% or more)
 
-**Test count:** 35
+**Test count:** 36
 
 ## Test files
 

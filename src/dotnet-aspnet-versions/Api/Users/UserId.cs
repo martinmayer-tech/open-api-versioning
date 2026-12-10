@@ -12,6 +12,6 @@ public static partial class UserId
         return Digits().IsMatch(raw) && int.TryParse(raw, out id);
     }
 
-    [GeneratedRegex("^[0-9]{1,9}$")]
+    [GeneratedRegex(@"^[0-9]{1,9}\z")]
     private static partial Regex Digits();
 }
