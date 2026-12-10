@@ -128,3 +128,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 2 cycles, 7 fixes in ADR-0026, api-index, and the component README. Prose-check exit 0. (2026-12-10T19:54:45Z)
 - Tests run: clean clone at 367dc0c: 285 passed, 0 failed. No new or inherited failing suite (2026-12-10T19:55:27Z)
 - Complete: P3 (2026-12-10T19:55:30Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:55:32Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
