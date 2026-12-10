@@ -30,7 +30,7 @@
 - Components: `java-spring-versions`: serves the users contract in v1 and v2 from one Spring Boot app
 - Data ownership: `java-spring-versions` owns its in-memory user seed
 - Deployment: one local JVM process (`./mvnw spring-boot:run`), bound to `127.0.0.1`
-- API versioning: Spring Framework 7 reads the version from path segment 1 (`spring.mvc.apiversion.use.path-segment=1`). `VersionedHandlerMapping` reads `vN` from each controller's package `apiversions.versions.vN`. It prefixes `/api/v{version}`, sets version N, and registers N as supported. Each version package holds its own `UsersController` and response record. Spring injects one `UserService` bean, `SeedUserService`, by constructor. A test swaps it with `@MockitoBean` or a `@TestConfiguration` bean.
+- API versioning: Spring Framework 7 reads the version from path segment 1 (`spring.mvc.apiversion.use.path-segment=1`). `VersionedHandlerMapping` reads `vN` from each controller's package `apiversions.versions.vN`. It prefixes `/api/v{version}`, sets version N, and registers N as supported. Each version package holds its own `UsersController` and response record. Spring injects one `UserService` bean, `SeedUserService`, by constructor. A test swaps it with one `@TestBean` field.
 - Unknown version: an exception handler maps `InvalidApiVersionException` to 404 with an empty body.
 
 ## Component Paths
@@ -39,7 +39,6 @@
 - plan/
 - .github/workflows/
 - product.yml
-- ravintio-overrides/library-standards/java/
 
 ## Scope
 - In: v1 and v2 users endpoints, package-convention versioning, one Spring-managed service, CI job
