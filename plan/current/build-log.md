@@ -137,3 +137,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Semantic correctness: 9 of 9 criteria map to tests tagged Covers REQ-nnn AC-n (2026-12-10T13:46:36Z)
 - Live check: 8 of 9 criteria verified on Kestrel with a temporary V3. REQ-003 AC-3 is not-verifiable live (2026-12-10T13:46:36Z)
 - Archetype gates: none installed, exit 0 (2026-12-10T13:46:36Z)
+- Tests run: clean clone at 4967ad7: 139 passed, 0 failed. No new or inherited failing suite (2026-12-10T13:47:14Z)
