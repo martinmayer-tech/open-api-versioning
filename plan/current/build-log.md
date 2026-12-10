@@ -95,3 +95,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T21:10:56Z)
 - Tests run: REQ-002: internal/app/listen_test.go, test/system/server_test.go, go test ./... passed (2026-12-10T21:10:57Z)
 - Done: U2 (code, inline, none, 2026-12-10T21:10:57Z)
+- Self-correction: the first U2 RED run hung, because the old server listened on 0.0.0.0. The test now stops the binary after 10 seconds (2026-12-10T21:11:08Z)
+- RED: U3 (2026-12-10T21:11:08Z)
+- GREEN: U3 (2026-12-10T21:11:15Z)
+- Tests run: REQ-003: test/system/ci_test.go passed (2026-12-10T21:11:15Z)
+- Done: U3 (code, inline, none, 2026-12-10T21:11:15Z)
