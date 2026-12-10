@@ -125,3 +125,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Security review: inline, 8 low findings, none open above low (2026-12-10T19:53:24Z)
 - Archetype gates: none installed, exit 0 (2026-12-10T19:53:25Z)
 - Docs edit pass: dispatched to a subagent, 128 added lines (2026-12-10T19:53:25Z)
+- Docs edit pass: 2 cycles, 7 fixes in ADR-0026, api-index, and the component README. Prose-check exit 0. (2026-12-10T19:54:45Z)
