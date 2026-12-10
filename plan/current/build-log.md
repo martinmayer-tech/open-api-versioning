@@ -57,3 +57,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Run speed: standard (2026-12-10T04:35:30Z) (2026-12-10T04:35:30Z)
 - Design confirmed: agent (2026-12-10T04:35:30Z) (2026-12-10T04:35:30Z)
 - Complete: P0 (2026-12-10T04:35:30Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T04:35:39Z` |
+| End | `2026-12-10T04:36:54Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `75` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `2` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | `none` |
+- Version: @nestjs/core 12.6.3 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:53Z)
+- Version: @nestjs/common 12.6.3 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:53Z)
+- Version: @nestjs/platform-express 12.6.3 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:53Z)
+- Version: @nestjs/testing 12.6.3 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:53Z)
+- Version: reflect-metadata 0.2.2 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: rxjs 7.8.2 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: typescript 7.0.2 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: jest 30.5.2 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: @swc/core 1.16.30 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: @swc/jest 0.2.39 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: supertest 7.3.2 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: @types/jest 30.0.0 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: @types/supertest 7.2.1 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Version: @types/node 26.6.11 latest at registry.npmjs.org (2026-12-10T04:36:53Z) (2026-12-10T04:36:54Z)
+- Agents: 2 subagents for requirements (sonnet, primary) and scope, risk, glossary (haiku, cheaper) (2026-12-10T04:36:54Z)
+- Complete: P1 (2026-12-10T04:36:54Z)
