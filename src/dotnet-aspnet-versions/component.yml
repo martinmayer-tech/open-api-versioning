@@ -2,7 +2,7 @@
 id: "dotnet-aspnet-versions"
 name: "ASP.NET Core Versions Prototype"
 feature: "0000005-dotnet-aspnet-versions"
-version: "0.5.0"
+version: "0.6.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"

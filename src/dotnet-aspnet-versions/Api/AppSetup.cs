@@ -1,4 +1,5 @@
 using Api.Users;
+using Api.Versions;
 using Asp.Versioning;
 using Asp.Versioning.Conventions;
 
@@ -14,14 +15,16 @@ public static class AppSetup
         AddServices(builder.Services);
 
         var app = builder.Build();
+        app.UseMiddleware<RetirementHeaders>();
         app.MapControllers();
         return app;
     }
 
-    /// <summary>Registers the user service and the namespace versioning convention.</summary>
+    /// <summary>Registers the user service, the retiring versions, and the namespace versioning convention.</summary>
     public static void AddServices(IServiceCollection services)
     {
         services.AddSingleton<IUserService, SeedUserService>();
+        services.AddSingleton<RetiringVersions>();
         services.AddControllers().AddApplicationPart(typeof(AppSetup).Assembly);
         services
             .AddApiVersioning(options => options.ApiVersionReader = new UrlSegmentApiVersionReader())

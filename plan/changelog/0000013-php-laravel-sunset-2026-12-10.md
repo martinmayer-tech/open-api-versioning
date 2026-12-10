@@ -2,7 +2,7 @@
 
 **Feature:** PHP Laravel sunset headers
 **Version:** 0.11.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#13](https://github.com/martinmayer-tech/open-api-versioning/pull/13). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 

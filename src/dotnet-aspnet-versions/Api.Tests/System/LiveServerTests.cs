@@ -78,4 +78,17 @@ public sealed class LiveServerTests : IAsyncLifetime
         TestContext.Current.SendDiagnosticMessage($"p95 {p95:F2} ms");
         Assert.True(p95 < 50, $"p95 {p95:F2} ms");
     }
+
+    // Covers 0000014 REQ-001 over TCP: v1 carries both headers, v2 carries neither.
+    [Fact]
+    public async Task RetirementHeadersOverTcp()
+    {
+        var v1 = await _client!.GetAsync("/api/v1/users/999", TestContext.Current.CancellationToken);
+        var v2 = await _client.GetAsync("/api/v2/users/1", TestContext.Current.CancellationToken);
+
+        Assert.Equal("@1796083200", v1.Headers.GetValues("Deprecation").Single());
+        Assert.Equal("Wed, 30 Jun 2027 23:59:59 GMT", v1.Headers.GetValues("Sunset").Single());
+        Assert.False(v2.Headers.Contains("Deprecation"));
+        Assert.False(v2.Headers.Contains("Sunset"));
+    }
 }
