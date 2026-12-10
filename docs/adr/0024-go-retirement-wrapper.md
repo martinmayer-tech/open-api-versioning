@@ -1,7 +1,7 @@
 ---
 title: "ADR 0024: Go retirement headers from an init() call and a handler wrapper"
 summary: "A Go version package calls versions.Retire in init(), and app.New wraps that version's handler to add the Deprecation and Sunset headers."
-status: "proposed"
+status: "accepted"
 component: "go-versions"
 version: "0.10.0"
 ---
