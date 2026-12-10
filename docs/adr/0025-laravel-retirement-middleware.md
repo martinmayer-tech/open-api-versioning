@@ -1,7 +1,7 @@
 ---
 title: "ADR 0025: Laravel retirement headers from a version file and one global middleware"
 summary: "A Laravel version folder holds a retirement.php file, and one global middleware adds the Deprecation and Sunset headers to that version's responses."
-status: "proposed"
+status: "accepted"
 component: "php-laravel-versions"
 version: "0.11.0"
 ---
