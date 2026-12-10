@@ -26,11 +26,45 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T14:19:03Z` |
+| End | `2026-12-10T14:21:25Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `142` |
+| Model tier | primary |
+| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Baseline: clean clone at main plus record, 178 passed across six components, 0 failed (2026-12-10T14:21:22Z)
+- Backlog: leave 0000008. axum has no version headers built in, and this row does not need them (2026-12-10T14:21:22Z)
+- Adoption mode: standard-iterative (src/ beside archive 0000006) (2026-12-10T14:21:22Z)
+- P0 exchange (problem): Q: Who is the user? / A: A developer who wants two API versions in one axum codebase. Source: roadmap row 7. (2026-12-10T14:21:22Z)
+- P0 exchange (contract): Q: Which contract? / A: The shared users contract from ADR-0001, with 400 INVALID_ID. Source: ADR-0001. (2026-12-10T14:21:22Z)
+- P0 exchange (convention): Q: How do versions join? / A: A build script finds src/versions/vN.rs files, each with an ApiVersion type. Source: spike. (2026-12-10T14:21:22Z)
+- P0 exchange (stack): Q: Which runtime? / A: Rust 1.100 stable, axum 0.8.9, tokio 1.54. Source: discovery. (2026-12-10T14:21:22Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size M, 2 points, inside the medium budget. Source: discovery coaching. (2026-12-10T14:21:22Z)
+- P0 exchange (scope): Q: What is out? / A: Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI. Source: ADR-0004. (2026-12-10T14:21:22Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms locally, 90% line coverage, no known vulnerable dependency. Source: 0000006 precedent. (2026-12-10T14:21:22Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. Synthetic public data, no PII. (2026-12-10T14:21:22Z)
+- P0 exchange (risks): Q: Main risks? / A: The build script skips a badly named file (medium, low). A missing Version type fails the build (medium, low). (2026-12-10T14:21:22Z)
+- Scope Lock (happy path): A client fetches user 1 on v1 and v2 and gets the shape for each version [source: agent] (2026-12-10T14:21:22Z)
+- Scope Lock (first-run path): The app starts with two seeded users and needs no set-up beyond cargo run [source: agent] (2026-12-10T14:21:23Z)
+- Scope Lock (error path): An unknown id returns 404 USER_NOT_FOUND, a bad id 400, an unknown version 404 [source: agent] (2026-12-10T14:21:23Z)
+- Scope Lock (cross-session continuity): not applicable, the service holds no changing state [source: agent] (2026-12-10T14:21:23Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T14:21:23Z)
+- Design confirmed: agent (2026-12-10T14:21:23Z)
+- Complete: P0 (2026-12-10T14:21:25Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T14:21:25Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-north-star, ravintio-orchestrator |
+| Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
