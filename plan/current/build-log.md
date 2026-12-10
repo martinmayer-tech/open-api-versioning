@@ -106,14 +106,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T20:05:23Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T20:08:06Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `163` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Deviation: the pom version moves to 0.7.0 to match component.yml, as earlier rows did for their manifests. mvnw verify passed after the change (2026-12-10T20:06:39Z)
 - Docs edit pass: 1 cycle, 7 fixes in ADR-0027, the component README, interface-contract, and test-coverage. Prose-check exit 0. (2026-12-10T20:06:39Z)
@@ -125,3 +125,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Archetype gates: none installed, exit 0 (2026-12-10T20:07:07Z)
 - Docs edit pass: dispatched to a subagent, more than 30 added lines (2026-12-10T20:07:07Z)
 - Tests run: clean clone at 491a306: 315 passed, 0 failed. No new or inherited failing suite (2026-12-10T20:08:06Z)
+- Complete: P3 (2026-12-10T20:08:06Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T20:08:06Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
