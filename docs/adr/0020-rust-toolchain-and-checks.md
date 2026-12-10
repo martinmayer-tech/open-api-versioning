@@ -1,7 +1,7 @@
 ---
 title: "ADR 0020: Rust toolchain and CI checks for the axum prototype"
 summary: "The axum prototype targets Rust 1.100 stable on edition 2024, gates line coverage with cargo-llvm-cov, and scans Cargo.lock with OSV-Scanner."
-status: "proposed"
+status: "accepted"
 component: "rust-axum-versions"
 version: "0.7.0"
 ---

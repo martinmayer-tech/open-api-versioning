@@ -93,5 +93,5 @@ flowchart LR
 - ADR-0013 and ADR-0014: The ASP.NET Core component owns its own in-memory user seed. It targets .NET 10 LTS.
 - ADR-0015: `VersionedHandlerMapping` gives each `apiversions.versions.vN` controller the prefix `/api/vN` and version N.
 - ADR-0016 and ADR-0017: The Spring Boot component owns its own user seed. CI scans its dependencies with OSV-Scanner.
-- ADR-0018 (proposed): `build.rs` finds each `src/versions/vN.rs` file, and `app()` nests its router under `/api/vN`.
-- ADR-0019 and ADR-0020 (proposed): The axum component owns its own user seed. CI gates coverage and scans `Cargo.lock` with OSV-Scanner.
+- ADR-0018: `build.rs` finds each `src/versions/vN.rs` file, and `app()` nests its router under `/api/vN`.
+- ADR-0019 and ADR-0020: The axum component owns its own user seed. CI gates coverage and scans `Cargo.lock` with OSV-Scanner.

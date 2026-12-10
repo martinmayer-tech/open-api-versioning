@@ -1,7 +1,7 @@
 ---
 title: "ADR 0018: Rust axum versions found by a build script"
 summary: "A build script lists each src/versions/vN.rs file, and the app nests each version's router under /api/vN."
-status: "proposed"
+status: "accepted"
 component: "rust-axum-versions"
 version: "0.7.0"
 ---

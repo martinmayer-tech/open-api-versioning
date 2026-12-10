@@ -1,7 +1,7 @@
 ---
 title: "ADR 0019: In-memory user seed owned by the Rust axum prototype"
 summary: "The rust-axum-versions component owns its two-user in-memory seed, and no other component reads it."
-status: "proposed"
+status: "accepted"
 component: "rust-axum-versions"
 version: "0.7.0"
 ---
