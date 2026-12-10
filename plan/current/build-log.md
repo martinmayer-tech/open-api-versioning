@@ -90,3 +90,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: discover_versions now yields a third item, so test_app_factory.py unpacks it. The P1 scan had missed the test (2026-12-10T18:58:24Z)
 - Tests run: REQ-002: tests/unit/test_lifecycle.py, tests/api/test_retirement.py, tests/unit/test_app_factory.py (2026-12-10T18:58:24Z)
 - Done: U1 (code, inline, none, 2026-12-10T18:58:24Z)
+- RED: U2 (2026-12-10T18:58:33Z)
+- GREEN: U2 (2026-12-10T18:58:49Z)
+- Tests run: REQ-001: tests/api/test_v1.py, tests/system/test_live_server.py, component suite 40 passed, coverage 100% (2026-12-10T18:58:49Z)
+- Done: U2 (code, inline, none, 2026-12-10T18:58:49Z)
