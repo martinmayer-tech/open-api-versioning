@@ -1,7 +1,7 @@
 ---
 title: "ADR 0007: In-memory user seed owned by the NestJS prototype"
 summary: "The typescript-nestjs-versions component owns its two-user in-memory seed, and no other component reads it."
-status: "proposed"
+status: "accepted"
 component: "typescript-nestjs-versions"
 version: "0.1.0"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "ADR 0006: NestJS version modules loaded by folder convention"
 summary: "The NestJS app loads each src/versions/vN module by folder name, routes it with URI versioning, and injects one UserService from a core module."
-status: "proposed"
+status: "accepted"
 component: "typescript-nestjs-versions"
 version: "0.1.0"
 ---
