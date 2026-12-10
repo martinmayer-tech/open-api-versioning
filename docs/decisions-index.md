@@ -28,6 +28,7 @@
 | [ADR-0022](adr/0022-fastapi-retirement-middleware.md) | FastAPI retirement middleware | accepted |
 | [ADR-0023](adr/0023-nestjs-retirement-middleware.md) | NestJS retirement middleware | accepted |
 | [ADR-0024](adr/0024-go-retirement-wrapper.md) | Go retirement wrapper | accepted |
+| [ADR-0025](adr/0025-laravel-retirement-middleware.md) | Laravel retirement middleware | proposed |
 
 ## Status key
 
