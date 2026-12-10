@@ -35,3 +35,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000019. The entry closes in this run, and its folder goes now (2026-12-10T21:07:00Z)
+- Adoption mode: standard-iterative (src/go-versions exists) (2026-12-10T21:07:00Z)
+- P0 exchange (problem): Q: Who is the user? / A: A maintainer who needs the Go prototype with no open finding. Source: backlog 0000019. (2026-12-10T21:07:01Z)
+- P0 exchange (contract): Q: Does the users contract change? / A: No. The INVALID_ID message keeps the id, capped at 64 bytes. Source: ADR-0029. (2026-12-10T21:07:01Z)
+- P0 exchange (findings): Q: Do all 7 findings still hold on main? / A: Yes. Discovery checked each one. Source: discovery. (2026-12-10T21:07:01Z)
+- P0 exchange (stack): Q: Which runtime? / A: Unchanged, Go 1.27.0 with the standard library. CI pins 1.27.0 on ubuntu-26.04. Source: discovery. (2026-12-10T21:07:01Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 2 points, inside the medium budget. Source: discovery coaching. (2026-12-10T21:07:01Z)
+- P0 exchange (scope): Q: What is out? / A: Auth, rate limits, a Host header check, a LAN opt-in, and contract changes. Source: ADR-0004 and ADR-0029. (2026-12-10T21:07:01Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% statement coverage, both unchanged. Source: 0000003 precedent. (2026-12-10T21:07:01Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The run applies the ADR-0029 baseline. (source: ADR-0029) (2026-12-10T21:07:01Z)
+- P0 exchange (risks): Q: Main risks? / A: A binary test that needs go build (low, low). The echo cap splitting a character (medium, low). (2026-12-10T21:07:01Z)
+- Scope Lock (happy path): A client calls v1 and gets the user with nosniff [source: agent] (2026-12-10T21:07:01Z)
+- Scope Lock (first-run path): The server starts with no ADDR and listens on 127.0.0.1:8080 [source: agent] (2026-12-10T21:07:01Z)
+- Scope Lock (error path): ADDR=0.0.0.0:8080 exits 2, and a long id gets a 400 with a 64-byte echo [source: agent] (2026-12-10T21:07:01Z)
+- Scope Lock (cross-session continuity): not applicable, the app holds no state [source: agent] (2026-12-10T21:07:01Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T21:07:01Z)
+- Baseline: clean clone at main plus the run start, 387 passed across seven components, 0 failed (2026-12-10T21:07:01Z)
