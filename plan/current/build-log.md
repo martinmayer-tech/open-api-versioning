@@ -89,3 +89,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T17:47:56Z)
 - Tests run: REQ-003: src/users/tests.rs, 6 passed. cargo clippy with -D warnings is clean (2026-12-10T17:47:57Z)
 - Done: U1 (code, inline, none, 2026-12-10T17:47:57Z)
+- RED: U2 (2026-12-10T17:48:18Z)
+- GREEN: U2 (2026-12-10T17:48:25Z)
+- Tests run: REQ-001: tests/v1.rs, 4 passed (2026-12-10T17:48:25Z)
+- Done: U2 (code, inline, none, 2026-12-10T17:48:25Z)
