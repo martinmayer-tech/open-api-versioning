@@ -82,4 +82,15 @@ final class LiveServerTest extends TestCase
         fwrite(STDERR, sprintf("p95 = %.2f ms\n", $durations[94]));
         $this->assertLessThan(50.0, $durations[94]);
     }
+
+    // Covers 0000013 REQ-001 over TCP: v1 carries both headers, v2 carries neither.
+    public function test_retirement_headers_over_tcp(): void
+    {
+        $context = stream_context_create(['http' => ['ignore_errors' => true, 'header' => "Accept: application/json\r\n"]]);
+        file_get_contents(self::$base.'/api/v1/users/999', false, $context);
+        $this->assertContains('Deprecation: @1796083200', $http_response_header);
+        $this->assertContains('Sunset: Wed, 30 Jun 2027 23:59:59 GMT', $http_response_header);
+        file_get_contents(self::$base.'/api/v2/users/1', false, $context);
+        $this->assertSame([], preg_grep('/^(Deprecation|Sunset):/i', $http_response_header));
+    }
 }
