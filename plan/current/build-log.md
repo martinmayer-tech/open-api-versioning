@@ -77,9 +77,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T20:12:46Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T20:15:59Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `193` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -98,3 +98,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-10T20:14:59Z)
 - Done: U3 (content, inline, none, 2026-12-10T20:14:59Z)
 - Deviation: U2 also edits src/lib.rs to export with_retirements, and U3 sets the crate version to 0.8.0 in Cargo.toml and Cargo.lock. The execution plan now lists both (2026-12-10T20:15:03Z)
+- Tests run: full suite: 325 passed, 0 failed (2026-12-10T20:15:59Z)
+- Complete: P2 (2026-12-10T20:15:59Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T20:15:59Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
