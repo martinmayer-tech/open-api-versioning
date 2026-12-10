@@ -83,7 +83,7 @@ None.
 | NFR | Target | Measurement |
 |-----|--------|-------------|
 | Latency | p95 under 50 ms per request on the local host | 100 sequential requests in the system test |
-| Test coverage | 90% line coverage or more for the `Api` project | `coverlet.msbuild` threshold in the test run |
+| Test coverage | 90% line coverage or more for the `Api` project | `coverlet.MTP` threshold in the test run |
 | Security | No known vulnerable package | `dotnet list package --vulnerable --include-transitive` in P3 and CI |
 
 ## Constraints and Assumptions

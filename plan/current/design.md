@@ -55,7 +55,7 @@
 ## Dependencies
 - Upstream: none
 - Downstream: none
-- Approved dependencies: Asp.Versioning.Mvc (runtime). xunit.v3, xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, Microsoft.AspNetCore.Mvc.Testing, coverlet.msbuild (test). `dotnet list package --vulnerable` runs in CI.
+- Approved dependencies: Asp.Versioning.Mvc (runtime). xunit.v3, Microsoft.AspNetCore.Mvc.Testing, coverlet.MTP (test). Tests run on Microsoft.Testing.Platform, because xunit.v3 4 refuses VSTest on the .NET 10 SDK. `dotnet list package --vulnerable` runs in CI.
 
 ## Active Skills
 None

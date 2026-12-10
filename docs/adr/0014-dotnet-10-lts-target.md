@@ -22,6 +22,7 @@ NuGet lists `Microsoft.AspNetCore.Mvc.Testing` 11.0.1, so .NET 11 has shipped. T
 - Both projects target `net10.0`.
 - `Microsoft.AspNetCore.Mvc.Testing` stays on the 10.0 line. `Asp.Versioning.Mvc` 10.2.1 targets `net10.0`.
 - CI installs the .NET 10 SDK with `actions/setup-dotnet`, pinned to a commit SHA.
+- Tests run on Microsoft.Testing.Platform, which `global.json` selects. xunit.v3 4 refuses VSTest on the .NET 10 SDK, so `coverlet.MTP` replaces `coverlet.msbuild`.
 
 ## Alternatives Considered
 

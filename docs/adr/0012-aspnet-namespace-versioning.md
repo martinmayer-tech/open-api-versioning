@@ -22,6 +22,7 @@ The north star asks for parallel major versions joined by injection and conventi
 - `AppSetup` adds `Asp.Versioning.Mvc` 10 with `UrlSegmentApiVersionReader` and `VersionByNamespaceConvention`.
 - Each version controller lives in namespace `Api.Versions.VN` and declares the route template `api/v{version:apiVersion}/users`. The convention reads version N from the namespace.
 - `AppSetup` registers `SeedUserService` for `IUserService` as a singleton. Each controller takes `IUserService` by constructor injection.
+- Each controller passes its render step to the shared `UserResponder`, so a version file holds only its route and its shape.
 - `UserId.TryParse` accepts 1 to 9 digits. Any other id returns a 400 `INVALID_ID` body. An unknown id returns a 404 `USER_NOT_FOUND` body.
 
 ## Alternatives Considered

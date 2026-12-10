@@ -26,7 +26,7 @@
 | ID | Category | Requirement | Target | Measurement |
 |----|----------|------------|--------|-------------|
 | NFR-001 | Performance | Read latency on the local host | p95 under 50 ms | 100 sequential requests in the system test |
-| NFR-002 | Quality | Line coverage of the `Api` project | 90% or more | `coverlet.msbuild` threshold in the test run |
+| NFR-002 | Quality | Line coverage of the `Api` project | 90% or more | `coverlet.MTP` threshold in the test run |
 | NFR-003 | Security | Known vulnerable NuGet packages | 0 | `dotnet list package --vulnerable --include-transitive` in P3 and in CI |
 
 ## API Summary
@@ -97,7 +97,7 @@ Units: U1 solution, users core, app set-up, and error bodies. U2 V1 folder. U3 V
 | U2 | U1 | `Api/Versions/V1/`, `Api.Tests/Versions/V1Tests.cs` | 2 | none | build:bin-obj |
 | U3 | U1 | `Api/Versions/V2/`, `Api.Tests/Versions/V2Tests.cs` | 3 | U2 and U3 share the `bin` and `obj` build output | build:bin-obj |
 | U4 | U1 | `.github/workflows/dotnet-aspnet-versions.yml` | 2 | none | none |
-| U6 | U2, U3 | `Api.Tests/ConventionTests.cs`, `Api.Tests/System/` | 4 | It needs both versions and shares the build output | build:bin-obj, port:ephemeral |
+| U6 | U2, U3 | `Api.Tests/ConventionTests.cs`, `Api.Tests/Fixtures/V3/`, `Api.Tests/System/` | 4 | It needs both versions and shares the build output | build:bin-obj, port:ephemeral |
 | U5 | U2, U3 | `src/dotnet-aspnet-versions/README.md`, `src/dotnet-aspnet-versions/docs/`, `src/dotnet-aspnet-versions/component.yml`, `docs/` | 4 | none | none |
 
 ## Assumptions
