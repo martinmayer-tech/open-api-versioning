@@ -94,3 +94,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, inline, none, 2026-12-10T20:03:06Z)
 - Deviation: RetirementHeaderFilter lives in package apiversions beside VersionedHandlerMapping, not apiversions.versions, so it can call the package-private versionOf. RetirementHeaderFilterTest is a new test file (2026-12-10T20:03:06Z)
 - Tests run: REQ-001, REQ-002: RetirementHeaderTest.java, RetirementHeaderFilterTest.java, LiveServerTest.java. mvnw verify passed with 68 tests and 97.8% line coverage (2026-12-10T20:03:06Z)
+- RED: U3 (2026-12-10T20:04:27Z)
+- GREEN: U3 (2026-12-10T20:04:28Z)
+- Done: U3 (content, inline, none, 2026-12-10T20:04:28Z)
+- Deviation: the five shipped components and Spring still listed the retirement headers as deferred in component.yml and docs/scope.md. U3 moves them to in scope. Rows 8 to 12 missed this (2026-12-10T20:04:28Z)

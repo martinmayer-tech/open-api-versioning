@@ -2,7 +2,7 @@
 id: "java-spring-versions"
 name: "Spring Boot Versions Prototype"
 feature: "0000006-java-spring-versions"
-version: "0.6.0"
+version: "0.7.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
@@ -60,10 +60,10 @@ data:
 scope:
   inScope:
     - "Two read endpoints, package-convention versioning, and one Spring-managed service interface"
+    - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, header or media-type versioning, OpenAPI UI, Actuator"
-  deferred:
-    - "Deprecation and Sunset headers"
+  deferred: []
 
 risk:
   level: "low"
