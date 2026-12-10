@@ -112,14 +112,30 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T21:14:57Z` |
+| End | `2026-12-10T21:16:56Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `119` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `1` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | `none` |
+- Docs edit pass: 1 cycle, 9 fixes across 5 docs. The main fix: the risk doc no longer says Register panics catch a missing init call. prose-check exit 0 (2026-12-10T21:16:55Z)
+- Self-corrections: 1 (2026-12-10T21:16:55Z)
+- Complete: P3 (2026-12-10T21:16:56Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T21:16:56Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Docs edit pass: 1 cycle, 9 fixes across 5 docs. The main fix: the risk doc no longer says Register panics catch a missing init call. prose-check exit 0 (2026-12-10T21:16:55Z)
-- Self-corrections: 1 (2026-12-10T21:16:55Z)
