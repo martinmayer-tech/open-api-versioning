@@ -28,7 +28,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 12 | 0000014-dotnet-aspnet-sunset | ASP.NET Core sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#14](https://github.com/martinmayer-tech/open-api-versioning/pull/14) |
 | 13 | 0000015-java-spring-sunset | Java Spring Boot sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#15](https://github.com/martinmayer-tech/open-api-versioning/pull/15) |
 | 14 | 0000016-rust-axum-sunset | Rust axum sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#16](https://github.com/martinmayer-tech/open-api-versioning/pull/16) |
-| 15 | 0000024-python-fastapi-security | Python FastAPI security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000017) | planned | - |
+| 15 | 0000024-python-fastapi-security | Python FastAPI security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000017) | active | - |
 | 16 | 0000025-typescript-nestjs-security | TypeScript NestJS security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000018) | planned | - |
 | 17 | 0000026-go-security | Go security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000019) | planned | - |
 | 18 | 0000027-php-laravel-security | PHP Laravel security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000020) | planned | - |
@@ -72,3 +72,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T20:10:05Z: 0000016-rust-axum-sunset set to active (first planned row).
 - 2026-12-10T20:19:50Z: 0000016-rust-axum-sunset set to shipped (PR 16 squashed into main).
 - 2026-12-10T20:37:15Z: added rows 15 to 21, one per prototype, for backlog entries 0000017 to 0000023 (the human asked for the security backlog, ADR-0029).
+- 2026-12-10T20:37:29Z: 0000024-python-fastapi-security set to active (first planned row).
