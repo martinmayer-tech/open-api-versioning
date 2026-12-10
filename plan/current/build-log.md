@@ -103,3 +103,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-10T14:02:41Z)
 - Tests run: REQ-002: src/test/java/apiversions/versions/V2Test.java, mvnw verify passed the JaCoCo gate (2026-12-10T14:02:41Z)
 - Done: U3 (code, inline, none, 2026-12-10T14:02:41Z)
+- RED: U6 (2026-12-10T14:03:33Z)
+- GREEN: U6 (2026-12-10T14:03:53Z)
+- Deviation: U6 adds tests over finished code, so its RED marker records no failing run (2026-12-10T14:03:53Z)
+- Tests run: REQ-003: ConventionTest.java, system/LiveServerTest.java, 38 passed, p95 5.75 ms, 51 of 53 lines covered (2026-12-10T14:03:53Z)
+- Done: U6 (test, inline, none, 2026-12-10T14:03:53Z)
