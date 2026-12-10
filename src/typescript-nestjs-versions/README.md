@@ -48,6 +48,6 @@ npm ci
 npm run build && npm start
 ```
 
-The server binds to `127.0.0.1` and listens on port 3000. Set `PORT` to use another port. Call `http://127.0.0.1:3000/api/v1/users/1` to read a user. Run the tests with `npm test`. Check types with `npm run typecheck`.
+`npm ci` runs no package install script, because `.npmrc` turns them off. The server binds to `127.0.0.1` and listens on port 3000. Set `PORT` to use another port. Call `http://127.0.0.1:3000/api/v1/users/1` to read a user. Run the tests with `npm test`. Check types with `npm run typecheck`.
 
 See `docs/purpose.md` and `docs/interface-contract.md` for the contract.

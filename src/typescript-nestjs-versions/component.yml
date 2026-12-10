@@ -2,7 +2,7 @@
 id: "typescript-nestjs-versions"
 name: "TypeScript NestJS Versions Prototype"
 feature: "0000002-typescript-nestjs-versions"
-version: "0.3.0"
+version: "0.4.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
@@ -61,6 +61,7 @@ scope:
   inScope:
     - "Two read endpoints, folder-convention module loading, and one injected service"
     - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
+    - "nosniff, no X-Powered-By, id bounds, and no install scripts (ADR-0031)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI"
   deferred: []
@@ -85,7 +86,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-10T04:36:25Z"
-  updatedAt: "2026-12-10T04:41:11Z"
+  updatedAt: "2026-12-10T20:58:09Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"
