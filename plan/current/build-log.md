@@ -107,3 +107,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-10T13:42:07Z)
 - Tests run: REQ-002: Api.Tests/Versions/V2Tests.cs, Api.Tests/Users (2026-12-10T13:42:07Z)
 - Done: U3 (code, inline, none, 2026-12-10T13:42:07Z)
+- Done: U4 (config, cheaper, low, 2026-12-10T13:42:31Z)
+- Version: actions/setup-dotnet v6.1.0 latest tag at github.com, pinned to SHA 0f4a354 (2026-12-10T13:42:31Z)
