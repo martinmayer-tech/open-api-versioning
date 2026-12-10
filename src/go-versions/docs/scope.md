@@ -8,6 +8,7 @@
 - One shared `users.Service` interface, with an in-memory seed.
 - A CI job that runs the component tests.
 - `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
+- `nosniff`, a capped id echo, and a loopback-only listen address (ADR-0032).
 
 ## Out of scope
 

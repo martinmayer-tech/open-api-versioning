@@ -6,6 +6,7 @@
 |------|------------|--------|------------|
 | A stale `all_gen.go` hides a new version | medium | medium | A test compares the file with fresh generator output (ADR-0008) |
 | A `vN` package misses its `init()` call | low | low | `Register` panics on a bad name, a nil factory or a duplicate |
-| Go moves past the declared release | medium | low | `go.mod` declares Go 1.27. CI takes the latest 1.27 patch from `go.mod` |
-| A dependency gains a known high CVE | low | medium | The component has no runtime dependencies, and `govulncheck` runs in P3 and in CI |
-| Someone exposes the app to a public network | low | medium | The README warns that no auth exists (ADR-0004) |
+| Go moves past the declared release | low | low | CI installs Go 1.27.0 and checks `go env GOVERSION` (ADR-0032) |
+| A dependency gains a known high CVE | low | medium | The component has no runtime dependencies, and `govulncheck` runs in CI |
+| Someone exposes the app to a public network | low | medium | The server refuses a non-loopback `ADDR` (ADR-0032) |
+| A planted `vN` package runs its `init()` at start | low | medium | Code review on every change. ADR-0032 accepts it |

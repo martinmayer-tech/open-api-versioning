@@ -25,6 +25,12 @@ A non-integer id returns 400 on both versions with this body:
 {"error":{"code":"INVALID_ID","message":"The id \"abc\" is not an integer."}}
 ```
 
+The message quotes at most the first 64 bytes of the id, followed by `...` when it is longer (ADR-0032).
+
+## Security headers
+
+Every response carries `X-Content-Type-Options: nosniff`, the mux 404 and 405 included (ADR-0029).
+
 An unknown version such as `/api/v9/users/1` returns 404 with the plain text body of `net/http`.
 
 A method other than GET on a user path returns 405.
