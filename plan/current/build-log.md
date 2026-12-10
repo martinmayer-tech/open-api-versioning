@@ -107,12 +107,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T19:20:40Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T19:24:29Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `229` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
@@ -124,3 +124,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Archetype gates: none installed, exit 0 (2026-12-10T19:23:24Z)
 - Tests run: clean clone at 527f830: 248 passed, 0 failed. No new or inherited failing suite (2026-12-10T19:23:24Z)
 - Docs edit pass: dispatched to a subagent, 121 added lines (2026-12-10T19:23:25Z)
+- Docs edit pass: 2 cycles, 5 fixes, prose-check and docs-check exit 0. Main fix: ADR-0024 now lists all four Retire panics (2026-12-10T19:24:29Z)
+- Accepted: 6 of 6 criteria verified, no finding above low (2026-12-10T19:24:29Z)
+- Complete: P3 (2026-12-10T19:24:29Z)
+- Complete: P3 (2026-12-10T19:24:29Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:24:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
