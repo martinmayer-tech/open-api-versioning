@@ -116,3 +116,11 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Library audit: pass, no new dependency (2026-12-10T19:23:24Z)
+- Semantic correctness: 6 of 6 criteria map to tests in app_test.go, retirement_test.go, v1_test.go, and system_test.go (2026-12-10T19:23:24Z)
+- Lint and typecheck: go vet and gofmt clean (2026-12-10T19:23:24Z)
+- Live check: 6 of 6 criteria verified on the built server, REQ-002 AC-2 with a temporary v3 package (2026-12-10T19:23:24Z)
+- Security review: inline, 7 low findings, none open above low (2026-12-10T19:23:24Z)
+- Archetype gates: none installed, exit 0 (2026-12-10T19:23:24Z)
+- Tests run: clean clone at 527f830: 248 passed, 0 failed. No new or inherited failing suite (2026-12-10T19:23:24Z)
+- Docs edit pass: dispatched to a subagent, 121 added lines (2026-12-10T19:23:25Z)
