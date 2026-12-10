@@ -47,7 +47,7 @@ The module has no `require` lines (`go.mod:1-3`). The code uses the Go standard 
 
 | Package | Current Version | Known CVEs | Severity | Action Required |
 |---------|----------------|------------|----------|----------------|
-| Go standard library (`net/http`, `encoding/json`, `go/format`) | go 1.24 (CI takes the latest 1.24 patch) | not scanned locally, CI scan pending | low | accept-risk until the CI run reports |
+| Go standard library (`net/http`, `encoding/json`, `go/format`) | go 1.27 (CI takes the latest 1.27 patch) | not scanned locally, CI scan pending | low | accept-risk until the CI run reports |
 | golang.org/x/vuln/cmd/govulncheck (CI tool only) | v1.10.0 | none known | low | accept-risk. Not linked into the binary |
 
 ## Threat Model
@@ -68,7 +68,7 @@ The module has no `require` lines (`go.mod:1-3`). The code uses the Go standard 
 | Risk | Code verdict | Evidence |
 |------|--------------|----------|
 | R-001 (forgotten `go generate`) | Mitigated. | `internal/versions/all/all_test.go` compares `all_gen.go` with fresh output. CI also runs `go generate` and `git diff --exit-code` (workflow lines 57-58). |
-| R-002 (host blocks `go.dev`) | Open. Not a code risk. | The same block hides `vuln.go.dev` from the build host (S-007). `go.mod` says `go 1.24`, while the mitigation text says no feature newer than 1.22. Align the register text. |
+| R-002 (host blocks `go.dev`) | Open. Not a code risk. | The same block hides `vuln.go.dev` from the build host (S-007). P4 moved `go.mod` to `go 1.27` after CI failed on Go 1.24. The register now records the outcome. |
 | R-003 (standard library gains a known vulnerability) | Mitigated in CI only. | The `govulncheck` step exists (workflow line 73), but no local result exists. The mitigation depends on A-001. Treat as open until the CI run passes. |
 | R-004 (stray `vN` folder goes live) | Open, partly mitigated. | The name rule (`genversions.go:26`, `registry.go:24`) blocks odd names. A stray folder with Go code still links and runs `init()` (S-006). `Register` panics on duplicates and bad names (`registry.go:24-31`). |
 | A-001 (module proxy stays reachable from CI) | Open. | CI needs the proxy for `go run govulncheck@v1.10.0`. A failure fails the build, so the gate fails closed. |

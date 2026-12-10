@@ -49,7 +49,7 @@ None.
 | Concern | Decision |
 |---------|----------|
 | Language | Go |
-| Runtime | Go 1.24 or later |
+| Runtime | Go 1.27 or later |
 | Framework | standard library `net/http` |
 | Frontend | none |
 | Database | none (in-memory) |

@@ -26,7 +26,7 @@
 - Cost boundary: not constrained
 
 ## Engineering Layer
-- Stack: none / Go 1.24 with the standard library `net/http` / none / none / none / none / local process / GitHub Actions / Build target: local
+- Stack: none / Go 1.27 with the standard library `net/http` / none / none / none / none / local process / GitHub Actions / Build target: local
 - Components: `go-versions`: serves the users contract in v1 and v2 from one Go binary
 - Data ownership: `go-versions` owns its in-memory user seed
 - Deployment: one local Go process
@@ -45,11 +45,11 @@
 - Deferred: `Deprecation` and `Sunset` headers (backlog 0000008). They block nothing.
 
 ## Assumptions
-- Go 1.24 stays a supported toolchain in CI through `actions/setup-go` - impact if wrong: CI pins a newer patch
+- Go 1.27 stays a supported toolchain in CI through `actions/setup-go` - impact if wrong: CI pins a newer patch. P4 moved the design from Go 1.24, which had passed end of life
 
 ## Risks
 - A stale generated import file hides a new version. Likelihood medium, impact medium. Mitigation: a test compares the generated file with the folder list.
-- The host blocks `go.dev`, so the latest Go release is unknown. Likelihood high, impact low. Mitigation: the code uses no feature newer than Go 1.22.
+- The host blocks `go.dev`, so the latest Go release is unknown. Likelihood high, impact low. Outcome: CI showed Go 1.26 and later exist, so P4 moved the module to Go 1.27.
 
 ## Dependencies
 - Upstream: none

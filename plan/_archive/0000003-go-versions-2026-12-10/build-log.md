@@ -151,6 +151,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - 4 Self-corrections: 3 (2026-12-10T13:04:46Z)
+- Rework: REQ-003 (U4): CI govulncheck v1.10.0 needs Go 1.26 or later. go.mod moves from Go 1.24 to Go 1.27, and the docs follow. (2026-12-10T13:08:05Z)
+- Deviation: gate-write blocks code after the archive. The agent restored an uncommitted copy of the confirmed design for the fix, then removed it. (2026-12-10T13:08:05Z)
 - Complete: P4 (2026-12-10T13:04:46Z)
 
 ---
