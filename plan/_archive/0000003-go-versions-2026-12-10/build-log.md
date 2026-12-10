@@ -141,9 +141,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:04:13Z` |
-| End | `2026-12-10T13:04:46Z` |
-| Wall clock | `0` |
-| Wall clock (s) | `33` |
+| End | `2026-12-10T13:09:57Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `344` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
@@ -155,6 +155,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: gate-write blocks code after the archive. The agent restored an uncommitted copy of the confirmed design for the fix, then removed it. (2026-12-10T13:08:05Z)
 - Complete: P4 (2026-12-10T13:04:46Z)
 
+- P4 closed: 2026-12-10T13:09:57Z
 ---
 
 ## Summary
@@ -162,8 +163,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Metric | Value |
 |--------|-------|
 | Total phases completed | `5` |
-| Total wall clock | `11` |
-| Total wall clock (s) | `715` |
+| Total wall clock | `17` |
+| Total wall clock (s) | `1026` |
 | Total agents spawned | `4` |
 | Total MCP calls | `0` |
 | Phases using parallelism | `2` |
@@ -171,3 +172,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Cheaper tier agent calls | `0` |
 | Self-corrections | `3` |
 | Phases skipped | `none` |
+- CI duration: 84s (run 48552955057, 2026-12-10T13:10:04Z)
+- Merged: PR #4 (2026-12-10T13:09:57Z)
