@@ -34,6 +34,7 @@
 | [ADR-0028](adr/0028-axum-retirement-constant.md) | axum retirement constant | accepted |
 | [ADR-0029](adr/0029-security-findings-split-and-baseline.md) | Security split and baseline | accepted |
 | [ADR-0030](adr/0030-fastapi-security-findings.md) | FastAPI security findings | accepted |
+| [ADR-0031](adr/0031-nestjs-security-findings.md) | NestJS security findings | accepted |
 
 ## Status key
 

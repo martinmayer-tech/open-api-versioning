@@ -1,4 +1,5 @@
-import { Controller, Get, Param, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Param } from '@nestjs/common';
+import { ParseUserIdPipe } from '../../users/parse-user-id.pipe';
 import { UserService } from '../../users/user.service';
 import { UserV1 } from './user.v1';
 
@@ -7,7 +8,7 @@ export class UsersController {
   constructor(private readonly users: UserService) {}
 
   @Get(':id')
-  get(@Param('id', ParseIntPipe) id: number): UserV1 {
+  get(@Param('id', ParseUserIdPipe) id: number): UserV1 {
     const { givenName, familyName } = this.users.get(id);
     return { id, name: `${givenName} ${familyName}` };
   }

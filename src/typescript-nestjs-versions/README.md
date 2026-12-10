@@ -10,8 +10,8 @@ A NestJS prototype that serves two major API versions of one users contract side
 src/
   main.ts                    bootstrap
   app.module.ts              AppModule.register()
-  configure-app.ts           prefix api, URI versioning, retirement headers
-  users/                     user, UserService, in-memory repository, not-found error and filter
+  configure-app.ts           prefix api, URI versioning, retirement and security headers
+  users/                     user, UserService, in-memory repository, id pipe, not-found error and filter
     users-core.module.ts     UsersCoreModule exports UserService
   versions/
     load-version-modules.ts  folder loader and RETIREMENT reader
@@ -48,6 +48,6 @@ npm ci
 npm run build && npm start
 ```
 
-The server binds to `127.0.0.1` and listens on port 3000. Set `PORT` to use another port. Call `http://127.0.0.1:3000/api/v1/users/1` to read a user. Run the tests with `npm test`. Check types with `npm run typecheck`.
+`.npmrc` sets `ignore-scripts=true`, so `npm ci` runs no package install script. The server binds to `127.0.0.1` and listens on port 3000. Set `PORT` to use another port. Call `http://127.0.0.1:3000/api/v1/users/1` to read a user. Run the tests with `npm test`. Check types with `npm run typecheck`.
 
 See `docs/purpose.md` and `docs/interface-contract.md` for the contract.

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Users API (NestJS versions prototype)
-  version: 0.3.0
+  version: 0.4.0
   description: Two major versions of one users contract, served side by side.
 paths:
   /api/v1/users/{id}:
@@ -36,7 +36,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '400':
-          description: The id is not an integer.
+          description: The id is not an integer from 1 to 2147483647.
           headers:
             Deprecation:
               $ref: '#/components/headers/Deprecation'
@@ -59,7 +59,7 @@ paths:
         '404':
           $ref: '#/components/responses/UserNotFound'
         '400':
-          description: The id is not an integer.
+          description: The id is not an integer from 1 to 2147483647.
 components:
   headers:
     Deprecation:
@@ -79,6 +79,8 @@ components:
       required: true
       schema:
         type: integer
+        minimum: 1
+        maximum: 2147483647
   responses:
     UserNotFound:
       description: No user has this id.

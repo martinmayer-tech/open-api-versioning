@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "6 backlog entries across 1 themes."
+summary: "5 backlog entries across 1 themes."
 ---
 # Backlog index
 
@@ -10,7 +10,6 @@ summary: "6 backlog entries across 1 themes."
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000018 | NestJS security findings | medium | open | 2026-12-10 |
 | 0000019 | Go security findings | medium | open | 2026-12-10 |
 | 0000020 | Laravel security findings | medium | open | 2026-12-10 |
 | 0000021 | ASP.NET Core security findings | medium | open | 2026-12-10 |

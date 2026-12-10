@@ -13,7 +13,10 @@ export function configureApp(
   }));
   // Express runs this before the router, so filter and pipe errors keep the headers.
   // Express matches routes without regard to case, so the prefix check ignores case too.
+  // ADR-0031: no framework banner, and no browser reads a response as another content type.
+  app.getHttpAdapter().getInstance().disable('x-powered-by');
   app.use((req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
     const path = (req.url ?? '').split('?')[0].toLowerCase();
     const match = retiring.find((r) => path.startsWith(r.prefix));
     if (match) {

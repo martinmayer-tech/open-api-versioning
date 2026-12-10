@@ -32,4 +32,4 @@ None. The component calls no other component and no component calls it.
 
 NestJS 12 ships as ESM only. Jest runs CommonJS, so `jest.config.js` has `@swc/jest` compile the `@nestjs` packages (ADR-0006, revision). The built app needs a Node release that can `require()` ESM, such as Node 22.
 
-`package.json` and `package-lock.json` pin each version.
+`package.json` and `package-lock.json` pin each version. `.npmrc` sets `ignore-scripts=true`, so `npm ci` runs no package install script (ADR-0031). CI runs `npm audit --omit=dev --audit-level=high` after the install.

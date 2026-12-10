@@ -9,7 +9,7 @@ The full contract is in `openapi-spec.yaml` in this folder. The app serves no ge
 | GET | `/api/v1/users/{id}` | 200 with `id` and `name` |
 | GET | `/api/v2/users/{id}` | 200 with `id`, `givenName` and `familyName` |
 
-The `id` path parameter is an integer. `ParseIntPipe` rejects a non-integer value with 400 and the default Nest body.
+The `id` path parameter is an integer from 1 to 2147483647. `ParseUserIdPipe` rejects any other value with 400 and the default Nest body.
 
 ## Error body
 
@@ -19,7 +19,13 @@ An unknown id returns 404 on both versions with this body:
 {"error": {"code": "USER_NOT_FOUND", "message": "No user has id 9."}}
 ```
 
-An unknown version such as `/api/v9/users/1` also returns 404, with the default Nest body.
+An unknown version such as `/api/v9/users/1` also returns 404, with the default Nest body. That body echoes the path.
+
+A path outside `/api` gets the Express HTML 404. Express escapes the path in that page and sends `Content-Security-Policy: default-src 'none'`.
+
+## Security headers
+
+Every response carries `X-Content-Type-Options: nosniff`, errors included. No response carries `X-Powered-By` (ADR-0031).
 
 ## Retirement headers
 

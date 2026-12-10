@@ -55,6 +55,14 @@ describe('live server over real HTTP', () => {
     expect(body.error.message).toContain('999');
   });
 
+  it('0000025 req-001 an out-of-range id gets 400 with nosniff and no banner over real HTTP', async () => {
+    const res = await fetch(`${base}/api/v1/users/0`);
+    expect(res.status).toBe(400);
+    expect(res.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(res.headers.get('x-powered-by')).toBeNull();
+    await res.arrayBuffer();
+  });
+
   it('req-003 unmounted version returns 404', async () => {
     const res = await fetch(`${base}/api/v9/users/1`);
     expect(res.status).toBe(404);
