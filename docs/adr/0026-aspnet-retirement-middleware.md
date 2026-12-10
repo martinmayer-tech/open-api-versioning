@@ -1,7 +1,7 @@
 ---
 title: "ADR 0026: ASP.NET Core retirement headers from a namespace class and a version-aware middleware"
 summary: "An ASP.NET Core version namespace holds an IVersionRetirement class. One middleware adds the Deprecation and Sunset headers to each response whose URL segment parses to that version."
-status: "proposed"
+status: "accepted"
 component: "dotnet-aspnet-versions"
 version: "0.12.0"
 ---
