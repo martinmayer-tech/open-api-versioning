@@ -7,6 +7,9 @@
 - One shared `UserService` injected with `Depends`.
 - A CI job that runs the component tests.
 - `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
+- `nosniff` on every response, id bounds, and no docs routes (ADR-0030).
+- A `python -m app` launcher that binds only to loopback.
+- Hashed locks and an OSV-Scanner job in CI.
 
 ## Out of scope
 

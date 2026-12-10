@@ -41,7 +41,14 @@ async def user_not_found_handler(_: Request, error: Exception) -> JSONResponse:
 
 
 def create_app() -> FastAPI:
-    app = FastAPI(title="Users API (FastAPI versions prototype)", version="0.2.0")
+    # ADR-0030: no /docs, /redoc, or /openapi.json. docs/openapi-spec.yaml holds the contract.
+    app = FastAPI(
+        title="Users API (FastAPI versions prototype)",
+        version="0.3.0",
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+    )
     app.add_exception_handler(UserNotFound, user_not_found_handler)
     retiring: dict[str, dict[str, str]] = {}
     for name, router, retirement in discover_versions():
@@ -58,6 +65,13 @@ def create_app() -> FastAPI:
         for prefix, headers in retiring.items():
             if request.url.path.startswith(prefix):
                 response.headers.update(headers)
+        return response
+
+    @app.middleware("http")
+    async def add_nosniff(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
+        """Stop a browser from reading any response as another content type (ADR-0029)."""
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
         return response
 
     return app

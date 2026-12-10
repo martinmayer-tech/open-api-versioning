@@ -13,35 +13,55 @@ on:
       - 'src/python-fastapi-versions/**'
       - '.github/workflows/python-fastapi-versions.yml'
 
-# The job reads the repo and nothing more.
+# The jobs read the repo and nothing more.
 permissions:
   contents: read
 
+# ADR-0029: a newer push cancels a superseded run, except on main.
+concurrency:
+  group: python-fastapi-versions-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # ADR-0030: the pinned image fixes the system Python at 3.12.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     defaults:
       run:
         working-directory: src/python-fastapi-versions
     steps:
       - name: Check out the repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
-      # No actions/setup-python: no pinned SHA is available, so the job uses the runner's python3.
-      - name: Show the Python version
-        run: python3 --version
+      - name: Check the Python version
+        run: python3 -c 'import sys; print(sys.version); assert sys.version_info[:2] == (3, 12), "expected Python 3.12"'
 
       - name: Create the virtual environment
         run: python3 -m venv .venv
 
-      - name: Install locked dependencies
-        run: .venv/bin/pip install -r requirements.lock
-
-      - name: Install the package in editable mode
-        run: .venv/bin/pip install --no-deps -e .
+      # Every package must match a hash in the lock, so a changed file fails the install.
+      - name: Install the hashed dev lock
+        run: .venv/bin/pip install --require-hashes -r requirements-dev.lock
 
       - name: Run the tests with coverage
         run: .venv/bin/pytest --cov=app --cov-report=term-missing --cov-fail-under=90
+
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # ADR-0020 and ADR-0030. OSV-Scanner exits non-zero on any known vulnerability.
+      - name: Scan the dependencies for known vulnerabilities
+        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+        with:
+          scan-args: |-
+            --lockfile=requirements.txt:./src/python-fastapi-versions/requirements.lock
+            --lockfile=requirements.txt:./src/python-fastapi-versions/requirements-dev.lock

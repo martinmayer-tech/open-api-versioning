@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
 from app.core.users import UserService
-from app.deps import get_user_service
+from app.deps import UserId, get_user_service
 
 router = APIRouter()
 
@@ -23,7 +23,7 @@ class UserV1(BaseModel):
     response_model=UserV1,
     responses={404: {"description": "No user has this id (USER_NOT_FOUND)."}},
 )
-def get_user(id: int, service: Annotated[UserService, Depends(get_user_service)]) -> UserV1:
+def get_user(id: UserId, service: Annotated[UserService, Depends(get_user_service)]) -> UserV1:
     """Return the user with the given id in the v1 shape."""
     user = service.get(id)
     return UserV1(id=user.id, name=f"{user.given_name} {user.family_name}")

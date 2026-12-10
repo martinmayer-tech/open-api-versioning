@@ -32,6 +32,8 @@
 | [ADR-0026](adr/0026-aspnet-retirement-middleware.md) | ASP.NET retirement middleware | accepted |
 | [ADR-0027](adr/0027-spring-retirement-filter.md) | Spring retirement filter | accepted |
 | [ADR-0028](adr/0028-axum-retirement-constant.md) | axum retirement constant | accepted |
+| [ADR-0029](adr/0029-security-findings-split-and-baseline.md) | Security split and baseline | accepted |
+| [ADR-0030](adr/0030-fastapi-security-findings.md) | FastAPI security findings | accepted |
 
 ## Status key
 

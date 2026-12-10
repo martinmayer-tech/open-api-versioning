@@ -33,7 +33,7 @@ def base_url() -> Iterator[str]:
         deadline = time.monotonic() + STARTUP_TIMEOUT
         while True:
             try:
-                if httpx2.get(f"{url}/openapi.json", timeout=1.0).status_code == 200:
+                if httpx2.get(f"{url}/api/v1/users/1", timeout=1.0).status_code == 200:
                     break
             except httpx2.TransportError:
                 pass
@@ -69,9 +69,17 @@ def test_req_001_req_002_live_unknown_user(base_url: str, version: str) -> None:
     assert response.json()["error"]["code"] == "USER_NOT_FOUND"
 
 
-def test_req_003_live_openapi_lists_both_versions(base_url: str) -> None:
-    paths = httpx2.get(f"{base_url}/openapi.json").json()["paths"]
-    assert set(paths) == {"/api/v1/users/{id}", "/api/v2/users/{id}"}
+def test_req_003_live_docs_routes_answer_404(base_url: str) -> None:
+    # 0000024 REQ-001 AC-1 over real HTTP. test_app_factory reads the schema in process.
+    for path in ("/docs", "/redoc", "/openapi.json"):
+        assert httpx2.get(f"{base_url}{path}").status_code == 404
+
+
+def test_req_001_live_out_of_range_id_and_nosniff(base_url: str) -> None:
+    # 0000024 REQ-001 AC-2 and AC-3 over real HTTP
+    response = httpx2.get(f"{base_url}/api/v1/users/0")
+    assert response.status_code == 422
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
 
 
 def test_req_003_live_unknown_version_returns_404(base_url: str) -> None:
