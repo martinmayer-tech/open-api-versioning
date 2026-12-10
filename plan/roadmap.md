@@ -21,7 +21,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 5 | 0000005-dotnet-aspnet-versions | ASP.NET Core prototype | Version controllers in separate namespaces, routed by API versioning, service injected by the built-in container | shipped | [#6](https://github.com/martinmayer-tech/open-api-versioning/pull/6) |
 | 6 | 0000006-java-spring-versions | Java Spring Boot prototype | Version controllers in separate packages, routed by the framework's version support, service injected by Spring | shipped | [#7](https://github.com/martinmayer-tech/open-api-versioning/pull/7) |
 | 7 | 0000007-rust-axum-versions | Rust axum prototype | Version modules implement a shared trait and merge into one router, service injected as state | shipped | [#8](https://github.com/martinmayer-tech/open-api-versioning/pull/8) |
-| 8 | 0000010-python-fastapi-sunset | Python FastAPI sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | active | - |
+| 8 | 0000010-python-fastapi-sunset | Python FastAPI sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#10](https://github.com/martinmayer-tech/open-api-versioning/pull/10) |
 | 9 | 0000011-typescript-nestjs-sunset | TypeScript NestJS sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | planned | - |
 | 10 | 0000012-go-sunset | Go sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | planned | - |
 | 11 | 0000013-php-laravel-sunset | PHP Laravel sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | planned | - |
@@ -51,3 +51,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T18:09:56Z: 0000007-rust-axum-versions set to shipped (PR 8 squashed into main).
 - 2026-12-10T18:53:06Z: added rows 8 to 14, one per prototype, for backlog 0000008 (the human asked for every backlog item).
 - 2026-12-10T18:53:29Z: 0000010-python-fastapi-sunset set to active (first planned row).
+- 2026-12-10T19:04:29Z: 0000010-python-fastapi-sunset set to shipped (PR 10 squashed into main).
