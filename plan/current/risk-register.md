@@ -17,7 +17,7 @@ version: "0.1.0"
 |----|----------|------------|------------|--------|-----------|--------|
 | R-001 | technical | TypeScript 7 drops the legacy decorators that NestJS dependency injection needs. | medium | medium | Fall back to the latest TypeScript release with legacy decorator support. Record an ADR. | open |
 | R-002 | operational | The inherited `pack-tests` CI failure (backlog 0000009) needs human approval at merge. | high | medium | Ask the human at P4 for approval before the merge. | open |
-| R-003 | security | An npm dependency gains a high advisory. | low | medium | Run `npm audit --omit=dev --audit-level=high` in P3. | open |
+| R-003 | security | An npm dependency gains a high advisory. | low | medium | Run `npm audit --omit=dev --audit-level=high` in P3 and in CI. | mitigated |
 | R-004 | technical | The folder loader imports any `src/versions/vN/` folder, so a stray folder becomes a live version. | low | low | The name rule requires `v` plus digits and a `VersionModule` export. | open |
 
 ## Assumptions Logged as Risks
