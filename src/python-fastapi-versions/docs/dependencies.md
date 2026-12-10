@@ -25,7 +25,7 @@ None. The component calls no other component and no component calls it.
 
 | File | Holds | Used by |
 |------|-------|---------|
-| `requirements.lock` | The runtime packages, each with its hashes | A run of the app |
-| `requirements-dev.lock` | The runtime and test packages, each with its hashes | CI and the tests |
+| `requirements.lock` | The runtime packages, each with its hashes | A runtime-only install |
+| `requirements-dev.lock` | The runtime and test packages, each with its hashes | The README run steps and the CI `test` job |
 
 `pip-compile --generate-hashes` writes both files from `pyproject.toml`. Install them with `pip install --require-hashes -r`. The CI `scan` job runs OSV-Scanner on both (ADR-0030).

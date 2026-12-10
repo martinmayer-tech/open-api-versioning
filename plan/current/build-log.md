@@ -120,3 +120,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 1 cycle, 6 fixes across 4 docs. The main fix: the dependencies locks table now names the README run steps as users of the dev lock. prose-check exit 0 (2026-12-10T20:50:47Z)
+- Self-corrections: 0 (2026-12-10T20:50:47Z)

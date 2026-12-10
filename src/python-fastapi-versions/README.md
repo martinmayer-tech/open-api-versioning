@@ -8,9 +8,12 @@ A FastAPI prototype that serves two major API versions of one users contract sid
 
 ```text
 app/
+  __main__.py     entry point for python -m app
+  launcher.py     loopback-only uvicorn launcher
   main.py         app factory and version discovery
-  deps.py         get_user_service provider
+  deps.py         get_user_service provider and UserId bounds
   core/users.py   User, UserService, in-memory repository
+  core/lifecycle.py  Retirement and its headers
   api/
     v1/           router for /api/v1
     v2/           router for /api/v2
@@ -29,7 +32,7 @@ Each route declares `Depends(get_user_service)`. The provider in `app/deps.py` r
 
 ## How version retirement works
 
-A version package may export `RETIREMENT`. Its value is a `Retirement` from `app/core/lifecycle.py`, which holds the deprecation and sunset times. `create_app()` reads it. One middleware then adds `Deprecation` and `Sunset` to every response under that version's path. `app/api/v1/__init__.py` declares v1's dates (ADR-0021, ADR-0022).
+A version package may export `RETIREMENT`. Its value is a `Retirement` from `app/core/lifecycle.py`. A `Retirement` holds the deprecation and sunset times. `create_app()` reads it. One middleware then adds `Deprecation` and `Sunset` to every response under that version's path. `app/api/v1/__init__.py` declares v1's dates (ADR-0021, ADR-0022).
 
 ## Add version 3
 

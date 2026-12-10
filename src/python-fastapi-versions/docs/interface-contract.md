@@ -7,7 +7,7 @@ The full contract is in `openapi-spec.yaml` in this folder. The app serves no `/
 | Method | Path | Success response |
 |--------|------|------------------|
 | GET | `/api/v1/users/{id}` | 200 with `id` and `name` |
-| GET | `/api/v2/users/{id}` | 200 with `id`, `givenName` and `familyName` |
+| GET | `/api/v2/users/{id}` | 200 with `id`, `givenName`, and `familyName` |
 
 The `id` path parameter is an integer from 1 to 2147483647. Any other value returns 422.
 
