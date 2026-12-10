@@ -27,6 +27,8 @@ A non-integer id returns 400 on both versions with this body:
 
 An unknown version such as `/api/v9/users/1` returns 404 with the plain text body of `net/http`.
 
+A method other than GET on a user path returns 405.
+
 ## Breaking changes
 
 A breaking change needs a new major version package. See `breakingChangePolicy` in `component.yml`.
