@@ -35,3 +35,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000018. The entry closes in this run, and its folder goes now (2026-12-10T20:55:45Z)
+- Adoption mode: standard-iterative (src/typescript-nestjs-versions exists) (2026-12-10T20:55:45Z)
+- P0 exchange (problem): Q: Who is the user? / A: A maintainer who needs the NestJS prototype with no open finding. Source: backlog 0000018. (2026-12-10T20:55:45Z)
+- P0 exchange (contract): Q: Does the users contract change? / A: No. A non-integer id still gets the default 400. Source: ADR-0029. (2026-12-10T20:55:45Z)
+- P0 exchange (findings): Q: Do the 5 findings still hold on main? / A: S-002 no longer holds, S-004 holds in part, and the rest hold. Source: discovery. (2026-12-10T20:55:45Z)
+- P0 exchange (stack): Q: Which runtime? / A: Unchanged, Node 22 or later with NestJS 12.6.3. CI pins the ubuntu-26.04 image with Node 24. Source: discovery. (2026-12-10T20:55:45Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 1 point, inside the medium budget. Source: discovery coaching. (2026-12-10T20:55:45Z)
+- P0 exchange (scope): Q: What is out? / A: Auth, rate limits, helmet, a Host header check, and contract changes. Source: ADR-0004 and ADR-0029. (2026-12-10T20:55:45Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000002 precedent. (2026-12-10T20:55:45Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The run applies the ADR-0029 baseline. (source: ADR-0029) (2026-12-10T20:55:45Z)
+- P0 exchange (risks): Q: Main risks? / A: A package that needs its install script (low, medium). The Express 404 skipping nosniff (medium, low). (2026-12-10T20:55:45Z)
+- Scope Lock (happy path): A client calls v1 and gets the user with nosniff and no X-Powered-By [source: agent] (2026-12-10T20:55:46Z)
+- Scope Lock (first-run path): npm ci installs with no package script [source: agent] (2026-12-10T20:55:46Z)
+- Scope Lock (error path): An id of 0 gets 400, and an unknown route gets 404 with nosniff [source: agent] (2026-12-10T20:55:46Z)
+- Scope Lock (cross-session continuity): not applicable, the app holds no state [source: agent] (2026-12-10T20:55:46Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T20:55:46Z)
+- Baseline: clean clone at main plus the run start, 372 passed across seven components, 0 failed (2026-12-10T20:55:46Z)
