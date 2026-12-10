@@ -25,6 +25,7 @@
 | [ADR-0019](adr/0019-rust-user-seed-ownership.md) | In-memory user seed owned by the Rust axum prototype | accepted |
 | [ADR-0020](adr/0020-rust-toolchain-and-checks.md) | Rust toolchain and CI checks for the axum prototype | accepted |
 | [ADR-0021](adr/0021-sunset-headers-split-and-contract.md) | Sunset headers split by prototype, with one shared header contract | proposed |
+| [ADR-0022](adr/0022-fastapi-retirement-middleware.md) | FastAPI retirement headers from a package value and one middleware | proposed |
 
 ## Status key
 
