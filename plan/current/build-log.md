@@ -115,17 +115,35 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:25:01Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T13:30:32Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `331` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - 3 Docs edit pass: 1 cycle, 0 fixes, prose-check exit 0 on the Markdown docs. The YAML spec trips the sentence rule, as for the other components. (2026-12-10T13:26:39Z)
 - 3 Library audit: laravel/framework and phpunit raise no avoid entry in the PHP list (2026-12-10T13:26:39Z)
 - 3 Archetype gates: none installed, exit 0 (2026-12-10T13:26:39Z)
 - 3 Rework: REQ-003 (U1): security S-001, Laravel serves the local disk at /storage with forgeable signatures. RED test added. (2026-12-10T13:28:18Z)
 - 3 Security fix: AppServiceProvider turns off local disk serving (S-001 mitigated), .gitignore lists .env and /storage/app/ (S-002). 27 tests pass, coverage 100.00%. (2026-12-10T13:28:56Z)
+- 3 Tests run: full suite: 104 passed, 0 failed (clean clone) (2026-12-10T13:30:32Z)
+- 3 Accepted: 8 criteria verified, 1 not-verifiable with a reason, the one high finding mitigated (2026-12-10T13:30:32Z)
+- Complete: P3 (2026-12-10T13:30:32Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:30:32Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
