@@ -25,7 +25,7 @@ src/test/java/
   apiversions/versions/        per-version contract
   apiversions/system/          live server tests
   apiversions/ConventionTest.java  version per controller, one bean swap
-  probe/versions/v3/           probe controller and retirement for the convention tests
+  probe/versions/v3/           probe controller and V3Retirement for the probe tests
 docs/                          component docs and openapi-spec.yaml
 .mvn/wrapper/                  Maven 3.10.2 with a pinned SHA-256
 mvnw, mvnw.cmd                 Maven Wrapper scripts
@@ -44,7 +44,7 @@ Spring parses `v1.0` and `v01` as version 1. The same rule holds for version 2. 
 
 ## How version retirement works
 
-To retire a version, add a `@Component` that implements `VersionRetirement` to its `apiversions.versions.vN` package. Its `retirement()` method returns the deprecation and sunset times. `RetirementHeaderFilter` reads each bean's version from its package. The filter parses the version segment of each `/api/` path. For a retiring version, the filter sets `Deprecation` and `Sunset` before the dispatcher runs. Error responses keep them. The app keeps serving the version after the sunset. `V1Retirement` declares v1's dates (ADR-0021, ADR-0027).
+To retire a version, add a `@Component` that implements `VersionRetirement` to its `apiversions.versions.vN` package. Its `retirement()` method returns the deprecation and sunset times. `RetirementHeaderFilter` is a servlet filter. It reads each bean's version from its package. The filter parses the version segment of each `/api/` path. For a retiring version, the filter sets `Deprecation` and `Sunset` before the dispatcher runs. Error responses keep both headers. The app keeps serving the version after the sunset. `V1Retirement` declares v1's dates (ADR-0021, ADR-0027).
 
 ## Install
 

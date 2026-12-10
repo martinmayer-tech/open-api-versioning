@@ -21,7 +21,7 @@ ADR-0021 sets the header values for every prototype. The Spring Boot app gives e
 
 - `apiversions.versions.Retirement` holds both times and formats both headers.
 - A version package may hold one bean that implements `VersionRetirement`. The filter reads the bean's version from its package, as `VersionedHandlerMapping` does for controllers.
-- `RetirementHeaderFilter` runs before the dispatcher. It parses the segment after `/api/` with the app's `ApiVersionStrategy`. If that version retires, the filter sets both headers before the chain goes on.
+- `RetirementHeaderFilter` is a servlet filter that runs before the dispatcher. It matches `^/api/v([^/]*)/` on the decoded path. It parses the captured text with the app's `ApiVersionStrategy`. If that version retires, the filter sets both headers before the chain goes on.
 
 ## Alternatives Considered
 
@@ -40,7 +40,7 @@ ADR-0021 sets the header values for every prototype. The Spring Boot app gives e
 ## Consequences
 
 **Positive:**
-- Every response under a v1 path carries the headers. That covers the aliases and the error responses.
+- Every response under a v1 path carries the headers, aliases and error responses included.
 
 **Negative:**
 - The filter parses the version segment of every `/api/` request.

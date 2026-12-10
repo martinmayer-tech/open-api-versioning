@@ -12,7 +12,7 @@
 | `src/test/java/apiversions/users/ContainerTest.java` | integration | The context holds one `UserService` bean, a `SeedUserService` |
 | `src/test/java/apiversions/versions/V1Test.java` | API | The v1 shape, the 404 body, the 400 body, and the `v1.0` alias, through MockMvc |
 | `src/test/java/apiversions/versions/V2Test.java` | API | The v2 shape, the 404 body, and the 400 body, through MockMvc |
-| `src/test/java/apiversions/versions/RetirementTest.java` | unit | The `Retirement` header formats, the two-digit day, and the sunset-after-deprecation check |
+| `src/test/java/apiversions/versions/RetirementTest.java` | unit | The `Retirement` header formats, the two-digit day, the sunset-after-deprecation check, and the required times |
 | `src/test/java/apiversions/versions/RetirementHeaderTest.java` | API | The v1 headers on 200, 404, 400, and 405, an unmapped v1 path, the `v1.0` and `v01` aliases, no header elsewhere, and the `probe.versions.v3` retirement |
 | `src/test/java/apiversions/RetirementHeaderFilterTest.java` | integration | The filter refuses a declaration outside a version package and two declarations for one version |
 | `src/test/java/apiversions/ConventionTest.java` | API | REQ-003: the `probe.versions.v3` probe mounts at `/api/v3`, each controller under `apiversions.versions` carries its package version, one bean swap changes both versions, and an unknown version returns 404 |
