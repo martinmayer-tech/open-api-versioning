@@ -10,3 +10,5 @@ components:
     path: "src/python-fastapi-versions/component.yml"
   - id: "typescript-nestjs-versions"
     path: "src/typescript-nestjs-versions/component.yml"
+  - id: "go-versions"
+    path: "src/go-versions/component.yml"

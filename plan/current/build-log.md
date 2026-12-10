@@ -105,3 +105,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - 2 Tests run: REQ-003: test/system, coverage 100.0% of internal/, p95 120 µs (2026-12-10T12:59:29Z)
 - Done: U6 (test, inline, none, 2026-12-10T12:59:29Z)
 - Done: U4 (config, cheaper, low, 2026-12-10T12:59:29Z)
+- RED: U5 (2026-12-10T13:00:21Z)
+- GREEN: U5 (2026-12-10T13:00:22Z)
+- Done: U5 (docs, primary, high, 2026-12-10T13:00:22Z)
