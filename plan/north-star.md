@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -10,6 +10,8 @@ speed: "standard"
 ## Goal
 
 Create a series of rapid prototypes in various programming languages. Each one demonstrates a way to run major API versions in parallel in the same codebase. Ideally by injection and convention to avoid tight coupling. Use various frameworks and approaches to avoid holding code for different versions in the same file. Follow best practices for the coding standards. Keep logic to the minimum needed for the planned functionality.
+
+Extension (2026-12-10): resolve every open backlog item. Backlog 0000008 asks each prototype to mark a retiring version with `Deprecation` and `Sunset` response headers.
 
 ## Limits
 

@@ -24,6 +24,7 @@
 | [ADR-0018](adr/0018-axum-build-script-versioning.md) | Rust axum versions found by a build script | accepted |
 | [ADR-0019](adr/0019-rust-user-seed-ownership.md) | In-memory user seed owned by the Rust axum prototype | accepted |
 | [ADR-0020](adr/0020-rust-toolchain-and-checks.md) | Rust toolchain and CI checks for the axum prototype | accepted |
+| [ADR-0021](adr/0021-sunset-headers-split-and-contract.md) | Sunset headers split by prototype, with one shared header contract | proposed |
 
 ## Status key
 
