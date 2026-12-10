@@ -106,14 +106,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T19:00:11Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T19:02:42Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `151` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Library audit: pass, no new dependency (2026-12-10T19:01:13Z)
 - Semantic correctness: 6 of 6 criteria map to tests in test_v1.py, test_retirement.py, and test_lifecycle.py (2026-12-10T19:01:13Z)
@@ -121,3 +121,21 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Security review: inline, 7 low findings, none open above low (2026-12-10T19:01:13Z)
 - Archetype gates: none installed, exit 0 (2026-12-10T19:01:13Z)
 - Docs edit pass: 3 cycles, 13 fixes, prose-check and docs-check exit 0. The live probe confirms the 405 claim (2026-12-10T19:02:27Z)
+- Tests run: clean clone at 2ba686e: 216 passed, 0 failed. No new or inherited failing suite (2026-12-10T19:02:42Z)
+- Accepted: 6 of 6 criteria verified, no finding above low (2026-12-10T19:02:42Z)
+- Complete: P3 (2026-12-10T19:02:42Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:02:42Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
