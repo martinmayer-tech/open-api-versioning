@@ -99,3 +99,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3 (2026-12-10T19:51:18Z)
 - GREEN: U3 (2026-12-10T19:51:26Z)
 - Done: U3 (content, inline, none, 2026-12-10T19:51:26Z)
+- Deviation: the api-index v1 rows now read Deprecated, and one strategy sentence names the headers, to stay under the 300-word limit (2026-12-10T19:51:43Z)
