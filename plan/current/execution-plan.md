@@ -83,7 +83,7 @@ Units: U1, U2, U3
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `src/main/java/apiversions/versions/Retirement.java`, `src/test/java/apiversions/versions/RetirementTest.java` | 1 | U2 needs the record | none |
 | U2 | U1 | `src/main/java/apiversions/versions/VersionRetirement.java`, `src/main/java/apiversions/RetirementHeaderFilter.java`, `src/main/java/apiversions/versions/v1/V1Retirement.java`, `src/test/java/probe/versions/v3/V3Retirement.java`, `src/test/java/apiversions/versions/RetirementHeaderTest.java`, `src/test/java/apiversions/RetirementHeaderFilterTest.java`, `src/test/java/apiversions/system/LiveServerTest.java` | 2 | It needs U1 | `target/` |
-| U3 | U2 | `src/java-spring-versions/docs/`, `README.md`, `component.yml`, `docs/api-index.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/dependency-graph.md` | 3 | Living docs describe the built code | none |
+| U3 | U2 | `src/java-spring-versions/docs/`, `README.md`, `component.yml`, `docs/api-index.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/dependency-graph.md`, and `component.yml` and `docs/scope.md` of the five shipped components | 3 | Living docs describe the built code | none |
 
 ## Assumptions
 
