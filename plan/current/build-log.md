@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T19:44:45Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T19:47:48Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `183` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -51,3 +51,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): A v1 404 or 400 carries both headers. v2 and unknown versions carry neither [source: agent] (2026-12-10T19:45:33Z)
 - Scope Lock (cross-session continuity): not applicable, the dates are constants [source: agent] (2026-12-10T19:45:33Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-10T19:45:33Z)
+- Baseline: clean clone at main plus the run start, 262 passed across seven components, 0 failed (2026-12-10T19:47:48Z)
+- Design confirmed: agent (2026-12-10T19:47:48Z)
+- Complete: P0 (2026-12-10T19:47:48Z)
+- Complete: P0 (2026-12-10T19:47:48Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T19:47:48Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
