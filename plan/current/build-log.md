@@ -101,7 +101,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-003 (U1): the coverage gate read 89.89%, so serve and listen_addr moved from main.rs into the library (2026-12-10T17:50:32Z)
 - Deviation: U6 adds tests over finished code. Its first run failed to compile without the tokio io-util feature (2026-12-10T17:50:32Z)
 - GREEN: U6 (2026-12-10T17:50:38Z)
-- Tests run: REQ-003: tests/convention.rs, tests/live_server.rs, 24 passed, line coverage 92.63%, gate 90% (2026-12-10T17:50:38Z)
+- Tests run: REQ-003: tests/convention.rs, tests/live_server.rs, 22 passed in the crate, line coverage 92.63%, gate 90% (2026-12-10T17:50:38Z)
 - Done: U6 (test, inline, none, 2026-12-10T17:50:38Z)
 - Done: U4 (config, cheaper, low, 2026-12-10T17:50:38Z)
 - Version: dtolnay/rust-toolchain v1, taiki-e/install-action v2.90.19, Swatinem/rust-cache v2.9.3, each checked with git ls-remote (2026-12-10T17:50:38Z)
