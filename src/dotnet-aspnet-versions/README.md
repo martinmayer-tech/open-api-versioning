@@ -39,7 +39,7 @@ The version parser also reads `v1.0`, `v01`, and `V1` as version 1 (ADR-0012).
 
 ## How version retirement works
 
-To retire a version, add a class that implements `IVersionRetirement` to its `Api.Versions.VN` namespace. The class returns a `Retirement` that holds the deprecation and sunset times. `RetiringVersions` finds each such class in the application parts by its namespace. The `RetirementHeaders` middleware parses the version segment of each `/api/` path. For a retiring version, it sets `Deprecation` and `Sunset` before the endpoint runs, so error responses keep them. The app keeps serving the version after the sunset. `Api/Versions/V1/VersionRetirement.cs` declares v1's dates (ADR-0021, ADR-0026).
+To retire a version, add a class that implements `IVersionRetirement` to its `Api.Versions.VN` namespace. Its `Retirement` property holds the deprecation and sunset times. `RetiringVersions` finds each such class in the application parts by its namespace. The `RetirementHeaders` middleware parses the version segment of each `/api/` path. For a retiring version, the middleware sets `Deprecation` and `Sunset` before the endpoint runs. Error responses keep them. The app keeps serving the version after the sunset. `Api/Versions/V1/VersionRetirement.cs` declares v1's dates (ADR-0021, ADR-0026).
 
 ## Install
 
