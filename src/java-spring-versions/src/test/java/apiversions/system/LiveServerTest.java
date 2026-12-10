@@ -52,6 +52,29 @@ class LiveServerTest {
         }
     }
 
+    // Covers REQ-001 AC-1, AC-2, and AC-3 over TCP, including the servlet container's error dispatch.
+    @ParameterizedTest
+    @CsvSource({
+        "/api/v1/users/1, 200, true",
+        "/api/v1/users/999, 404, true",
+        "/api/v1/users/abc, 400, true",
+        "/api/v1/nothing, 404, true",
+        "/api/v2/users/1, 200, false",
+        "/api/v9/users/1, 404, false"
+    })
+    void retirementHeadersReachTheClient(String path, int status, boolean retiring) throws Exception {
+        var response = send(path);
+
+        assertThat(response.statusCode()).isEqualTo(status);
+        if (retiring) {
+            assertThat(response.headers().firstValue("Deprecation")).contains("@1796083200");
+            assertThat(response.headers().firstValue("Sunset")).contains("Wed, 30 Jun 2027 23:59:59 GMT");
+        } else {
+            assertThat(response.headers().firstValue("Deprecation")).isEmpty();
+            assertThat(response.headers().firstValue("Sunset")).isEmpty();
+        }
+    }
+
     // Covers NFR-001: p95 under 50 ms over 100 sequential requests.
     @Test
     void p95LatencyIsUnder50Milliseconds() throws Exception {

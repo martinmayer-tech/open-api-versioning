@@ -89,3 +89,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T20:00:51Z)
 - Done: U1 (code, inline, none, 2026-12-10T20:00:51Z)
 - Tests run: REQ-002: src/test/java/apiversions/versions/RetirementTest.java (2026-12-10T20:00:51Z)
+- RED: U2 (2026-12-10T20:01:36Z)
+- GREEN: U2 (2026-12-10T20:03:06Z)
+- Done: U2 (code, inline, none, 2026-12-10T20:03:06Z)
+- Deviation: RetirementHeaderFilter lives in package apiversions beside VersionedHandlerMapping, not apiversions.versions, so it can call the package-private versionOf. RetirementHeaderFilterTest is a new test file (2026-12-10T20:03:06Z)
+- Tests run: REQ-001, REQ-002: RetirementHeaderTest.java, RetirementHeaderFilterTest.java, LiveServerTest.java. mvnw verify passed with 68 tests and 97.8% line coverage (2026-12-10T20:03:06Z)
