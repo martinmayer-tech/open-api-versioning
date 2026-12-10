@@ -54,3 +54,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: clean clone at main plus the run start, 325 passed across seven components, 0 failed (2026-12-10T20:41:35Z)
 - Design confirmed: agent (2026-12-10T20:41:38Z)
 - Complete: P0 (2026-12-10T20:41:38Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T20:41:49Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
