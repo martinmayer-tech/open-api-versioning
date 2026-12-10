@@ -87,3 +87,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-10T20:56:59Z)
+- GREEN: U1 (2026-12-10T20:57:24Z)
+- Tests run: REQ-001: test/api/hardening.spec.ts, test/system/live-server.spec.ts, full component jest 62 passed (2026-12-10T20:57:24Z)
+- Done: U1 (code, inline, none, 2026-12-10T20:57:24Z)
