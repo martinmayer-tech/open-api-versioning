@@ -116,14 +116,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T17:53:55Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T18:07:42Z` |
+| Wall clock | `13` |
+| Wall clock (s) | `827` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Library audit: pass, the Rust prefer and avoid list holds no entries yet (2026-12-10T17:55:35Z)
 - Semantic correctness: 9 of 9 criteria map to tests tagged Covers REQ-nnn AC-n (2026-12-10T17:55:35Z)
@@ -133,3 +133,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 2 cycles, 10 fixes, prose-check and docs-check exit 0 (2026-12-10T17:55:50Z)
 - Rework: REQ-001 (U1): security S-006, a non-UTF-8 id got a plain-text 400. respond now maps the path rejection to INVALID_ID (2026-12-10T18:02:55Z)
 - Tests run: REQ-001, REQ-002: crate suite 24 passed, line coverage 93.27%, clippy clean (2026-12-10T18:02:55Z)
+- Security review: critical 0, high 0, medium 3, low 9. S-006 fixed. Risk register gains R-006 to R-008 (2026-12-10T18:07:42Z)
+- Tests run: clean clone at 06301a8: 202 passed, 0 failed. No new or inherited failing suite (2026-12-10T18:07:42Z)
+- Accepted: 8 of 9 criteria verified, 1 not-verifiable with a reason, no open critical or high finding (2026-12-10T18:07:42Z)
+- Complete: P3 (2026-12-10T18:07:42Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T18:07:42Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
