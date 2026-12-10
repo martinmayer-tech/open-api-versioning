@@ -108,3 +108,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: U6 adds tests over finished code, so its RED marker records no failing run (2026-12-10T14:03:53Z)
 - Tests run: REQ-003: ConventionTest.java, system/LiveServerTest.java, 38 passed, p95 5.75 ms, 51 of 53 lines covered (2026-12-10T14:03:53Z)
 - Done: U6 (test, inline, none, 2026-12-10T14:03:53Z)
+- Self-correction: a bare pom.xml scan saw the starters with no version and checked nothing. The scan job now reads a resolved CycloneDX SBOM with a 10-component guard (2026-12-10T14:06:41Z)
+- Done: U4 (config, cheaper, low, 2026-12-10T14:06:41Z)
+- Version: actions/setup-java v6.3.0, google/osv-scanner-action v2.7.1, cyclonedx-maven-plugin 2.9.3, each the latest release (2026-12-10T14:06:41Z)

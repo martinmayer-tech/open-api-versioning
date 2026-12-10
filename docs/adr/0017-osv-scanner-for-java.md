@@ -19,7 +19,8 @@ Every earlier prototype runs a known-vulnerability scan in CI. Maven has no buil
 
 ## Decision
 
-- CI runs OSV-Scanner over `src/java-spring-versions`. It resolves the Maven dependency tree and checks it against the OSV database.
+- CI resolves the runtime dependency tree into a CycloneDX SBOM with `cyclonedx-maven-plugin` 2.9.3. A guard fails the job if the SBOM holds fewer than 10 versioned components.
+- OSV-Scanner checks that SBOM against the OSV database. A bare `pom.xml` scan found the starters with no version and checked nothing.
 - Any known vulnerability fails the job.
 - The scan runs in CI only, because the build host cannot reach the OSV API.
 
