@@ -35,3 +35,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000008. The entry closes when row 14 ships (2026-12-10T19:45:32Z)
+- Adoption mode: standard-iterative (src/dotnet-aspnet-versions exists) (2026-12-10T19:45:32Z)
+- P0 exchange (problem): Q: Who is the user? / A: An API client that must learn when v1 retires. Source: backlog 0000008. (2026-12-10T19:45:32Z)
+- P0 exchange (contract): Q: Which header values? / A: Deprecation @1796083200 and Sunset 30 Jun 2027 on every v1 response. Source: ADR-0021. (2026-12-10T19:45:32Z)
+- P0 exchange (convention): Q: Where does a version declare retirement? / A: An IVersionRetirement class in its own Api.Versions.VN namespace. Source: ADR-0012. (2026-12-10T19:45:32Z)
+- P0 exchange (stack): Q: Which runtime? / A: Unchanged, .NET 10 with Asp.Versioning.Mvc 10.2. Source: discovery. (2026-12-10T19:45:33Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 1 point, inside the medium budget. Source: discovery coaching. (2026-12-10T19:45:33Z)
+- P0 exchange (scope): Q: What is out? / A: A Link header, a notice page, removal of v1, headers on v2. Source: ADR-0021. (2026-12-10T19:45:33Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000005 precedent. (2026-12-10T19:45:33Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The headers hold fixed dates and no request data. (2026-12-10T19:45:33Z)
+- P0 exchange (risks): Q: Main risks? / A: A clock-bound test (medium, low). The v1.0 alias missing the headers (medium, low). (2026-12-10T19:45:33Z)
+- Scope Lock (happy path): A client calls v1 and gets the user with both retirement headers [source: agent] (2026-12-10T19:45:33Z)
+- Scope Lock (first-run path): The server starts with v1 marked as retiring and needs no set-up [source: agent] (2026-12-10T19:45:33Z)
+- Scope Lock (error path): A v1 404 or 400 carries both headers. v2 and unknown versions carry neither [source: agent] (2026-12-10T19:45:33Z)
+- Scope Lock (cross-session continuity): not applicable, the dates are constants [source: agent] (2026-12-10T19:45:33Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T19:45:33Z)
