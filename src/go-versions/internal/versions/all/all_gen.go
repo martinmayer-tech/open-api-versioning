@@ -3,4 +3,7 @@
 // Package all links every version package into the binary.
 package all
 
-import ()
+import (
+	_ "goversions/internal/versions/v1"
+	_ "goversions/internal/versions/v2"
+)
