@@ -1,7 +1,7 @@
 ---
 title: "ADR 0013: In-memory user seed owned by the ASP.NET Core prototype"
 summary: "The dotnet-aspnet-versions component owns its two-user in-memory seed, and no other component reads it."
-status: "proposed"
+status: "accepted"
 component: "dotnet-aspnet-versions"
 version: "0.5.0"
 ---

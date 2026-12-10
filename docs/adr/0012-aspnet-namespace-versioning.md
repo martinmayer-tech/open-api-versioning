@@ -1,7 +1,7 @@
 ---
 title: "ADR 0012: ASP.NET Core versions routed by namespace convention"
 summary: "Asp.Versioning reads the version from the URL segment and gives each controller the version its namespace names. The built-in container injects one IUserService."
-status: "proposed"
+status: "accepted"
 component: "dotnet-aspnet-versions"
 version: "0.5.0"
 ---

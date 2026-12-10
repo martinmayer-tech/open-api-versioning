@@ -77,5 +77,5 @@ flowchart LR
 - ADR-0009 (accepted): The Go component owns its own in-memory user seed.
 - ADR-0010 (accepted): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The container binds one `UserService`.
 - ADR-0011 (accepted): The Laravel component owns its own in-memory user seed.
-- ADR-0012 (proposed): `VersionByNamespaceConvention` gives each `Api.Versions.VN` controller version N. The container injects one `IUserService`.
-- ADR-0013 and ADR-0014 (proposed): The ASP.NET Core component owns its own in-memory user seed. It targets .NET 10 LTS.
+- ADR-0012: `VersionByNamespaceConvention` gives each `Api.Versions.VN` controller version N. The container injects one `IUserService`.
+- ADR-0013 and ADR-0014: The ASP.NET Core component owns its own in-memory user seed. It targets .NET 10 LTS.

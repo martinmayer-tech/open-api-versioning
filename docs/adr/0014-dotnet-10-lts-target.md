@@ -1,7 +1,7 @@
 ---
 title: "ADR 0014: .NET 10 LTS as the ASP.NET Core target"
 summary: "The ASP.NET Core prototype targets net10.0 and pins every Microsoft package to the 10.0 line."
-status: "proposed"
+status: "accepted"
 component: "dotnet-aspnet-versions"
 version: "0.5.0"
 ---
