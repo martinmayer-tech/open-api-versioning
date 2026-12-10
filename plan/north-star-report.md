@@ -4,12 +4,13 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-10T18:10:21Z
+**Achieved:** 2026-12-10T20:20:24Z
+**First achieved:** 2026-12-10T18:10:21Z, before the backlog extension
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-The repo holds seven prototypes in seven languages. Each one serves `/api/v1/users/{id}` and `/api/v2/users/{id}` side by side from one codebase. Each version lives in its own files and joins the app by convention, and one shared service reaches every version by injection. Unit and API system tests prove each prototype in CI.
+The repo holds seven prototypes in seven languages. Each one serves `/api/v1/users/{id}` and `/api/v2/users/{id}` side by side from one codebase. Each version lives in its own files and joins the app by convention, and one shared service reaches every version by injection. Unit and API system tests prove each prototype in CI. Every prototype now marks v1 as retiring with `Deprecation` and `Sunset` headers on each v1 response, which resolves backlog 0000008.
 
 ## Shipped features
 
@@ -22,6 +23,13 @@ The repo holds seven prototypes in seven languages. Each one serves `/api/v1/use
 | 5 | 0000005-dotnet-aspnet-versions | ASP.NET Core prototype | [#6](https://github.com/martinmayer-tech/open-api-versioning/pull/6) | 0.5.0 |
 | 6 | 0000006-java-spring-versions | Java Spring Boot prototype | [#7](https://github.com/martinmayer-tech/open-api-versioning/pull/7) | 0.6.0 |
 | 7 | 0000007-rust-axum-versions | Rust axum prototype | [#8](https://github.com/martinmayer-tech/open-api-versioning/pull/8) | 0.7.0 |
+| 8 | 0000010-python-fastapi-sunset | Python FastAPI sunset headers | [#10](https://github.com/martinmayer-tech/open-api-versioning/pull/10) | 0.8.0 |
+| 9 | 0000011-typescript-nestjs-sunset | TypeScript NestJS sunset headers | [#11](https://github.com/martinmayer-tech/open-api-versioning/pull/11) | 0.9.0 |
+| 10 | 0000012-go-sunset | Go sunset headers | [#12](https://github.com/martinmayer-tech/open-api-versioning/pull/12) | 0.10.0 |
+| 11 | 0000013-php-laravel-sunset | PHP Laravel sunset headers | [#13](https://github.com/martinmayer-tech/open-api-versioning/pull/13) | 0.11.0 |
+| 12 | 0000014-dotnet-aspnet-sunset | ASP.NET Core sunset headers | [#14](https://github.com/martinmayer-tech/open-api-versioning/pull/14) | 0.12.0 |
+| 13 | 0000015-java-spring-sunset | Java Spring Boot sunset headers | [#15](https://github.com/martinmayer-tech/open-api-versioning/pull/15) | 0.13.0 |
+| 14 | 0000016-rust-axum-sunset | Rust axum sunset headers | [#16](https://github.com/martinmayer-tech/open-api-versioning/pull/16) | 0.14.0 |
 
 ## Decisions
 
@@ -47,6 +55,14 @@ The repo holds seven prototypes in seven languages. Each one serves `/api/v1/use
 | [ADR-0018](../docs/adr/0018-axum-build-script-versioning.md) | Rust axum versions found by a build script | agent |
 | [ADR-0019](../docs/adr/0019-rust-user-seed-ownership.md) | In-memory user seed owned by the Rust axum prototype | agent |
 | [ADR-0020](../docs/adr/0020-rust-toolchain-and-checks.md) | Rust toolchain and CI checks for the axum prototype | agent |
+| [ADR-0021](../docs/adr/0021-sunset-headers-split-and-contract.md) | Sunset headers split by prototype, with one shared header contract | agent |
+| [ADR-0022](../docs/adr/0022-fastapi-retirement-middleware.md) | FastAPI retirement headers from a package value and one middleware | agent |
+| [ADR-0023](../docs/adr/0023-nestjs-retirement-middleware.md) | NestJS retirement headers from a module export and one Express middleware | agent |
+| [ADR-0024](../docs/adr/0024-go-retirement-wrapper.md) | Go retirement headers from an init() call and a handler wrapper | agent |
+| [ADR-0025](../docs/adr/0025-laravel-retirement-middleware.md) | Laravel retirement headers from a version file and one global middleware | agent |
+| [ADR-0026](../docs/adr/0026-aspnet-retirement-middleware.md) | ASP.NET Core retirement headers from a namespace class and a version-aware middleware | agent |
+| [ADR-0027](../docs/adr/0027-spring-retirement-filter.md) | Spring Boot retirement headers from a package bean and a version-aware filter | agent |
+| [ADR-0028](../docs/adr/0028-axum-retirement-constant.md) | axum retirement headers from a version constant and a router middleware | agent |
 
 ## Stops
 
@@ -54,4 +70,4 @@ None. No build log holds a `Blocked:` line.
 
 ## Open items
 
-- 0000008: version sunset headers. No prototype sends `Deprecation` or `Sunset` headers yet.
+None. Rows 8 to 14 resolved backlog 0000008, and the backlog holds no entry.
