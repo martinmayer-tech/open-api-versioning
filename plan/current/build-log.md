@@ -35,3 +35,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000008. The entry closes when row 14 ships (2026-12-10T19:58:53Z)
+- Adoption mode: standard-iterative (src/java-spring-versions exists) (2026-12-10T19:58:53Z)
+- P0 exchange (problem): Q: Who is the user? / A: An API client that must learn when v1 retires. Source: backlog 0000008. (2026-12-10T19:58:53Z)
+- P0 exchange (contract): Q: Which header values? / A: Deprecation @1796083200 and Sunset 30 Jun 2027 on every v1 response. Source: ADR-0021. (2026-12-10T19:58:53Z)
+- P0 exchange (convention): Q: Where does a version declare retirement? / A: A VersionRetirement bean in its own apiversions.versions.vN package. Source: ADR-0015. (2026-12-10T19:58:53Z)
+- P0 exchange (stack): Q: Which runtime? / A: Unchanged, Java 25 with Spring Boot 4.2. Source: discovery. (2026-12-10T19:58:53Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 1 point, inside the medium budget. Source: discovery coaching. (2026-12-10T19:58:53Z)
+- P0 exchange (scope): Q: What is out? / A: A Link header, a notice page, removal of v1, headers on v2. Source: ADR-0021. (2026-12-10T19:58:53Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000006 precedent. (2026-12-10T19:58:53Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The headers hold fixed dates and no request data. (2026-12-10T19:58:53Z)
+- P0 exchange (risks): Q: Main risks? / A: A 405 or unmapped v1 path missing the headers (medium, medium). The v1.0 alias missing them (medium, low). (2026-12-10T19:58:53Z)
+- Scope Lock (happy path): A client calls v1 and gets the user with both retirement headers [source: agent] (2026-12-10T19:58:53Z)
+- Scope Lock (first-run path): The server starts with v1 marked as retiring and needs no set-up [source: agent] (2026-12-10T19:58:53Z)
+- Scope Lock (error path): A v1 404, 400, or 405 carries both headers. v2 and unknown versions carry neither [source: agent] (2026-12-10T19:58:53Z)
+- Scope Lock (cross-session continuity): not applicable, the dates are constants [source: agent] (2026-12-10T19:58:53Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T19:58:53Z)
