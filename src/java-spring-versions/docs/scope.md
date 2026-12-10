@@ -6,6 +6,7 @@
 - Package-convention versioning of controllers with Spring Framework 7 API versioning.
 - One `UserService` interface that Spring resolves to an in-memory seed.
 - A CI job that runs the tests with a coverage gate and scans the dependencies for known vulnerabilities.
+- `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
 
 ## Out of scope
 
@@ -16,4 +17,4 @@
 
 ## Deferred
 
-- `Deprecation` and `Sunset` headers. See the backlog entry `plan/backlog/0000008-version-sunset-headers/entry.md`.
+- None.

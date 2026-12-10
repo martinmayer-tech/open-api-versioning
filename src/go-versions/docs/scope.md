@@ -7,6 +7,7 @@
 - A generated import list that links each `vN` package.
 - One shared `users.Service` interface, with an in-memory seed.
 - A CI job that runs the component tests.
+- `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
 
 ## Out of scope
 
@@ -16,4 +17,4 @@
 
 ## Deferred
 
-- `Deprecation` and `Sunset` headers. See the backlog entry `plan/backlog/0000008-version-sunset-headers/entry.md`.
+- None.

@@ -2,7 +2,7 @@
 
 **Feature:** ASP.NET Core sunset headers
 **Version:** 0.12.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#14](https://github.com/martinmayer-tech/open-api-versioning/pull/14). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 

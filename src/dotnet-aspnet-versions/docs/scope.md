@@ -6,6 +6,7 @@
 - Namespace-convention versioning of controllers with `Asp.Versioning.Mvc`.
 - One `IUserService` interface that the container resolves to an in-memory seed.
 - A CI job that checks formatting, scans for vulnerable packages, and runs the tests with a coverage gate.
+- `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
 
 ## Out of scope
 
@@ -16,4 +17,4 @@
 
 ## Deferred
 
-- `Deprecation` and `Sunset` headers. See the backlog entry `plan/backlog/0000008-version-sunset-headers/entry.md`.
+- None.

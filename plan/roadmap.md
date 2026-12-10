@@ -25,8 +25,8 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 9 | 0000011-typescript-nestjs-sunset | TypeScript NestJS sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#11](https://github.com/martinmayer-tech/open-api-versioning/pull/11) |
 | 10 | 0000012-go-sunset | Go sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#12](https://github.com/martinmayer-tech/open-api-versioning/pull/12) |
 | 11 | 0000013-php-laravel-sunset | PHP Laravel sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#13](https://github.com/martinmayer-tech/open-api-versioning/pull/13) |
-| 12 | 0000014-dotnet-aspnet-sunset | ASP.NET Core sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | active | - |
-| 13 | 0000015-java-spring-sunset | Java Spring Boot sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | planned | - |
+| 12 | 0000014-dotnet-aspnet-sunset | ASP.NET Core sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#14](https://github.com/martinmayer-tech/open-api-versioning/pull/14) |
+| 13 | 0000015-java-spring-sunset | Java Spring Boot sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | active | - |
 | 14 | 0000016-rust-axum-sunset | Rust axum sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | planned | - |
 
 ## Change log
@@ -59,3 +59,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T19:26:20Z: 0000013-php-laravel-sunset set to active (first planned row).
 - 2026-12-10T19:44:43Z: 0000013-php-laravel-sunset set to shipped (PR 13 squashed into main).
 - 2026-12-10T19:44:45Z: 0000014-dotnet-aspnet-sunset set to active (first planned row).
+- 2026-12-10T19:57:23Z: 0000014-dotnet-aspnet-sunset set to shipped (PR 14 squashed into main).
+- 2026-12-10T19:57:30Z: 0000015-java-spring-sunset set to active (first planned row).
