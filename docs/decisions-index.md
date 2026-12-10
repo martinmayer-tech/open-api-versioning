@@ -26,7 +26,7 @@
 | [ADR-0020](adr/0020-rust-toolchain-and-checks.md) | Rust toolchain and checks | accepted |
 | [ADR-0021](adr/0021-sunset-headers-split-and-contract.md) | Sunset header contract | accepted |
 | [ADR-0022](adr/0022-fastapi-retirement-middleware.md) | FastAPI retirement middleware | accepted |
-| [ADR-0023](adr/0023-nestjs-retirement-middleware.md) | NestJS retirement middleware | proposed |
+| [ADR-0023](adr/0023-nestjs-retirement-middleware.md) | NestJS retirement middleware | accepted |
 
 ## Status key
 

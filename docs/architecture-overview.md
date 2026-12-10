@@ -94,4 +94,4 @@ flowchart LR
 - ADR-0016 and ADR-0017: The Spring Boot component owns its own user seed. CI scans its dependencies with OSV-Scanner.
 - ADR-0018: `build.rs` finds each `src/versions/vN.rs` file, and `app()` nests its router under `/api/vN`.
 - ADR-0019 and ADR-0020: The axum component owns its own user seed. CI gates coverage and scans `Cargo.lock` with OSV-Scanner.
-- ADR-0021 to ADR-0023 (ADR-0023 proposed): v1 declares retirement dates, sent as `Deprecation` and `Sunset` headers.
+- ADR-0021 to ADR-0023: v1 declares retirement dates, sent as `Deprecation` and `Sunset` headers.

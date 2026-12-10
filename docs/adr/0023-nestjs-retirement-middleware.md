@@ -1,7 +1,7 @@
 ---
 title: "ADR 0023: NestJS retirement headers from a module export and one Express middleware"
 summary: "A NestJS version module exports RETIREMENT, and one Express middleware adds the Deprecation and Sunset headers to that version's responses."
-status: "proposed"
+status: "accepted"
 component: "typescript-nestjs-versions"
 version: "0.9.0"
 ---
