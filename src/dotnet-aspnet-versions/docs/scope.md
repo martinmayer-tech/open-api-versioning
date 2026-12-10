@@ -11,7 +11,7 @@
 
 - Authentication and rate limiting.
 - Write endpoints, persistence, and pagination.
-- Header or media-type versioning, an OpenAPI UI, and Swagger.
+- Header or media-type versioning and an OpenAPI UI.
 - A rule that rejects version aliases such as `v1.0` and `V1`.
 
 ## Deferred

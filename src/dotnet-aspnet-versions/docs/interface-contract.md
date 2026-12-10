@@ -31,13 +31,13 @@ An unknown id returns 404 on both versions with this body:
 {"error":{"code":"USER_NOT_FOUND","message":"No user has id 999."}}
 ```
 
-An id that is not one to nine ASCII digits returns 400 on both versions with this body:
+An invalid id returns 400 on both versions with this body:
 
 ```json
 {"error":{"code":"INVALID_ID","message":"The id \"abc\" is not an integer."}}
 ```
 
-System.Text.Json writes each quote in the message as `"`. The JSON value is the same.
+ASP.NET Core writes each quote in the message as `\"`, as a live request showed in P3.
 
 An unknown version such as `/api/v9/users/1` returns 404 with an empty body.
 

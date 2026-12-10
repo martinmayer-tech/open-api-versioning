@@ -47,7 +47,7 @@ Set `DOTNET_CLI_TELEMETRY_OPTOUT=1` and `TESTINGPLATFORM_TELEMETRY_OPTOUT=1` to 
 dotnet run --project Api
 ```
 
-Call `/api/v1/users/1` on the address that Kestrel prints to read a user.
+To read a user, call `/api/v1/users/1` on the address that Kestrel prints.
 
 ## Test
 

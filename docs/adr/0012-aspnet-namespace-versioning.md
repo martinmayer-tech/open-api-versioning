@@ -1,6 +1,6 @@
 ---
 title: "ADR 0012: ASP.NET Core versions routed by namespace convention"
-summary: "Asp.Versioning reads the version from the URL segment and gives each controller the version its namespace names, and the built-in container injects one IUserService."
+summary: "Asp.Versioning reads the version from the URL segment and gives each controller the version its namespace names. The built-in container injects one IUserService."
 status: "proposed"
 component: "dotnet-aspnet-versions"
 version: "0.5.0"
@@ -50,7 +50,7 @@ The north star asks for parallel major versions joined by injection and conventi
 - An unknown version returns 404 with an empty body, not the shared error body.
 
 **Risks:**
-- A controller in a namespace with no `VN` segment gets no version and no route. A test checks every controller.
+- A controller in a namespace with no `VN` segment gets no version and no route. A test checks every controller under `Api.Versions`.
 
 ## Related ADRs
 
