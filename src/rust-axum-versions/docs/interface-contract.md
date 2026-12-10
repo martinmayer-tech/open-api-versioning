@@ -41,6 +41,17 @@ An invalid id returns 400 on both versions with this body:
 
 An unknown version such as `/api/v9/users/1` returns 404 with an empty body. The router fallback in `build_app` answers every unmatched path this way.
 
+## Retirement headers
+
+Version 1 is retiring. Every response under a v1 path carries two headers, errors included:
+
+| Header | Value | Meaning |
+|--------|-------|---------|
+| `Deprecation` | `@1796083200` | v1 became deprecated at 2026-12-01T00:00:00Z (RFC 9745) |
+| `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | v1 may stop responding after this time (RFC 8594). The app does not enforce the sunset and keeps serving v1 |
+
+The `with_retirements` middleware wraps the whole router. A 405 and an unmapped v1 path such as `/api/v1/nothing` carry the headers too. Version 2 and unknown versions carry neither header. ADR-0021 sets the values for every prototype.
+
 ## Version aliases
 
 The app has no version aliases. axum matches the literal `/api/vN` segment, so `/api/v01` and `/api/V1` return 404 with an empty body (ADR-0018).

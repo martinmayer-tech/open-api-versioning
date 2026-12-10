@@ -84,8 +84,8 @@ Units: U1, U2, U3
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
 | U1 | none | `src/retirement.rs`, `src/lib.rs`, `Cargo.toml`, `Cargo.lock`, `tests/retirement.rs` | 1 | U2 needs the type | `target/` |
-| U2 | U1 | `src/app.rs`, `build/discover.rs`, `src/versions/v1.rs`, `tests/retirement_headers.rs`, `tests/convention.rs`, `tests/live_server.rs` | 2 | It needs U1 | `target/` |
-| U3 | U2 | `src/rust-axum-versions/docs/`, `README.md`, `component.yml`, `docs/api-index.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/dependency-graph.md` | 3 | Living docs describe the built code | none |
+| U2 | U1 | `src/app.rs`, `src/lib.rs`, `build/discover.rs`, `src/versions/v1.rs`, `tests/retirement_headers.rs`, `tests/convention.rs`, `tests/live_server.rs` | 2 | It needs U1 | `target/` |
+| U3 | U2 | `src/rust-axum-versions/docs/`, `README.md`, `component.yml`, `docs/api-index.md`, `docs/architecture-overview.md`, `docs/component-registry.md`, `docs/dependency-graph.md`, the `Cargo.toml` and `Cargo.lock` version | 3 | Living docs describe the built code | none |
 
 ## Assumptions
 

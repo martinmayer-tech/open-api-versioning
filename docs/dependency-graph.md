@@ -18,3 +18,4 @@ flowchart LR
 - No component depends on another component.
 - Library dependencies are in `src/python-fastapi-versions/docs/dependencies.md`, `src/typescript-nestjs-versions/docs/dependencies.md`, `src/go-versions/docs/dependencies.md`, `src/php-laravel-versions/docs/dependencies.md`, `src/dotnet-aspnet-versions/docs/dependencies.md`, `src/java-spring-versions/docs/dependencies.md`, and `src/rust-axum-versions/docs/dependencies.md`.
 - The FastAPI, NestJS, Go, Laravel, ASP.NET Core, and Spring Boot retirement headers use only built-in date formatting and add no dependency.
+- The axum retirement headers use `httpdate`, which `Cargo.lock` already held through `hyper`.

@@ -16,7 +16,7 @@
 | GET | /api/v2/users/{id} | dotnet-aspnet-versions | Reads a user with `id`, `givenName` and `familyName` | none |
 | GET | /api/v1/users/{id} | java-spring-versions | Reads a user with `id` and `name`. Deprecated | none |
 | GET | /api/v2/users/{id} | java-spring-versions | Reads a user with `id`, `givenName` and `familyName` | none |
-| GET | /api/v1/users/{id} | rust-axum-versions | Reads a user with `id` and `name` | none |
+| GET | /api/v1/users/{id} | rust-axum-versions | Reads a user with `id` and `name`. Deprecated | none |
 | GET | /api/v2/users/{id} | rust-axum-versions | Reads a user with `id`, `givenName` and `familyName` | none |
 
 ## Versioning Strategy

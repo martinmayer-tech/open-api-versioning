@@ -9,6 +9,7 @@ None. The component calls no other component and no component calls it.
 - `axum` 0.8.9 for the router, the path extractor, state, and JSON responses.
 - `tokio` 1.54 with the `macros`, `rt-multi-thread`, and `net` features. It runs the server and binds the listener.
 - `serde` 1.0 with the `derive` feature, and `serde_json` 1.0. They write the response and error bodies.
+- `httpdate` 1.0.3 formats the `Sunset` header as an HTTP date. `hyper` already pulled it into `Cargo.lock`, so it adds no crate (ADR-0028).
 
 ## Development libraries
 

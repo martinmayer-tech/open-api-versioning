@@ -94,3 +94,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T20:14:21Z)
 - Done: U2 (code, inline, none, 2026-12-10T20:14:21Z)
 - Tests run: REQ-001, REQ-002: tests/retirement_headers.rs, tests/convention.rs, tests/live_server.rs. cargo test passed 34 tests, cargo llvm-cov 95.36% lines, fmt and clippy clean (2026-12-10T20:14:22Z)
+- RED: U3 (2026-12-10T20:14:58Z)
+- GREEN: U3 (2026-12-10T20:14:59Z)
+- Done: U3 (content, inline, none, 2026-12-10T20:14:59Z)
+- Deviation: U2 also edits src/lib.rs to export with_retirements, and U3 sets the crate version to 0.8.0 in Cargo.toml and Cargo.lock. The execution plan now lists both (2026-12-10T20:15:03Z)

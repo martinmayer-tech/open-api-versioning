@@ -10,4 +10,4 @@
 | [php-laravel-versions](../src/php-laravel-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Laravel app. v1 carries retirement headers | active |
 | [dotnet-aspnet-versions](../src/dotnet-aspnet-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one ASP.NET Core app. v1 carries retirement headers | active |
 | [java-spring-versions](../src/java-spring-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Spring Boot app. v1 carries retirement headers | active |
-| [rust-axum-versions](../src/rust-axum-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one axum app | active |
+| [rust-axum-versions](../src/rust-axum-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one axum app. v1 carries retirement headers | active |
