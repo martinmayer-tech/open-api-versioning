@@ -27,7 +27,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 11 | 0000013-php-laravel-sunset | PHP Laravel sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#13](https://github.com/martinmayer-tech/open-api-versioning/pull/13) |
 | 12 | 0000014-dotnet-aspnet-sunset | ASP.NET Core sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#14](https://github.com/martinmayer-tech/open-api-versioning/pull/14) |
 | 13 | 0000015-java-spring-sunset | Java Spring Boot sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#15](https://github.com/martinmayer-tech/open-api-versioning/pull/15) |
-| 14 | 0000016-rust-axum-sunset | Rust axum sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | active | - |
+| 14 | 0000016-rust-axum-sunset | Rust axum sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#16](https://github.com/martinmayer-tech/open-api-versioning/pull/16) |
 
 ## Change log
 
@@ -63,3 +63,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T19:57:30Z: 0000015-java-spring-sunset set to active (first planned row).
 - 2026-12-10T20:10:03Z: 0000015-java-spring-sunset set to shipped (PR 15 squashed into main).
 - 2026-12-10T20:10:05Z: 0000016-rust-axum-sunset set to active (first planned row).
+- 2026-12-10T20:19:50Z: 0000016-rust-axum-sunset set to shipped (PR 16 squashed into main).
