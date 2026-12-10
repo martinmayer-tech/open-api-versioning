@@ -10,6 +10,7 @@ import (
 
 func stub(users.Service) http.Handler { return http.NotFoundHandler() }
 
+// Covers REQ-003.
 func TestRegisterStoresFactory(t *testing.T) {
 	r := Registry{}
 	r.Register("v10", stub)
@@ -19,6 +20,7 @@ func TestRegisterStoresFactory(t *testing.T) {
 	}
 }
 
+// Covers REQ-003.
 func TestRegisterPanicsOnBadName(t *testing.T) {
 	for _, name := range []string{"", "v", "V1", "v1a", "version1", "1"} {
 		func() {
@@ -32,6 +34,7 @@ func TestRegisterPanicsOnBadName(t *testing.T) {
 	}
 }
 
+// Covers REQ-003.
 func TestRegisterPanicsOnDuplicate(t *testing.T) {
 	r := Registry{}
 	r.Register("v1", stub)
@@ -43,6 +46,7 @@ func TestRegisterPanicsOnDuplicate(t *testing.T) {
 	r.Register("v1", stub)
 }
 
+// Covers REQ-003.
 func TestRegisterPanicsOnNilFactory(t *testing.T) {
 	defer func() {
 		if recover() == nil {
@@ -52,6 +56,7 @@ func TestRegisterPanicsOnNilFactory(t *testing.T) {
 	Registry{}.Register("v1", nil)
 }
 
+// Covers REQ-003.
 func TestPackageRegisterAndAllReturnACopy(t *testing.T) {
 	Register("v9999", stub)
 	t.Cleanup(func() { delete(defaultRegistry, "v9999") })

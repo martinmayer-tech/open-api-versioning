@@ -7,6 +7,7 @@ import (
 	"testing"
 )
 
+// Covers REQ-003 AC-1.
 func TestGenerateImportsEachVersionFolderInOrder(t *testing.T) {
 	dir := t.TempDir()
 	for _, name := range []string{"v10", "v2", "v1", "all", "vx", "v3.bak"} {
@@ -42,6 +43,7 @@ func TestGenerateImportsEachVersionFolderInOrder(t *testing.T) {
 	}
 }
 
+// Covers REQ-003.
 func TestGenerateFailsOnMissingFolder(t *testing.T) {
 	if _, err := Generate(filepath.Join(t.TempDir(), "absent"), "example/versions"); err == nil {
 		t.Error("Generate on a missing folder returned no error")

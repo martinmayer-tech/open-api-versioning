@@ -35,6 +35,7 @@ func fetch(t *testing.T, url string) (int, string) {
 	return res.StatusCode, string(body)
 }
 
+// Covers REQ-001 AC-1 to AC-3, REQ-002 AC-1 to AC-3, REQ-003 AC-2.
 func TestContractOverTCP(t *testing.T) {
 	base := start(t)
 	cases := []struct {
@@ -49,6 +50,7 @@ func TestContractOverTCP(t *testing.T) {
 		{"/api/v1/users/999", 404, `{"error":{"code":"USER_NOT_FOUND","message":"No user has id 999."}}`},
 		{"/api/v2/users/999", 404, `{"error":{"code":"USER_NOT_FOUND","message":"No user has id 999."}}`},
 		{"/api/v1/users/abc", 400, `{"error":{"code":"INVALID_ID","message":"The id \"abc\" is not an integer."}}`},
+		{"/api/v2/users/abc", 400, `{"error":{"code":"INVALID_ID","message":"The id \"abc\" is not an integer."}}`},
 	}
 	for _, c := range cases {
 		status, body := fetch(t, base+c.path)
@@ -61,6 +63,7 @@ func TestContractOverTCP(t *testing.T) {
 	}
 }
 
+// Covers REQ-002 AC-1.
 func TestV2BodyHoldsOnlyThreeFields(t *testing.T) {
 	_, body := fetch(t, start(t)+"/api/v2/users/1")
 	var fields map[string]any
@@ -72,7 +75,7 @@ func TestV2BodyHoldsOnlyThreeFields(t *testing.T) {
 	}
 }
 
-// TestLatencyP95 checks NFR-001: p95 under 50 ms over 100 sequential requests.
+// Covers NFR-001.
 func TestLatencyP95(t *testing.T) {
 	base := start(t)
 	durations := make([]time.Duration, 0, 100)

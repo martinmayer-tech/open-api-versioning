@@ -7,6 +7,7 @@ import (
 	"testing"
 )
 
+// Covers REQ-001, REQ-002 (seed).
 func TestSeedStoreHoldsTwoUsers(t *testing.T) {
 	store := NewSeedStore()
 	cases := map[int]User{
@@ -36,6 +37,7 @@ func serve(t *testing.T, path string) *httptest.ResponseRecorder {
 	return rec
 }
 
+// Covers REQ-001 AC-1, REQ-002 AC-1 (shared handler).
 func TestHandlerRendersKnownUser(t *testing.T) {
 	rec := serve(t, "/users/2")
 	if rec.Code != http.StatusOK {
@@ -49,6 +51,7 @@ func TestHandlerRendersKnownUser(t *testing.T) {
 	}
 }
 
+// Covers REQ-001 AC-2, REQ-002 AC-2.
 func TestHandlerReturnsNotFoundBody(t *testing.T) {
 	rec := serve(t, "/users/999")
 	if rec.Code != http.StatusNotFound {
@@ -63,6 +66,7 @@ func TestHandlerReturnsNotFoundBody(t *testing.T) {
 	}
 }
 
+// Covers REQ-001 AC-3, REQ-002 AC-3.
 func TestHandlerRejectsNonIntegerID(t *testing.T) {
 	for _, path := range []string{"/users/abc", "/users/1.5"} {
 		rec := serve(t, path)
@@ -76,6 +80,7 @@ func TestHandlerRejectsNonIntegerID(t *testing.T) {
 	}
 }
 
+// Covers REQ-001, REQ-002 (GET only).
 func TestHandlerRejectsOtherMethods(t *testing.T) {
 	h := Handler(NewSeedStore(), func(u User) any { return u })
 	rec := httptest.NewRecorder()

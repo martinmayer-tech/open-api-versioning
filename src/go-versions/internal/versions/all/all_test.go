@@ -9,6 +9,7 @@ import (
 )
 
 // TestGeneratedFileIsCurrent fails when a vN folder exists but go generate has not run.
+// Covers REQ-003 AC-1.
 func TestGeneratedFileIsCurrent(t *testing.T) {
 	want, err := genversions.Generate("..", genversions.VersionsImportPath)
 	if err != nil {

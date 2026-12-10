@@ -26,6 +26,7 @@ func get(t *testing.T, h http.Handler, path string) (int, map[string]any) {
 	return rec.Code, body
 }
 
+// Covers REQ-003 AC-1.
 func TestNewFromMountsEachFactoryUnderItsPrefix(t *testing.T) {
 	reg := map[string]versions.Factory{
 		"v3": func(svc users.Service) http.Handler {
@@ -38,6 +39,7 @@ func TestNewFromMountsEachFactoryUnderItsPrefix(t *testing.T) {
 	}
 }
 
+// Covers REQ-003 AC-2.
 func TestUnknownVersionReturns404(t *testing.T) {
 	code, _ := get(t, New(users.NewSeedStore()), "/api/v9/users/1")
 	if code != http.StatusNotFound {
@@ -45,6 +47,7 @@ func TestUnknownVersionReturns404(t *testing.T) {
 	}
 }
 
+// Covers REQ-001 AC-1, REQ-002 AC-1.
 func TestNewMountsV1AndV2(t *testing.T) {
 	h := New(users.NewSeedStore())
 	for _, path := range []string{"/api/v1/users/1", "/api/v2/users/1"} {
@@ -54,6 +57,7 @@ func TestNewMountsV1AndV2(t *testing.T) {
 	}
 }
 
+// Covers REQ-003 AC-3.
 func TestOneFakeServiceServesEveryVersion(t *testing.T) {
 	h := New(fakeService{})
 	_, v1 := get(t, h, "/api/v1/users/1")
@@ -66,6 +70,7 @@ func TestOneFakeServiceServesEveryVersion(t *testing.T) {
 	}
 }
 
+// Covers REQ-003 AC-2.
 func TestUnknownVersionOverTCPReturns404(t *testing.T) {
 	srv := httptest.NewServer(New(users.NewSeedStore()))
 	defer srv.Close()

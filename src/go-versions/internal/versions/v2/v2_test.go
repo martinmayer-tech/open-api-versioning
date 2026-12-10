@@ -8,6 +8,7 @@ import (
 	"goversions/internal/users"
 )
 
+// Covers REQ-002 AC-1.
 func TestKnownUserInV2Shape(t *testing.T) {
 	rec := httptest.NewRecorder()
 	New(users.NewSeedStore()).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/users/1", nil))

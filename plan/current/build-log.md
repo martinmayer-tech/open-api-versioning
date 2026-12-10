@@ -125,3 +125,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- 3 Rework: REQ-002 (U6): the system test lacked the v2 non-integer id case for AC-3, and tests lacked req-ID tags (2026-12-10T13:01:12Z)
