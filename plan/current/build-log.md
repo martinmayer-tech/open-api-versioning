@@ -35,3 +35,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000017. The entry closes in this run, and its folder goes now (2026-12-10T20:41:35Z)
+- Adoption mode: standard-iterative (src/python-fastapi-versions exists) (2026-12-10T20:41:35Z)
+- P0 exchange (problem): Q: Who is the user? / A: A maintainer who needs the FastAPI prototype with no open finding. Source: backlog 0000017. (2026-12-10T20:41:35Z)
+- P0 exchange (contract): Q: Does the users contract change? / A: No. The 422 for a non-integer id stays. Source: ADR-0029. (2026-12-10T20:41:35Z)
+- P0 exchange (findings): Q: Do all 7 findings still hold on main? / A: Yes. Discovery checked each one. Source: discovery. (2026-12-10T20:41:35Z)
+- P0 exchange (stack): Q: Which runtime? / A: Unchanged, Python 3.12 with FastAPI 0.166.0. pip-tools writes the hashed locks. Source: discovery spike. (2026-12-10T20:41:35Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 2 points, inside the medium budget. Source: discovery coaching. (2026-12-10T20:41:35Z)
+- P0 exchange (scope): Q: What is out? / A: Auth, rate limits, a Host header check, and contract changes. Source: ADR-0004 and ADR-0029. (2026-12-10T20:41:35Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000001 precedent. (2026-12-10T20:41:35Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The run applies the ADR-0029 baseline. (source: ADR-0029) (2026-12-10T20:41:35Z)
+- P0 exchange (risks): Q: Main risks? / A: The readiness probe reads the removed schema route (high, medium). A hashed install with no matching wheel (low, medium). (2026-12-10T20:41:35Z)
+- Scope Lock (happy path): A client calls v1 and gets the user with nosniff [source: agent] (2026-12-10T20:41:35Z)
+- Scope Lock (first-run path): python -m app listens on 127.0.0.1:8000 with no set-up [source: agent] (2026-12-10T20:41:35Z)
+- Scope Lock (error path): /docs answers 404, an id of 0 gets 422, and a non-loopback HOST stops the start [source: agent] (2026-12-10T20:41:35Z)
+- Scope Lock (cross-session continuity): not applicable, the app holds no state [source: agent] (2026-12-10T20:41:35Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-10T20:41:35Z)
+- Baseline: clean clone at main plus the run start, 325 passed across seven components, 0 failed (2026-12-10T20:41:35Z)
