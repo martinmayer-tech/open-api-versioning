@@ -1,0 +1,19 @@
+doc: docs/architecture-overview.md
+type: explanation
+scope: Describes the system, its components, data ownership and key decisions.
+out_of_scope:
+  - "History of changes belongs in plan/changelog/."
+  - "Component internals belong in src/python-fastapi-versions/docs/."
+sections:
+  - "System Summary"
+  - "Components"
+  - "Communication Patterns"
+  - "Data Ownership"
+  - "External Dependencies"
+  - "Key Architectural Decisions"
+limits:
+  words: 400
+  list_items: 12
+owner: ravintio-implement
+update_when:
+  - "src/**/component.yml"

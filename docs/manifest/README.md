@@ -6,3 +6,9 @@ A manifest with `mode: starter` reports breaches as warnings. Rewrite the doc, t
 
 ## Docs
 
+- `docs/adr/`: one decision record per file. Manifest: `adr.yml`.
+- `docs/component-registry.md`: the living doc of that name. Manifest: `component-registry.md.yml`.
+- `docs/dependency-graph.md`: the living doc of that name. Manifest: `dependency-graph.md.yml`.
+- `docs/architecture-overview.md`: the living doc of that name. Manifest: `architecture-overview.md.yml`.
+- `docs/decisions-index.md`: the living doc of that name. Manifest: `decisions-index.md.yml`.
+- `docs/api-index.md`: the living doc of that name. Manifest: `api-index.md.yml`.

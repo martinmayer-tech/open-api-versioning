@@ -1,0 +1,21 @@
+[project]
+name = "python-fastapi-versions"
+version = "0.1.0"
+description = "FastAPI prototype: two major API versions side by side, found by package convention."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.166.0",
+    "uvicorn==0.56.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "httpx2==2.18.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

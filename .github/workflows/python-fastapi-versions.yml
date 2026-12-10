@@ -1,0 +1,47 @@
+name: python-fastapi-versions
+
+on:
+  pull_request:
+    branches: [ main, master ]
+    types: [ opened, synchronize, reopened ]
+    paths:
+      - 'src/python-fastapi-versions/**'
+      - '.github/workflows/python-fastapi-versions.yml'
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/python-fastapi-versions/**'
+      - '.github/workflows/python-fastapi-versions.yml'
+
+# The job reads the repo and nothing more.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: src/python-fastapi-versions
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      # No actions/setup-python: no pinned SHA is available, so the job uses the runner's python3.
+      - name: Show the Python version
+        run: python3 --version
+
+      - name: Create the virtual environment
+        run: python3 -m venv .venv
+
+      - name: Install locked dependencies
+        run: .venv/bin/pip install -r requirements.lock
+
+      - name: Install the package in editable mode
+        run: .venv/bin/pip install --no-deps -e .
+
+      - name: Run the tests with coverage
+        run: .venv/bin/pytest --cov=app --cov-report=term-missing --cov-fail-under=90

@@ -1,0 +1,15 @@
+doc: docs/decisions-index.md
+type: reference
+scope: Lists each decision record in docs/adr/.
+out_of_scope:
+  - "History of changes belongs in plan/changelog/."
+  - "Component internals belong in src/python-fastapi-versions/docs/."
+sections:
+  - "All decision records"
+  - "Status key"
+limits:
+  words: 250
+  list_items: 12
+owner: ravintio-implement
+update_when:
+  - "src/**/component.yml"
