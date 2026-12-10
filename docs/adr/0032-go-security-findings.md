@@ -1,7 +1,7 @@
 ---
 title: "ADR 0032: Go security findings fixed by a loopback check, nosniff, an echo cap, and a pinned toolchain"
 summary: "The Go prototype refuses a non-loopback ADDR, sends nosniff, caps the echoed id, and pins its runner and Go release. The planted-package and govulncheck points stay accepted."
-status: "proposed"
+status: "accepted"
 component: "go-versions"
 version: "0.17.0"
 ---

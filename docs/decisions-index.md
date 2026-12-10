@@ -35,6 +35,7 @@
 | [ADR-0029](adr/0029-security-findings-split-and-baseline.md) | Security split and baseline | accepted |
 | [ADR-0030](adr/0030-fastapi-security-findings.md) | FastAPI security findings | accepted |
 | [ADR-0031](adr/0031-nestjs-security-findings.md) | NestJS security findings | accepted |
+| [ADR-0032](adr/0032-go-security-findings.md) | Go security findings | accepted |
 
 ## Status key
 
