@@ -122,14 +122,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T14:07:28Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T14:17:03Z` |
+| Wall clock | `9` |
+| Wall clock (s) | `575` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Library audit: pass, the Java prefer and avoid list holds no avoided library (2026-12-10T14:08:20Z)
 - Semantic correctness: 9 of 9 criteria map to tests tagged Covers REQ-nnn AC-n (2026-12-10T14:08:20Z)
@@ -138,3 +138,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Library audit note: the Java list marks Maven acceptable and prefers Gradle. ADR-0015 keeps Maven. The live test no longer prints to System.out (2026-12-10T14:08:30Z)
 - Docs edit pass: 1 cycle, 6 fixes, prose-check and docs-check exit 0 (2026-12-10T14:09:04Z)
 - Tests run: clean clone at 4816d6d: 178 passed, 0 failed. No new or inherited failing suite (2026-12-10T14:09:20Z)
+- Security review: critical 0, high 0, medium 3, low 7. Risk register gains R-006 and R-007 (2026-12-10T14:17:03Z)
+- Tests run: clean clone at c9aee15: 178 passed, 0 failed. No new or inherited failing suite (2026-12-10T14:17:03Z)
+- Accepted: 8 of 9 criteria verified, 1 not-verifiable with a reason, no open critical or high finding (2026-12-10T14:17:03Z)
+- Complete: P3 (2026-12-10T14:17:03Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T14:17:03Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
