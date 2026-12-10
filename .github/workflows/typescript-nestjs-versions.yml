@@ -17,23 +17,29 @@ on:
 permissions:
   contents: read
 
+# ADR-0029: a newer push cancels a superseded run, except on main.
+concurrency:
+  group: typescript-nestjs-versions-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # ADR-0031: the pinned image fixes the system Node at major 24.
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     defaults:
       run:
         working-directory: src/typescript-nestjs-versions
     steps:
       - name: Check out the repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
-      # No actions/setup-node: no pinned SHA is available, so the job uses the runner's Node.
-      - name: Show the Node version
-        run: node --version
+      - name: Check the Node version
+        run: node -e "console.log(process.version); if (process.versions.node.split('.')[0] !== '24') process.exit(1)"
 
+      # .npmrc sets ignore-scripts=true, so no package script runs.
       - name: Install locked dependencies
         run: npm ci
 

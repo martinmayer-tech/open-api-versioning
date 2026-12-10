@@ -91,3 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T20:57:24Z)
 - Tests run: REQ-001: test/api/hardening.spec.ts, test/system/live-server.spec.ts, full component jest 62 passed (2026-12-10T20:57:24Z)
 - Done: U1 (code, inline, none, 2026-12-10T20:57:24Z)
+- RED: U2 (2026-12-10T20:57:36Z)
+- GREEN: U2 (2026-12-10T20:57:54Z)
+- Tests run: REQ-002: test/unit/supply-chain.spec.ts, plus a fresh npm ci with .npmrc and 62 passed (2026-12-10T20:57:54Z)
+- Done: U2 (code, inline, none, 2026-12-10T20:57:54Z)
