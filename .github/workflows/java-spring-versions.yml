@@ -1,0 +1,87 @@
+name: java-spring-versions
+
+on:
+  pull_request:
+    branches: [ main, master ]
+    types: [ opened, synchronize, reopened ]
+    paths:
+      - 'src/java-spring-versions/**'
+      - '.github/workflows/java-spring-versions.yml'
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/java-spring-versions/**'
+      - '.github/workflows/java-spring-versions.yml'
+
+# The jobs read the repo and nothing more.
+permissions:
+  contents: read
+
+concurrency:
+  group: java-spring-versions-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/java-spring-versions
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up the JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: src/java-spring-versions/pom.xml
+
+      # The Maven Wrapper checks the distribution against distributionSha256Sum.
+      # The 90% line coverage gate is the JaCoCo check in pom.xml.
+      - name: Run the tests with the coverage gate
+        run: ./mvnw -B -ntp verify
+
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: src/java-spring-versions
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Set up the JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: src/java-spring-versions/pom.xml
+
+      # Maven resolves the full runtime tree into a CycloneDX SBOM, so the scan
+      # sees every transitive version. A bare pom.xml scan can miss the parent's versions.
+      - name: Write the resolved dependency list as an SBOM
+        run: |
+          ./mvnw -B -ntp org.cyclonedx:cyclonedx-maven-plugin:2.9.3:makeAggregateBom -DoutputFormat=json
+          count="$(jq '[.components[] | select(.version != null)] | length' target/bom.json)"
+          echo "Resolved components: $count"
+          if [ "$count" -lt 10 ]; then
+            echo "The SBOM holds too few components to trust the scan"
+            exit 1
+          fi
+
+      # ADR 0017. OSV-Scanner exits non-zero on any known vulnerability.
+      - name: Scan the dependencies for known vulnerabilities
+        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+        with:
+          scan-args: |-
+            --lockfile=./src/java-spring-versions/target/bom.json

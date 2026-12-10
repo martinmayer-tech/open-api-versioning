@@ -2,7 +2,7 @@
 
 **Feature:** ASP.NET Core versions prototype
 **Version:** 0.5.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#6](https://github.com/martinmayer-tech/open-api-versioning/pull/6). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
