@@ -103,3 +103,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Self-correction: the first U2 run failed every test while the U4 subagent built the same bin and obj folders. A rerun passed 19 of 19 (2026-12-10T13:41:37Z)
 - Tests run: REQ-001: Api.Tests/Versions/V1Tests.cs, Api.Tests/Users (2026-12-10T13:41:37Z)
 - Done: U2 (code, inline, none, 2026-12-10T13:41:37Z)
+- RED: U3 (2026-12-10T13:41:59Z)
+- GREEN: U3 (2026-12-10T13:42:07Z)
+- Tests run: REQ-002: Api.Tests/Versions/V2Tests.cs, Api.Tests/Users (2026-12-10T13:42:07Z)
+- Done: U3 (code, inline, none, 2026-12-10T13:42:07Z)
