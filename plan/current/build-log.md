@@ -144,3 +144,37 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: 13 docs, 1 cycle, 16 fixes, prose-check exit 0. The orchestrator restored the latency mention in test-coverage.md. (2026-12-10T04:42:11Z)
 - Improve: REQ-003 (U4): CI audit step and a Node engines field, from the fresh-context review (2026-12-10T04:43:02Z) (2026-12-10T04:43:03Z)
 - Complete: P3 (2026-12-10T04:43:31Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T04:43:42Z` |
+| End | `2026-12-10T04:43:42Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `0` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- Self-corrections: 1 (review fixes) (2026-12-10T04:43:42Z)
+- Complete: P4 (2026-12-10T04:43:42Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `9` |
+| Total wall clock (s) | `557` |
+| Total agents spawned | `10` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `3` |
+| Primary tier agent calls | `10` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
