@@ -109,3 +109,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: NestJS 12 is ESM only, so Jest compiles @nestjs packages with SWC (ADR-0006 revision). (2026-12-10T04:38:44Z)
 - Deviation: U1 ran in one subagent with RED and GREEN marked by the subagent, not inline. (2026-12-10T04:38:44Z)
 - Done: U1 (code, primary, high, 2026-12-10T04:38:44Z)
+- RED: U2 (2026-12-10T04:39:04Z)
+- GREEN: U2 (2026-12-10T04:39:09Z)
+- RED: U3 (2026-12-10T04:39:14Z)
+- GREEN: U3 (2026-12-10T04:39:17Z)
+- Done: U4 (config, cheaper, low, 2026-12-10T04:39:17Z)
