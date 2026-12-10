@@ -116,3 +116,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U4 (config, cheaper, low, 2026-12-10T04:39:17Z)
 - Done: U2 (code, primary, medium, 2026-12-10T04:39:21Z)
 - Tests run: REQ-001: test/api/v1.spec.ts, test/unit (2026-12-10T04:39:21Z) (2026-12-10T04:39:21Z)
+- Done: U3 (code, primary, medium, 2026-12-10T04:39:27Z)
+- Tests run: REQ-002: test/api/v2.spec.ts, test/unit (2026-12-10T04:39:27Z) (2026-12-10T04:39:27Z)
