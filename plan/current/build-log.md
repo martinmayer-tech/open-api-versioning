@@ -106,14 +106,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T20:15:59Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T20:18:29Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `150` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `1` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Library audit: pass, httpdate 1.0.3 is latest and was already locked through hyper (2026-12-10T20:17:13Z)
 - Semantic correctness: 6 of 6 criteria map to tests in tests/retirement.rs and tests/retirement_headers.rs (2026-12-10T20:17:13Z)
@@ -124,3 +124,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Docs edit pass: dispatched to a subagent, more than 30 added lines (2026-12-10T20:17:13Z)
 - Docs edit pass: 1 cycle, 8 fixes in ADR-0028, the component README, interface-contract, dependencies, and test-coverage. Prose-check exit 0. (2026-12-10T20:17:21Z)
 - Tests run: clean clone at 912cd2e: 325 passed, 0 failed. No new or inherited failing suite (2026-12-10T20:18:29Z)
+- Complete: P3 (2026-12-10T20:18:29Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T20:18:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
