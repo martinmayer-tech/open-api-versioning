@@ -18,6 +18,9 @@
 | [ADR-0012](adr/0012-aspnet-namespace-versioning.md) | ASP.NET Core versions routed by namespace convention | accepted |
 | [ADR-0013](adr/0013-aspnet-user-seed-ownership.md) | In-memory user seed owned by the ASP.NET Core prototype | accepted |
 | [ADR-0014](adr/0014-dotnet-10-lts-target.md) | .NET 10 LTS as the ASP.NET Core target | accepted |
+| [ADR-0015](adr/0015-spring-package-versioning.md) | Spring Boot versions routed by package convention | proposed |
+| [ADR-0016](adr/0016-spring-user-seed-ownership.md) | In-memory user seed owned by the Spring Boot prototype | proposed |
+| [ADR-0017](adr/0017-osv-scanner-for-java.md) | OSV-Scanner as the Java dependency scan | proposed |
 
 ## Status key
 

@@ -2,7 +2,7 @@
 
 ## System Summary
 
-The repository holds prototypes that show parallel major API versions in one codebase. Five prototypes exist: a FastAPI app, a NestJS app, a Go binary, a Laravel app, and an ASP.NET Core app. Each serves the users contract in v1 and v2 and runs on a local host.
+The repository holds prototypes that show parallel major API versions in one codebase. Six prototypes exist: a FastAPI app, a NestJS app, a Go binary, a Laravel app, an ASP.NET Core app, and a Spring Boot app. Each serves the users contract in v1 and v2 and runs on a local host.
 
 ## Components
 
@@ -13,6 +13,7 @@ The repository holds prototypes that show parallel major API versions in one cod
 | go-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | php-laravel-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | dotnet-aspnet-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
+| java-spring-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 
 ## Communication Patterns
 
@@ -43,6 +44,11 @@ flowchart LR
     DA -->|/api/v2| DV2[Versions.V2]
     DV1 -->|IUserService| DS[SeedUserService]
     DV2 -->|IUserService| DS
+    C6[API client] -->|HTTP| JA[Spring Boot app]
+    JA -->|/api/v1| JV1[versions.v1]
+    JA -->|/api/v2| JV2[versions.v2]
+    JV1 -->|UserService| JS[SeedUserService]
+    JV2 -->|UserService| JS
 ```
 
 ## Data Ownership
@@ -54,6 +60,7 @@ flowchart LR
 | In-memory user seed (2 users) | go-versions | none |
 | In-memory user seed (2 users) | php-laravel-versions | none |
 | In-memory user seed (2 users) | dotnet-aspnet-versions | none |
+| In-memory user seed (2 users) | java-spring-versions | none |
 
 ## External Dependencies
 
@@ -64,6 +71,7 @@ flowchart LR
 | Go standard library | toolchain | go-versions |
 | `laravel/framework` | Packagist | php-laravel-versions |
 | `Asp.Versioning.Mvc` | NuGet | dotnet-aspnet-versions |
+| `spring-boot-starter-webmvc` | Maven Central | java-spring-versions |
 
 ## Key Architectural Decisions
 
@@ -73,9 +81,9 @@ flowchart LR
 - ADR-0005: Tests use `httpx2` in place of `httpx`.
 - ADR-0006: `AppModule.register()` imports each `src/versions/vN` module by folder convention. `UsersCoreModule` exports one shared `UserService`.
 - ADR-0007: The NestJS component owns its own in-memory user seed.
-- ADR-0008 (accepted): Each `internal/versions/vN` package registers a factory in `init()`. `go generate` writes the blank imports.
-- ADR-0009 (accepted): The Go component owns its own in-memory user seed.
-- ADR-0010 (accepted): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The container binds one `UserService`.
-- ADR-0011 (accepted): The Laravel component owns its own in-memory user seed.
+- ADR-0008 and ADR-0009 (accepted): Each `internal/versions/vN` package registers a factory in `init()`. The Go component owns its own user seed.
+- ADR-0010 and ADR-0011 (accepted): `VersionServiceProvider` loads each `app/Versions/VN/routes.php` under `api/vN`. The Laravel component owns its own user seed.
 - ADR-0012: `VersionByNamespaceConvention` gives each `Api.Versions.VN` controller version N. The container injects one `IUserService`.
 - ADR-0013 and ADR-0014: The ASP.NET Core component owns its own in-memory user seed. It targets .NET 10 LTS.
+- ADR-0015 (proposed): `VersionedHandlerMapping` gives each `apiversions.versions.vN` controller the prefix `/api/vN` and version N.
+- ADR-0016 and ADR-0017 (proposed): The Spring Boot component owns its own user seed. CI scans it with OSV-Scanner.

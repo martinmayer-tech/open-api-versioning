@@ -16,3 +16,5 @@ components:
     path: "src/php-laravel-versions/component.yml"
   - id: "dotnet-aspnet-versions"
     path: "src/dotnet-aspnet-versions/component.yml"
+  - id: "java-spring-versions"
+    path: "src/java-spring-versions/component.yml"

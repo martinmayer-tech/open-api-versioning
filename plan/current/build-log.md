@@ -111,3 +111,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Self-correction: a bare pom.xml scan saw the starters with no version and checked nothing. The scan job now reads a resolved CycloneDX SBOM with a 10-component guard (2026-12-10T14:06:41Z)
 - Done: U4 (config, cheaper, low, 2026-12-10T14:06:41Z)
 - Version: actions/setup-java v6.3.0, google/osv-scanner-action v2.7.1, cyclonedx-maven-plugin 2.9.3, each the latest release (2026-12-10T14:06:41Z)
+- RED: U5 (2026-12-10T14:06:41Z)
+- GREEN: U5 (2026-12-10T14:06:42Z)
+- Done: U5 (docs, primary, high, 2026-12-10T14:06:42Z)
