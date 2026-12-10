@@ -116,14 +116,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:00:51Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T13:04:13Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `202` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - 3 Rework: REQ-002 (U6): the system test lacked the v2 non-integer id case for AC-3, and tests lacked req-ID tags (2026-12-10T13:01:12Z)
 - 3 Docs edit pass: 1 cycle, 2 fixes (dependency-graph serial comma, interface-contract 405 line), prose-check exit 0 (2026-12-10T13:01:59Z)
@@ -133,3 +133,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - 3 Baseline check: no failing suite, so no new or inherited suite (2026-12-10T13:02:26Z)
 - 3 Vulnerability scan: govulncheck can't run here, the host blocks vuln.go.dev. CI runs it. (2026-12-10T13:02:26Z)
 - 3 Security fix: cmd/server sets ReadHeaderTimeout 5s (S-001 now low, partly mitigated). Report line cites corrected against the code. (2026-12-10T13:03:54Z)
+- 3 Accepted: 8 criteria verified, 1 not-verifiable with a reason, no open critical or high finding (2026-12-10T13:04:13Z)
+- Complete: P3 (2026-12-10T13:04:13Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:04:13Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
