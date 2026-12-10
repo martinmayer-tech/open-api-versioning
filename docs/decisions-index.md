@@ -21,6 +21,9 @@
 | [ADR-0015](adr/0015-spring-package-versioning.md) | Spring Boot versions routed by package convention | accepted |
 | [ADR-0016](adr/0016-spring-user-seed-ownership.md) | In-memory user seed owned by the Spring Boot prototype | accepted |
 | [ADR-0017](adr/0017-osv-scanner-for-java.md) | OSV-Scanner as the Java dependency scan | accepted |
+| [ADR-0018](adr/0018-axum-build-script-versioning.md) | Rust axum versions found by a build script | proposed |
+| [ADR-0019](adr/0019-rust-user-seed-ownership.md) | In-memory user seed owned by the Rust axum prototype | proposed |
+| [ADR-0020](adr/0020-rust-toolchain-and-checks.md) | Rust toolchain and CI checks for the axum prototype | proposed |
 
 ## Status key
 
