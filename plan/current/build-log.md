@@ -95,3 +95,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-10T20:57:54Z)
 - Tests run: REQ-002: test/unit/supply-chain.spec.ts, plus a fresh npm ci with .npmrc and 62 passed (2026-12-10T20:57:54Z)
 - Done: U2 (code, inline, none, 2026-12-10T20:57:54Z)
+- RED: U3 (2026-12-10T20:58:22Z)
+- GREEN: U3 (2026-12-10T20:58:27Z)
+- Docs: docs-check check and ship ok, prose-check ok on 10 changed docs (2026-12-10T20:58:27Z)
+- Done: U3 (content, inline, none, 2026-12-10T20:58:27Z)
