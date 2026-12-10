@@ -48,3 +48,7 @@ The north star asks for parallel major versions joined by injection and conventi
 
 **Risks:**
 - A stray `vN` folder becomes a live version. The `VersionModule` export check limits this.
+
+## Revision
+
+2026-12-10T04:38:44Z: NestJS 12 ships as ESM only. Jest runs CommonJS, so `jest.config.js` lets `@swc/jest` compile `@nestjs` packages through `transformIgnorePatterns`. The built app runs on Node 22, which can `require()` ESM. TypeScript 7.0.2 supports `experimentalDecorators` and `emitDecoratorMetadata`, so no fallback applies. The error filter types the Express response by shape, because `@types/express` is not an approved dependency.

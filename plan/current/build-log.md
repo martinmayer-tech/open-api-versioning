@@ -103,3 +103,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-10T04:38:05Z)
+- GREEN: U1 (2026-12-10T04:38:24Z)
+- Tests run: REQ-003: test/unit, test/api/core.spec.ts (2026-12-10T04:38:44Z) (2026-12-10T04:38:44Z)
+- Deviation: NestJS 12 is ESM only, so Jest compiles @nestjs packages with SWC (ADR-0006 revision). (2026-12-10T04:38:44Z)
+- Deviation: U1 ran in one subagent with RED and GREEN marked by the subagent, not inline. (2026-12-10T04:38:44Z)
+- Done: U1 (code, primary, high, 2026-12-10T04:38:44Z)
