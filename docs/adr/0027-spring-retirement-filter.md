@@ -1,7 +1,7 @@
 ---
 title: "ADR 0027: Spring Boot retirement headers from a package bean and a version-aware filter"
 summary: "A Spring Boot version package holds a VersionRetirement bean. One servlet filter adds the Deprecation and Sunset headers to each response whose path segment parses to that version."
-status: "proposed"
+status: "accepted"
 component: "java-spring-versions"
 version: "0.13.0"
 ---
