@@ -117,3 +117,10 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Deviation: the pom version moves to 0.7.0 to match component.yml, as earlier rows did for their manifests. mvnw verify passed after the change (2026-12-10T20:06:39Z)
 - Docs edit pass: 1 cycle, 7 fixes in ADR-0027, the component README, interface-contract, and test-coverage. Prose-check exit 0. (2026-12-10T20:06:39Z)
+- Library audit: pass, no new dependency (2026-12-10T20:07:07Z)
+- Semantic correctness: 6 of 6 criteria map to tests in RetirementTest.java and RetirementHeaderTest.java (2026-12-10T20:07:07Z)
+- Lint and typecheck: the stack declares none beyond javac in mvnw verify, which compiled clean (2026-12-10T20:07:07Z)
+- Live check: 6 of 6 criteria verified on the built jar, REQ-002 AC-2 with a temporary v3 package (2026-12-10T20:07:07Z)
+- Security review: inline, 8 low findings, none open above low (2026-12-10T20:07:07Z)
+- Archetype gates: none installed, exit 0 (2026-12-10T20:07:07Z)
+- Docs edit pass: dispatched to a subagent, more than 30 added lines (2026-12-10T20:07:07Z)
