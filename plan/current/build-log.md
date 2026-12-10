@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-10T13:32:32Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-10T13:35:49Z` |
+| Wall clock | `3` |
+| Wall clock (s) | `197` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -53,3 +53,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - 0 Scope Lock (cross-session continuity): not applicable, the service holds no changing state [source: agent] (2026-12-10T13:35:34Z)
 - 0 Scope Lock complete. All four scenario paths captured. (2026-12-10T13:35:34Z)
 - Design confirmed: agent (2026-12-10T13:35:35Z)
+- Complete: P0 (2026-12-10T13:35:49Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-10T13:35:49Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
