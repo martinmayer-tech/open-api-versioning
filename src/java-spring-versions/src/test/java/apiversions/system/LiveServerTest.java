@@ -65,7 +65,6 @@ class LiveServerTest {
         }
         Collections.sort(samples);
         var p95 = samples.get(94);
-        System.out.printf("p95 %.2f ms%n", p95);
-        assertThat(p95).isLessThan(50.0);
+        assertThat(p95).as("p95 %.2f ms", p95).isLessThan(50.0);
     }
 }

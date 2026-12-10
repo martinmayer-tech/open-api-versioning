@@ -135,3 +135,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Semantic correctness: 9 of 9 criteria map to tests tagged Covers REQ-nnn AC-n (2026-12-10T14:08:20Z)
 - Live check: 8 of 9 criteria verified on Tomcat with a temporary v3. REQ-003 AC-3 is not-verifiable live (2026-12-10T14:08:20Z)
 - Archetype gates: none installed, exit 0 (2026-12-10T14:08:20Z)
+- Library audit note: the Java list marks Maven acceptable and prefers Gradle. ADR-0015 keeps Maven. The live test no longer prints to System.out (2026-12-10T14:08:30Z)
