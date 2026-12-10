@@ -10,7 +10,7 @@
 ## Product Layer
 - User stories:
   - US-001: As an API client, I call any v1 route, so that I get `Deprecation` and `Sunset` headers with the retirement dates
-  - US-002: As a developer, I declare `RETIREMENT` in a version's own files, so that its responses carry the headers with no other edit
+  - US-002: As a developer, I call `versions.Retire` in a version's own files, so that its responses carry the headers with no other edit
 - Acceptance criteria confirmed: 4
 - Constraints: no application file outside `internal/versions/v1/` names version 1. v2 responses stay unchanged.
 - Integrations: none
@@ -41,7 +41,7 @@
 - product.yml
 
 ## Scope
-- In: the `Retirement` type, v1's `RETIREMENT`, the header step, tests, and docs
+- In: the `Retirement` type, v1's `versions.Retire` call, the header step, tests, and docs
 - Out: a `Link` header, a retirement notice page, removal of v1, and headers on v2
 - Deferred: none
 

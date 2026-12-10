@@ -17,7 +17,7 @@ Show a developer how a Go version declares its own retirement. The app then tell
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
 | v1 retirement headers | As an API client, I call any v1 route, so that I get `Deprecation` and `Sunset` headers with the retirement dates | must-have | 1 |
-| Retirement by convention | As a developer, I declare `RETIREMENT` in a version's own files, so that its responses carry the headers with no other edit | must-have | 1 |
+| Retirement by convention | As a developer, I call `versions.Retire` in a version's own files, so that its responses carry the headers with no other edit | must-have | 1 |
 
 ## Waves
 
@@ -64,7 +64,7 @@ None.
 
 ### In Scope
 - A `Retirement` type that formats the `Deprecation` and `Sunset` values.
-- A `RETIREMENT` declaration in `internal/versions/v1/v1.go`.
+- A `versions.Retire` call in `internal/versions/v1/v1.go`.
 - One step that adds the headers to each response of a retiring version.
 
 ### Out of Scope
@@ -109,4 +109,4 @@ None.
 - [ ] A v1 200 response carries both headers with the ADR-0021 values.
 - [ ] A v1 404 and a v1 400 response carry both headers.
 - [ ] A v2 response and an unknown version carry neither header.
-- [ ] A version that declares `RETIREMENT` gets the headers with no other file changed.
+- [ ] A version that calls `versions.Retire` gets the headers with no other file changed.
