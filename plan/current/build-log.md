@@ -85,3 +85,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-10T20:00:34Z)
+- GREEN: U1 (2026-12-10T20:00:51Z)
+- Done: U1 (code, inline, none, 2026-12-10T20:00:51Z)
+- Tests run: REQ-002: src/test/java/apiversions/versions/RetirementTest.java (2026-12-10T20:00:51Z)
