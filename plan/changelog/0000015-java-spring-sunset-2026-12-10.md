@@ -2,7 +2,7 @@
 
 **Feature:** Java Spring Boot sunset headers
 **Version:** 0.13.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#15](https://github.com/martinmayer-tech/open-api-versioning/pull/15). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
