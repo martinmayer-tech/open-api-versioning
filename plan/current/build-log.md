@@ -117,3 +117,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 1 cycle, 12 fixes across 7 docs. The main fix: the ADR and contract now say only the /api 404 echoes the path as JSON. prose-check exit 0 (2026-12-10T21:03:00Z)
+- Self-corrections: 0 (2026-12-10T21:03:00Z)

@@ -15,16 +15,16 @@ version: "0.16.0"
 
 ## Context
 
-Backlog 0000018 lists 5 open findings from the 0000002 security review. ADR-0029 sets the shared baseline. Discovery checked each finding again on `main`.
+Backlog 0000018 lists 5 open findings from the 0000002 security review. ADR-0029 sets the shared baseline. The agent checked each finding again on `main` during discovery.
 
 ## Decision
 
 | Finding | Outcome | How |
 |---------|---------|-----|
 | S-002 | fixed before this row | The workflow already runs `npm audit --omit=dev --audit-level=high`. A test now keeps the step in place. |
-| S-004 | fixed | `engines` already exists. The job runs on `ubuntu-26.04`, a step fails unless Node reports major 24, and a concurrency group cancels off `main` only. |
+| S-004 | fixed | `engines` already exists. The job runs on `ubuntu-26.04`. A step fails the job unless Node reports major 24. A newer push cancels a superseded run, except on `main`. |
 | S-005 | fixed | `.npmrc` sets `ignore-scripts=true`. The tests pass without the `@swc/core` and `@parcel/watcher` scripts. |
-| S-006 | fixed, path echo accepted | `configureApp()` turns off `x-powered-by` and sets `nosniff` on every response. The default 404 body still echoes the path as JSON. |
+| S-006 | fixed, path echo accepted | `configureApp()` turns off `x-powered-by` and sets `nosniff` on every response. Under `/api`, the Nest JSON 404 body still echoes the path. Outside `/api`, Express sends an HTML 404 that escapes the path, with `Content-Security-Policy: default-src 'none'`. |
 | S-007 | fixed | `ParseUserIdPipe` runs `ParseIntPipe`, then answers 400 for an id outside 1 to 2147483647. |
 
 - The runner stays on the system Node. The pinned image and the version check give a fixed major version without `actions/setup-node`.
@@ -49,7 +49,7 @@ Backlog 0000018 lists 5 open findings from the 0000002 security review. ADR-0029
 - A future package that needs its install script fails at run time, not at install.
 
 **Risks:**
-- The image may change its system Node. The version step fails the job first.
+- The image may change its system Node. If it does, the version step fails the job before the tests run.
 
 ## Related ADRs
 

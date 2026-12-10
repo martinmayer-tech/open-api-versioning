@@ -19,7 +19,9 @@ An unknown id returns 404 on both versions with this body:
 {"error": {"code": "USER_NOT_FOUND", "message": "No user has id 9."}}
 ```
 
-An unknown version such as `/api/v9/users/1` also returns 404, with the default Nest body.
+An unknown version such as `/api/v9/users/1` also returns 404, with the default Nest body. That body echoes the path.
+
+A path outside `/api` gets the Express HTML 404. Express escapes the path in that page and sends `Content-Security-Policy: default-src 'none'`.
 
 ## Security headers
 

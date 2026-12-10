@@ -6,7 +6,7 @@
 - Loading of version modules by the `vN` folder rule.
 - One shared `UserService` injected through `UsersCoreModule`.
 - A CI job that runs the component tests.
-- `nosniff`, no `X-Powered-By`, id bounds, and no install scripts (ADR-0031).
+- Security hardening from ADR-0031: the `nosniff` header, no `X-Powered-By` header, id bounds, and no install scripts.
 - `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
 
 ## Out of scope
