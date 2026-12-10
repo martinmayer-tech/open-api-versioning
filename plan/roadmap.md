@@ -18,7 +18,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 2 | 0000002-typescript-nestjs-versions | TypeScript NestJS prototype | Version controllers in separate modules, routed by NestJS URI versioning, service injected by the Nest container | shipped | [#2](https://github.com/martinmayer-tech/open-api-versioning/pull/2) |
 | 3 | 0000003-go-versions | Go prototype | Version packages self-register through `init()`, service injected through an interface | shipped | [#4](https://github.com/martinmayer-tech/open-api-versioning/pull/4) |
 | 4 | 0000004-php-laravel-versions | PHP Laravel prototype | Version route files and controllers loaded by folder convention, service bound in the Laravel container | shipped | [#5](https://github.com/martinmayer-tech/open-api-versioning/pull/5) |
-| 5 | 0000005-dotnet-aspnet-versions | ASP.NET Core prototype | Version controllers in separate namespaces, routed by API versioning, service injected by the built-in container | active | - |
+| 5 | 0000005-dotnet-aspnet-versions | ASP.NET Core prototype | Version controllers in separate namespaces, routed by API versioning, service injected by the built-in container | shipped | [#6](https://github.com/martinmayer-tech/open-api-versioning/pull/6) |
 | 6 | 0000006-java-spring-versions | Java Spring Boot prototype | Version controllers in separate packages, routed by the framework's version support, service injected by Spring | planned | - |
 | 7 | 0000007-rust-axum-versions | Rust axum prototype | Version modules implement a shared trait and merge into one router, service injected as state | planned | - |
 
@@ -37,3 +37,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T13:10:15Z: 0000004-php-laravel-versions set to active (first planned row).
 - 2026-12-10T13:32:05Z: 0000004-php-laravel-versions set to shipped (PR 5 squashed into main).
 - 2026-12-10T13:32:32Z: 0000005-dotnet-aspnet-versions set to active (first planned row).
+- 2026-12-10T13:54:22Z: 0000005-dotnet-aspnet-versions set to shipped (PR 6 squashed into main).
