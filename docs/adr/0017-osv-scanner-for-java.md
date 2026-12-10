@@ -36,7 +36,7 @@ Every earlier prototype runs a known-vulnerability scan in CI. Maven has no buil
 
 | Component | Impact |
 |-----------|--------|
-| java-spring-versions | Adds a scan step to its CI job |
+| java-spring-versions | Adds a scan job to its CI workflow |
 
 ## Consequences
 

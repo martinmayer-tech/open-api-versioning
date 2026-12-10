@@ -33,6 +33,7 @@ The north star asks for parallel major versions joined by injection and conventi
 |-------------|------|------|-------------|
 | `@GetMapping(version = "N")` on each method | Spring default | The version lives in two places, the annotation and the package | The package already names the version |
 | One `@RequestMapping("/api/vN")` per controller | No Spring internals | Ignores Spring API versioning, which the roadmap row names | Breaks the row's intent |
+| Gradle with the Kotlin DSL | The Java library list prefers it | A second build tool beside the Maven conventions of Spring Initializr | The list marks Maven acceptable, and the Maven Wrapper pins its distribution by SHA-256 |
 | Spring's default 400 for an unknown version | No handler | Differs from the shared contract | Every other prototype returns 404 |
 
 ## Affected Components
@@ -51,7 +52,7 @@ The north star asks for parallel major versions joined by injection and conventi
 - Spring parses `v1.0` and `v01` as version 1. The prototype keeps the framework behaviour.
 
 **Risks:**
-- A controller outside a `versions.vN` package gets no prefix and no version. A test checks every controller.
+- A controller outside a `versions.vN` package gets no prefix and no version. `ConventionTest` checks every controller under `apiversions.versions`.
 
 ## Related ADRs
 

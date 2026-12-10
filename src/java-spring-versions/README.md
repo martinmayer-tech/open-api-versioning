@@ -33,9 +33,9 @@ pom.xml                        Spring Boot parent, Java 25, and the JaCoCo gate
 
 `application.properties` sets `spring.mvc.apiversion.use.path-segment=1`. Spring Framework 7 then reads the version from the `/api/vN` segment. `WebConfig` replaces the default handler mapping with `VersionedHandlerMapping`. For each controller in package `apiversions.versions.vN`, the mapping prefixes `/api/v{version}` and sets version N. It also registers N as a supported version (ADR-0015).
 
-Spring creates one `SeedUserService` bean for `UserService`. Each controller takes `UserService` by constructor injection. A test can swap it with `@MockitoBean` or a `@TestConfiguration` bean.
+Spring creates one `SeedUserService` bean for `UserService`. Each controller takes `UserService` by constructor injection. `ConventionTest` swaps it with a `@TestBean`.
 
-`Application` uses fully qualified bean names. So each version package can hold a class named `UsersController`.
+`Application` uses fully qualified bean names, so each version package can hold a class named `UsersController`.
 
 Spring parses `v1.0` and `v01` as version 1. The same rule holds for version 2. A capital `V1` returns 404 (ADR-0015).
 

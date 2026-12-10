@@ -86,4 +86,4 @@ flowchart LR
 - ADR-0012: `VersionByNamespaceConvention` gives each `Api.Versions.VN` controller version N. The container injects one `IUserService`.
 - ADR-0013 and ADR-0014: The ASP.NET Core component owns its own in-memory user seed. It targets .NET 10 LTS.
 - ADR-0015 (proposed): `VersionedHandlerMapping` gives each `apiversions.versions.vN` controller the prefix `/api/vN` and version N.
-- ADR-0016 and ADR-0017 (proposed): The Spring Boot component owns its own user seed. CI scans it with OSV-Scanner.
+- ADR-0016 and ADR-0017 (proposed): The Spring Boot component owns its own user seed. CI scans its dependencies with OSV-Scanner.

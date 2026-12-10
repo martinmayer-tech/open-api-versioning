@@ -13,7 +13,7 @@
 | `src/test/java/apiversions/versions/V1Test.java` | API | The v1 shape, the 404 body, the 400 body, and the `v1.0` alias, through MockMvc |
 | `src/test/java/apiversions/versions/V2Test.java` | API | The v2 shape, the 404 body, and the 400 body, through MockMvc |
 | `src/test/java/apiversions/ConventionTest.java` | API | REQ-003: the `probe.versions.v3` probe mounts at `/api/v3`, each controller under `apiversions.versions` carries its package version, one bean swap changes both versions, and an unknown version returns 404 |
-| `src/test/java/apiversions/system/LiveServerTest.java` | system | A real Tomcat server on a random port over HTTP, including the p95 latency check over 100 requests (p95 5.75 ms on the build host) |
+| `src/test/java/apiversions/system/LiveServerTest.java` | system | Both versions, the error bodies, and the unknown version over HTTP to a real Tomcat server, and the p95 latency check over 100 requests (p95 5.75 ms on the build host) |
 
 ## Target
 
