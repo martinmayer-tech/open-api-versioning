@@ -1,8 +1,9 @@
 //! The app: the version trait, the shared state, and the router that nests every version.
 
-use std::sync::Arc;
+use std::{io, sync::Arc};
 
 use axum::{Router, http::StatusCode};
+use tokio::net::TcpListener;
 
 use crate::users::UserService;
 
@@ -39,4 +40,18 @@ pub fn build_app(state: AppState, versions: Vec<(u32, Router<AppState>)>) -> Rou
         })
         .fallback(|| async { StatusCode::NOT_FOUND })
         .with_state(state)
+}
+
+/// The address the binary binds when `ADDR` is unset: loopback only.
+pub const DEFAULT_ADDR: &str = "127.0.0.1:8080";
+
+/// Returns the `ADDR` value, or `DEFAULT_ADDR` when it is unset.
+pub fn listen_addr(from_env: Option<String>) -> String {
+    from_env.unwrap_or_else(|| DEFAULT_ADDR.into())
+}
+
+/// Serves the app on `listener` until the process stops.
+pub async fn serve(listener: TcpListener, state: AppState) -> io::Result<()> {
+    eprintln!("rust-axum-versions listening on {}", listener.local_addr()?);
+    axum::serve(listener, app(state)).await
 }
