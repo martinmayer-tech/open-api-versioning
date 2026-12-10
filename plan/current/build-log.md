@@ -87,3 +87,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-10T21:08:06Z)
+- GREEN: U1 (2026-12-10T21:08:16Z)
+- Tests run: REQ-001: internal/app/hardening_test.go, internal/users/users_test.go, go test ./... passed (2026-12-10T21:08:16Z)
+- Done: U1 (code, inline, none, 2026-12-10T21:08:16Z)
