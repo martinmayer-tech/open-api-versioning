@@ -90,3 +90,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-10T14:00:52Z)
+- GREEN: U1 (2026-12-10T14:01:13Z)
+- Tests run: REQ-003: src/test/java/apiversions/users, 18 passed. The JaCoCo gate waits for the controllers at 25 of 35 lines (2026-12-10T14:01:13Z)
+- Deviation: the baseline runs the wrapper with JAVA_HOME unset, because the session sets JAVA_HOME to JDK 21. The PATH java is JDK 25 (2026-12-10T14:01:13Z)
+- Done: U1 (code, inline, none, 2026-12-10T14:01:13Z)

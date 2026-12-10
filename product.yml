@@ -4,7 +4,7 @@ version: "0.5.0"
 feature: "0000005-dotnet-aspnet-versions"
 versionPolicy: "max-component-version"
 releaseSize: "medium"
-baselineCommand: "(cd src/python-fastapi-versions && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.lock && .venv/bin/pip install -q --no-deps -e . && .venv/bin/pytest) && (cd src/typescript-nestjs-versions && npm ci --silent && npx jest) && (cd src/go-versions && go test ./...) && (cd src/php-laravel-versions && composer install -q --no-interaction && vendor/bin/phpunit) && (cd src/dotnet-aspnet-versions && DOTNET_CLI_TELEMETRY_OPTOUT=1 TESTINGPLATFORM_TELEMETRY_OPTOUT=1 dotnet test)"
+baselineCommand: "(cd src/python-fastapi-versions && python3 -m venv .venv && .venv/bin/pip install -q -r requirements.lock && .venv/bin/pip install -q --no-deps -e . && .venv/bin/pytest) && (cd src/typescript-nestjs-versions && npm ci --silent && npx jest) && (cd src/go-versions && go test ./...) && (cd src/php-laravel-versions && composer install -q --no-interaction && vendor/bin/phpunit) && (cd src/dotnet-aspnet-versions && DOTNET_CLI_TELEMETRY_OPTOUT=1 TESTINGPLATFORM_TELEMETRY_OPTOUT=1 dotnet test) && (cd src/java-spring-versions && env -u JAVA_HOME ./mvnw -q -B verify)"
 components:
   - id: "python-fastapi-versions"
     path: "src/python-fastapi-versions/component.yml"
