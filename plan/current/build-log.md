@@ -91,3 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T21:08:16Z)
 - Tests run: REQ-001: internal/app/hardening_test.go, internal/users/users_test.go, go test ./... passed (2026-12-10T21:08:16Z)
 - Done: U1 (code, inline, none, 2026-12-10T21:08:16Z)
+- RED: U2 (2026-12-10T21:10:47Z)
+- GREEN: U2 (2026-12-10T21:10:56Z)
+- Tests run: REQ-002: internal/app/listen_test.go, test/system/server_test.go, go test ./... passed (2026-12-10T21:10:57Z)
+- Done: U2 (code, inline, none, 2026-12-10T21:10:57Z)
