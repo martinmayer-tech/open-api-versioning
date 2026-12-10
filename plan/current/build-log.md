@@ -52,3 +52,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - 0 P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. Synthetic public data, no PII. (2026-12-10T12:53:54Z)
 - 0 P0 exchange (risks): Q: Main risks? / A: A stale generated import file hides a new version (medium, medium), a test guards it. The host blocks go.dev, so the latest Go is unknown (high, low). (2026-12-10T12:53:54Z)
 - 0 P0 exchange (convention): Q: How do versions join by convention? / A: Each vN package registers itself in init(). go generate writes the blank imports from the folder list. A test fails if that file is stale. Source: north-star goal. (2026-12-10T12:53:58Z)
+- Design confirmed: agent (2026-12-10T12:54:32Z)
