@@ -91,3 +91,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-10T19:48:18Z)
 - Done: U1 (code, inline, none, 2026-12-10T19:48:18Z)
 - Tests run: REQ-002: Api.Tests/Versions/RetirementTests.cs (2026-12-10T19:48:19Z)
+- RED: U2 (2026-12-10T19:48:39Z)
+- Self-correction: RetiringVersions read the Api assembly twice, because AppSetup adds it as a part again. It now takes distinct types (2026-12-10T19:50:56Z)
+- GREEN: U2 (2026-12-10T19:50:56Z)
+- Done: U2 (code, inline, none, 2026-12-10T19:50:56Z)
+- Tests run: REQ-001 REQ-002: Api.Tests/Versions/RetirementHeaderTests.cs, Api.Tests/System/LiveServerTests.cs, component suite 59 passed, line coverage 100% (2026-12-10T19:50:56Z)
