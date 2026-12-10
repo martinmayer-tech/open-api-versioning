@@ -85,3 +85,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-10T13:20:40Z)
+- GREEN: U1 (2026-12-10T13:21:03Z)
+- 2 Tests run: REQ-003: tests/Unit, tests/Feature/ContainerTest.php (2026-12-10T13:21:03Z)
+- Done: U1 (code, inline, none, 2026-12-10T13:21:03Z)
