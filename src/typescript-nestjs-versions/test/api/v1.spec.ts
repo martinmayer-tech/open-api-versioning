@@ -38,6 +38,17 @@ describe('v1 users endpoint', () => {
   it('req-001 AC-3 non-integer id returns 400', async () => {
     await request(app.getHttpServer()).get('/api/v1/users/abc').expect(400);
   });
+
+  it.each([
+    ['/api/v1/users/1', 200],
+    ['/api/v1/users/999', 404],
+    ['/api/v1/users/abc', 400],
+    ['/api/v1/users', 404],
+  ])('0000011 req-001 AC-1 AC-2 %s carries both retirement headers', async (url, status) => {
+    const res = await request(app.getHttpServer()).get(url).expect(status);
+    expect(res.headers['deprecation']).toBe('@1796083200');
+    expect(res.headers['sunset']).toBe('Wed, 30 Jun 2027 23:59:59 GMT');
+  });
 });
 
 describe('v1 users endpoint with overridden UserService', () => {

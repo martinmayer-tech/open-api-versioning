@@ -1,6 +1,26 @@
 import { INestApplication, VersioningType } from '@nestjs/common';
+import type { IncomingMessage, ServerResponse } from 'http';
+import { loadRetirements } from './versions/load-version-modules';
+import { Retirement } from './versions/retirement';
 
-export function configureApp(app: INestApplication): INestApplication {
+export function configureApp(
+  app: INestApplication,
+  retirements: Map<string, Retirement> = loadRetirements(),
+): INestApplication {
+  const retiring = [...retirements].map(([name, retirement]) => ({
+    prefix: `/api/${name}/`,
+    headers: retirement.headers(),
+  }));
+  // Express runs this before the router, so filter and pipe errors keep the headers.
+  // Express matches routes without regard to case, so the prefix check ignores case too.
+  app.use((req: IncomingMessage, res: ServerResponse, next: () => void) => {
+    const path = (req.url ?? '').split('?')[0].toLowerCase();
+    const match = retiring.find((r) => path.startsWith(r.prefix));
+    if (match) {
+      for (const [name, value] of Object.entries(match.headers)) res.setHeader(name, value);
+    }
+    next();
+  });
   app.setGlobalPrefix('api');
   app.enableVersioning({ type: VersioningType.URI });
   return app;

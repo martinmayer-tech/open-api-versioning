@@ -26,6 +26,21 @@ describe('live server over real HTTP', () => {
     expect(await res.json()).toEqual({ id: 1, name: 'Ada Lovelace' });
   });
 
+  it('0000011 req-001 v1 carries the retirement headers over real HTTP', async () => {
+    const res = await fetch(`${base}/api/v1/users/999`);
+    expect(res.status).toBe(404);
+    expect(res.headers.get('deprecation')).toBe('@1796083200');
+    expect(res.headers.get('sunset')).toBe('Wed, 30 Jun 2027 23:59:59 GMT');
+    await res.arrayBuffer();
+  });
+
+  it('0000011 req-001 v2 carries no retirement header over real HTTP', async () => {
+    const res = await fetch(`${base}/api/v2/users/1`);
+    expect(res.headers.get('deprecation')).toBeNull();
+    expect(res.headers.get('sunset')).toBeNull();
+    await res.arrayBuffer();
+  });
+
   it('req-002 v2 user 1 returns the exact body', async () => {
     const res = await fetch(`${base}/api/v2/users/1`);
     expect(res.status).toBe(200);
