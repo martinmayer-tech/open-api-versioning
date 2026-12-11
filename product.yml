@@ -1,6 +1,6 @@
 id: "open-api-versioning"
 name: "Open API Versioning Prototypes"
-version: "0.17.0"
+version: "0.18.0"
 feature: "0000026-go-security"
 versionPolicy: "max-component-version"
 releaseSize: "medium"
