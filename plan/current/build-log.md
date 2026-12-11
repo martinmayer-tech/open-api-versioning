@@ -35,3 +35,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000022. The entry closes in this run, and its folder goes now (2026-12-11T03:32:15Z)
+- Adoption mode: standard-iterative (src/java-spring-versions exists) (2026-12-11T03:32:15Z)
+- P0 exchange (problem): Q: Who is the user? / A: A maintainer who needs the Spring prototype with no open finding. Source: backlog 0000022. (2026-12-11T03:32:15Z)
+- P0 exchange (contract): Q: Does the users contract change? / A: No. The INVALID_ID message keeps the id, capped at 64 bytes. Source: ADR-0029. (2026-12-11T03:32:15Z)
+- P0 exchange (findings): Q: Do all 9 open findings still hold on main? / A: Yes. Discovery checked each one. Source: discovery. (2026-12-11T03:32:15Z)
+- P0 exchange (stack): Q: Which runtime? / A: Java 25 and Spring Boot 4.2, unchanged. Tomcat moves to 11.0.30. CI pins ubuntu-26.04. Source: the last green main run. (2026-12-11T03:32:15Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 3 points, inside the medium budget. Source: discovery coaching. (2026-12-11T03:32:15Z)
+- P0 exchange (scope): Q: What is out? / A: Auth, rate limits, a strict version parser, and contract changes. Source: ADR-0004, ADR-0015, and ADR-0029. (2026-12-11T03:32:15Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000006 precedent. (2026-12-11T03:32:15Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The run applies the ADR-0029 baseline. (source: ADR-0029) (2026-12-11T03:32:15Z)
+- P0 exchange (risks): Q: Main risks? / A: Tomcat 11.0.30 breaking Spring Boot 4.2.0 (low, medium). A startup path the address check misses (low, medium). (2026-12-11T03:32:15Z)
+- Scope Lock (happy path): A client calls v1 with Host localhost:8080 and gets the user with nosniff [source: agent] (2026-12-11T03:32:15Z)
+- Scope Lock (first-run path): mvnw spring-boot:run listens on 127.0.0.1:8080 [source: agent] (2026-12-11T03:32:15Z)
+- Scope Lock (error path): --server.address=0.0.0.0 exits 2, a foreign Host gets a 400, and a long id gets a 64-byte echo [source: agent] (2026-12-11T03:32:16Z)
+- Scope Lock (cross-session continuity): not applicable, the app holds no state [source: agent] (2026-12-11T03:32:16Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-11T03:32:16Z)
