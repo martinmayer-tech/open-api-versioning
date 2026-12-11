@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-11T03:00:01Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-11T03:10:08Z` |
+| Wall clock | `10` |
+| Wall clock (s) | `607` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -51,3 +51,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): serve --host=0.0.0.0 exits 2, and a long id gets a 400 with a 64-byte echo [source: agent] (2026-12-11T03:01:54Z)
 - Scope Lock (cross-session continuity): not applicable, the app holds no state [source: agent] (2026-12-11T03:01:54Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-11T03:01:54Z)
+- Design confirmed: agent (2026-12-11T03:10:08Z)
+- Complete: P0 (2026-12-11T03:10:08Z)
