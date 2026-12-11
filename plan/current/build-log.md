@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-11T03:44:41Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-11T03:46:08Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `87` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -51,3 +51,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): ADDR=0.0.0.0:8080 exits 2, a foreign Host gets a 400, and a slow header block loses its connection [source: agent] (2026-12-11T03:46:08Z)
 - Scope Lock (cross-session continuity): not applicable, the app holds no state [source: agent] (2026-12-11T03:46:08Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-11T03:46:08Z)
+- Design confirmed: agent (2026-12-11T03:46:08Z)
+- Complete: P0 (2026-12-11T03:46:08Z)
