@@ -2,7 +2,7 @@
 
 **Feature:** ASP.NET security findings
 **Version:** 0.19.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#22](https://github.com/martinmayer-tech/open-api-versioning/pull/22). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
