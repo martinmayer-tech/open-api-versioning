@@ -9,7 +9,8 @@ The full contract is in `openapi-spec.yaml` in this folder. The app serves no ge
 | GET | `/api/v1/users/{id}` | 200 with `id` and `name` |
 | GET | `/api/v2/users/{id}` | 200 with `id`, `givenName` and `familyName` |
 
-The `id` path parameter is an integer of one to 18 digits. Any other value returns 400 with the error body below.
+The `id` path parameter is an integer of one to 18 digits. Any other value returns 400 with the error body below. A trailing newline counts as another value.
+The message quotes at most the first 64 bytes of the id, followed by `...` when it is longer (ADR-0033).
 
 ## Error body
 
@@ -28,6 +29,10 @@ A non-digit id, or an id of more than 18 digits, returns 400 on both versions wi
 An unknown version such as `/api/v9/users/1` returns 404 from Laravel. The body is JSON when the client sends `Accept: application/json` and HTML otherwise.
 
 A method other than GET on a user path returns 405.
+
+## Security headers
+
+Every response carries `X-Content-Type-Options: nosniff` and no `X-Powered-By`, the router 404 included (ADR-0029, ADR-0033).
 
 ## Retirement headers
 

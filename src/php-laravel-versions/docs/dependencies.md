@@ -14,4 +14,4 @@ None. The component calls no other component and no component calls it.
 
 ## Notes
 
-`composer.json` requires PHP `^8.3`. `composer audit` runs in CI.
+`composer.json` requires PHP `^8.3`. `composer audit` runs in CI. CI installs the newest PHP 8.3 patch and Composer 2.11.4, and checks both (ADR-0033).

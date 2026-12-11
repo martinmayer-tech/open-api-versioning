@@ -21,4 +21,5 @@ flowchart LR
 - The axum retirement headers use `httpdate`, which `Cargo.lock` already held through `hyper`.
 - The NestJS `.npmrc` turns off package install scripts (ADR-0031).
 - The Go component pins its exact Go release in CI and runs `govulncheck` (ADR-0032).
+- The Laravel component pins its PHP minor and Composer release in CI and runs `composer audit` (ADR-0033).
 - The FastAPI component installs hashed locks, and CI scans them with OSV-Scanner (ADR-0030).
