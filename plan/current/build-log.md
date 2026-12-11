@@ -98,3 +98,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-11T03:37:50Z)
 - Done: U3 (code, inline, none, 2026-12-11T03:37:50Z)
 - Tests run: REQ-003: BuildTest.java, ConventionTest.java, LiveServerTest.java (2026-12-11T03:37:50Z)
+- RED: U4 (2026-12-11T03:38:37Z)
+- GREEN: U4 (2026-12-11T03:38:52Z)
+- Done: U4 (content, inline, none, 2026-12-11T03:38:52Z)
+- Baseline: full suite green in a clean clone before P2, 439 passed, 0 failed (2026-12-11T03:38:52Z)
