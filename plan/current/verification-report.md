@@ -20,6 +20,10 @@
 | REQ-003 AC-2 | A file `v01.rs` in `src/versions` | verified | `cargo build` printed a warning that named the file |
 | REQ-003 AC-3 | Read the workflow | verified | `ubuntu-26.04` twice, the weekly cron, the scan, the `main` guard, the cache rule, and the `v4.4.0` comment. The CI run on the PR confirms the jobs |
 
+## Other observations
+
+- An idle keep-alive connection closed 10 seconds after its first response. That backs the accepted S-001 in the security report.
+
 ## NFR
 
 - NFR-001: the live server test keeps its p95 assertion under 50 ms, and it passed in the full suite.
