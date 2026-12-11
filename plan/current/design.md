@@ -12,7 +12,7 @@
   - US-001: As an API client, I get `nosniff` on every response and a short error echo, so that the app exposes no extra surface
   - US-002: As a developer, I start the server bound to loopback only, so that I can't expose it by mistake
   - US-003: As a maintainer, I build on a pinned runner, PHP, and Composer release, so that CI stays reproducible
-- Acceptance criteria confirmed: 7
+- Acceptance criteria confirmed: 8
 - Constraints: the users contract stays unchanged. The `INVALID_ID` message keeps the rejected id up to 64 bytes.
 - Integrations: none
 

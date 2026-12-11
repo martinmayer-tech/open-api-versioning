@@ -77,9 +77,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-11T03:10:27Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-11T03:16:08Z` |
+| Wall clock | `5` |
+| Wall clock (s) | `341` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
 | Agents spawned | `0` |
@@ -105,3 +105,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: living docs: docs-check check and ship (2026-12-11T03:13:21Z)
 - Rework: REQ-001 (U1): the framework malformed-URL 400 skips the appended middleware, so it lacks nosniff (2026-12-11T03:13:54Z)
 - Tests run: REQ-001: tests/Feature/HardeningTest.php, the full PHPUnit suite (59 passed) (2026-12-11T03:14:09Z)
+- Tests run: full suite: 412 passed, 0 failed, clean clone at ecb35f8 (2026-12-11T03:16:08Z)
+- Complete: P2 (2026-12-11T03:16:08Z)
