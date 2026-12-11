@@ -17,6 +17,13 @@ final class HardeningTest extends TestCase
         }
     }
 
+    // Covers 0000027 REQ-001 AC-1: the framework's own malformed-URL 400 runs before the routes.
+    public function test_malformed_url_carries_nosniff(): void
+    {
+        $response = $this->get('/api/v1/users/%FF')->assertStatus(400);
+        $this->assertSame('nosniff', $response->headers->get('X-Content-Type-Options'));
+    }
+
     // Covers 0000027 REQ-001 AC-2.
     public function test_long_id_echo_is_capped(): void
     {

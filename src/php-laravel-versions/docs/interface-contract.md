@@ -32,7 +32,7 @@ A method other than GET on a user path returns 405.
 
 ## Security headers
 
-Every response carries `X-Content-Type-Options: nosniff` and no `X-Powered-By`, the router 404 included (ADR-0029, ADR-0033).
+Every response carries `X-Content-Type-Options: nosniff` and no `X-Powered-By`, the router 404 and the malformed-URL 400 included (ADR-0029, ADR-0033).
 
 ## Retirement headers
 
