@@ -59,12 +59,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-11T03:46:17Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-11T03:47:23Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `66` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Dependency check: hyper and hyper-util become direct dependencies. Both already sit in Cargo.lock under axum (ADR-0036) (2026-12-11T03:47:23Z)
+- Consistency check: clean (2026-12-11T03:47:23Z)
+- Complete: P1 (2026-12-11T03:47:23Z)
