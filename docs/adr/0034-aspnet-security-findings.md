@@ -25,7 +25,7 @@ Backlog 0000021 lists 6 open findings from the 0000005 security review. ADR-0029
 | S-002 | fixed | Host filtering allows `localhost`, `127.0.0.1`, and `[::1]` with any port. A foreign or empty `Host` gets a 400. |
 | S-003 | fixed | The `INVALID_ID` message quotes at most 64 bytes of the id, cut on a character boundary, then `...`. |
 | S-004 | fixed | A middleware runs first and sets `nosniff`. Kestrel sends no `Server` header. |
-| S-008 | fixed | The job runs on `ubuntu-26.04` with SDK band `10.0.4xx`. The checkout comment names `v4.4.0`. A run on `main` is never cancelled. |
+| S-008 | fixed | The job runs on `ubuntu-26.04` with SDK band `10.0.4xx`. The checkout comment names `v4.4.0`. CI never cancels a run on `main`. |
 | S-009 | fixed | The `10.0.4xx` band installs its newest patch, which carries the newest servicing runtime. A step prints the runtime list, and the README asks for the newest runtime. |
 
 CI pins the SDK band, not an exact patch. The newest patch of a band carries the newest runtime fixes, and the package scan can't see the shared framework.

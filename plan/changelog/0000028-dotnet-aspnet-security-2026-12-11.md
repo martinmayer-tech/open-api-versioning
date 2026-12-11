@@ -19,7 +19,7 @@ Backlog 0000021 held 6 open findings from the 0000005 security review. ADR-0029 
 
 ## Deviations
 
-- The default host filter answers before the app's own middleware. So `nosniff` moved into a startup filter that runs first.
+- The default host filter answers before the app's own middleware, so `nosniff` moved into a startup filter that runs first.
 - CI pins the SDK band, not an exact patch, so each run gets the newest servicing runtime. ADR-0034 records why.
 - The P2 docs check counted `decisions-index.md` as pending. Its ADR-0034 row lands at ship.
 
