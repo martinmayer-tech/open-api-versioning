@@ -9,6 +9,8 @@
 | Location | Level | Covers |
 |----------|-------|--------|
 | `tests/Unit/UserIdTest.php` | unit | The id parser, including signs, decimals, empty values, and 19 digits |
+| `tests/Unit/LoopbackHostTest.php` | unit | The loopback rule behind `artisan serve` |
+| `tests/Unit/WorkflowTest.php` | unit | The pinned runner, PHP minor, Composer release, and action SHAs in CI |
 | `tests/Unit/SeedUserServiceTest.php` | unit | The two seed users and the unknown id |
 | `tests/Unit/ErrorBodyTest.php` | unit | The 404 and 400 error bodies and the skipped log |
 | `tests/Unit/VersionDiscoveryTest.php` | unit | The folder rule of `VersionServiceProvider::discover` |
@@ -19,6 +21,8 @@
 | `tests/Feature/StorageRoutesTest.php` | API | No `/storage` route exists, and `PUT /storage/probe.txt` returns 404 |
 | `tests/Feature/RetirementTest.php` | API | The v1 headers on 200, 404, 400, and 405 responses. No headers on v2, unknown versions, or near prefixes. A new version's `retirement.php` takes effect |
 | `tests/Feature/VersionLoadingTest.php` | API | REQ-003: a new version folder mounts itself, one container swap replaces the service in every version, and other methods return 405 |
+| `tests/Feature/HardeningTest.php` | API | `nosniff` and no `X-Powered-By` on 200, 400, and 404, and `nosniff` on the malformed-URL 400. The 64-byte echo cap on a character boundary. An id with a trailing newline gets a 400 |
+| `tests/System/ServeCommandTest.php` | system | `artisan serve --host=0.0.0.0` exits with status 2 |
 | `tests/System/LiveServerTest.php` | system | A live built-in server over real HTTP, including the NFR-001 p95 latency check (100 sequential requests, p95 2.42 ms on the build host) |
 
 ## Target

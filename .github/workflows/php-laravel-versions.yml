@@ -19,18 +19,19 @@ permissions:
 
 concurrency:
   group: php-laravel-versions-${{ github.ref }}
-  cancel-in-progress: true
+  # A run on main always finishes, so each commit keeps its audit result (ADR-0033).
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     defaults:
       run:
         working-directory: src/php-laravel-versions
     steps:
       - name: Check out the repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
@@ -39,7 +40,13 @@ jobs:
         with:
           php-version: '8.3'
           coverage: pcov
-          tools: composer:v2
+          # ADR-0033: setup-php serves the newest patch of a minor, so CI pins the minor and checks it.
+          tools: composer:2.11.4
+
+      - name: Check the PHP and Composer versions
+        run: |
+          php -r 'exit(PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION === "8.3" ? 0 : 1);'
+          composer --version | grep -F 'Composer version 2.11.4'
 
       - name: Validate composer.json
         run: composer validate --strict

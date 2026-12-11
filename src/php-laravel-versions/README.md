@@ -55,7 +55,9 @@ composer install
 php artisan serve
 ```
 
-Or use the built-in PHP server:
+The command refuses a host that is not loopback, such as `--host=0.0.0.0`, and exits with status 2.
+
+Or use the built-in PHP server. It bypasses the host check, so keep it on `127.0.0.1`:
 
 ```bash
 php -S 127.0.0.1:8000 -t public

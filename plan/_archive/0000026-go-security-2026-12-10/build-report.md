@@ -27,15 +27,19 @@
 ## Self-corrections
 
 - U2 RED: the binary test hung on the old server, which listened on `0.0.0.0`. Avoidable. A test that starts a process needs a timeout from the start.
+- CI rework 1: `govulncheck` found 6 advisories on Go 1.27.0. The human pinned Go 1.27.4. Avoidable, because a local scan would have caught it.
+- CI rework 2: `govulncheck` found 2 new advisories on Go 1.27.4. The agent pinned Go 1.27.5 after the human approved a design restore. Not avoidable from the session, which can't reach `vuln.go.dev`.
 
 ## Improvements
 
 - P2: give every test that starts a process a context timeout before its first run.
+- P4: run each CI security scan locally before the PR opens, and pin the newest toolchain patch.
+- P4: let `gate-write` read the archived design while the run's PR is open, so CI fixes need no human step.
 - P2: keep version numbers out of repo-level docs. The docs check flags them as history markers.
 
 ## Stops
 
-- Stops: none.
+- Blocked: `gate-write` and the auto-mode classifier stopped the CI fix after the archive. The human pushed the first fix and approved the second.
 
 ## Inherited failures
 
