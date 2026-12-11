@@ -94,4 +94,4 @@ Each component owns its own user seed. `docs/decisions-index.md` lists every ADR
 - ADR-0015 and ADR-0017: `VersionedHandlerMapping` maps each `apiversions.versions.vN` controller to `/api/vN`. CI runs OSV-Scanner.
 - ADR-0018 and ADR-0020: `build.rs` finds each `src/versions/vN.rs` file. CI scans `Cargo.lock`.
 - ADR-0021 to ADR-0028: v1 sends its retirement dates as `Deprecation` and `Sunset` headers.
-- ADR-0029 to ADR-0033 (ADR-0033 proposed): FastAPI, NestJS, Go, and Laravel close their security findings under one baseline. Each sends `nosniff`. FastAPI, Go, and Laravel start only on loopback. FastAPI hashes its locks, and NestJS turns off install scripts.
+- ADR-0029 to ADR-0033: FastAPI, NestJS, Go, and Laravel close their security findings under one baseline. Each sends `nosniff`. FastAPI, Go, and Laravel start only on loopback. FastAPI hashes its locks, and NestJS turns off install scripts.

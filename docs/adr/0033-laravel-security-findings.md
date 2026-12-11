@@ -1,7 +1,7 @@
 ---
 title: "ADR 0033: Laravel security findings fixed by a loopback serve check, nosniff, an echo cap, a strict id pattern, and a pinned toolchain"
 summary: "The Laravel prototype refuses a non-loopback serve host, sends nosniff, caps the echoed id, and rejects a trailing newline. CI pins its runner, PHP minor, and Composer release. The planted-routes point stays accepted."
-status: "proposed"
+status: "accepted"
 component: "php-laravel-versions"
 version: "0.18.0"
 ---
