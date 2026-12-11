@@ -30,7 +30,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 14 | 0000016-rust-axum-sunset | Rust axum sunset headers | The v1 module declares its deprecation and sunset dates, and the app adds `Deprecation` and `Sunset` to each v1 response (backlog 0000008) | shipped | [#16](https://github.com/martinmayer-tech/open-api-versioning/pull/16) |
 | 15 | 0000024-python-fastapi-security | Python FastAPI security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000017) | shipped | [#18](https://github.com/martinmayer-tech/open-api-versioning/pull/18) |
 | 16 | 0000025-typescript-nestjs-security | TypeScript NestJS security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000018) | shipped | [#19](https://github.com/martinmayer-tech/open-api-versioning/pull/19) |
-| 17 | 0000026-go-security | Go security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000019) | active | - |
+| 17 | 0000026-go-security | Go security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000019) | shipped | [#20](https://github.com/martinmayer-tech/open-api-versioning/pull/20) |
 | 18 | 0000027-php-laravel-security | PHP Laravel security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000020) | planned | - |
 | 19 | 0000028-dotnet-aspnet-security | ASP.NET Core security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000021) | planned | - |
 | 20 | 0000029-java-spring-security | Java Spring Boot security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000022) | planned | - |
@@ -77,3 +77,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-10T20:52:50Z: 0000025-typescript-nestjs-security set to active (first planned row).
 - 2026-12-10T21:04:17Z: 0000025-typescript-nestjs-security set to shipped (PR 19 squashed into main).
 - 2026-12-10T21:04:17Z: 0000026-go-security set to active (first planned row).
+- 2026-12-11T02:59:47Z: 0000026-go-security set to shipped (PR 20 squashed into main).
