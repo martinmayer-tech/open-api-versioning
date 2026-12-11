@@ -26,7 +26,7 @@ Backlog 0000019 lists 7 open findings from the 0000003 security review. ADR-0029
 | S-005 | fixed | `app.NewWith` wraps the whole mux, so every response carries `nosniff`. |
 | S-006 | accepted | A planted `vN` package needs write access to the source tree. Code review covers it, as for any other code. |
 | S-007 | accepted | `go run ...@v1.10.0` pins the release. The Go checksum database verifies the module. A tools module would add requirements to a module that has none. |
-| S-008 | fixed | The job runs on `ubuntu-26.04` with `go-version: 1.27.4`, and a step checks `go version`. The checkout comment names `v4.4.0`. |
+| S-008 | fixed | The job runs on `ubuntu-26.04` with `go-version: 1.27.5`, and a step checks `go version`. The checkout comment names `v4.4.0`. |
 | S-012 | fixed | `cancel-in-progress` is false on `main`. |
 
 ## Alternatives Considered
