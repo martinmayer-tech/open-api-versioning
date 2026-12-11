@@ -19,7 +19,7 @@
 | GET | /api/v1/users/{id} | rust-axum-versions | Reads a user with `id` and `name`. Deprecated | none |
 | GET | /api/v2/users/{id} | rust-axum-versions | Reads a user with `id`, `givenName` and `familyName` | none |
 
-Id rules: FastAPI and NestJS take an id from 1 to 2147483647. In Go, Laravel, and ASP.NET, a 400 quotes at most 64 bytes of a bad id.
+Id rules: FastAPI and NestJS take an id from 1 to 2147483647. In Go, Laravel, ASP.NET, and Spring Boot, a 400 quotes at most 64 bytes of a bad id.
 
 ## Versioning Strategy
 

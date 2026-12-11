@@ -17,4 +17,4 @@ None. The component calls no other component and no component calls it.
 
 ## Notes
 
-The Spring Boot parent POM manages every library version. `maven-enforcer-plugin` fails the build on a JDK older than 25. CI scans the Maven dependency tree with OSV-Scanner (ADR-0017).
+The Spring Boot parent POM manages every library version. `maven-enforcer-plugin` fails the build on a JDK older than 25. CI scans the Maven dependency tree with OSV-Scanner on each change and every week (ADR-0017). `pom.xml` overrides `tomcat.version` to 11.0.30, the newest Tomcat 11 patch. Both CI jobs run on `ubuntu-26.04` and check Java 25 (ADR-0035).

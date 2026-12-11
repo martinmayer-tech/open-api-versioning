@@ -37,7 +37,7 @@ An invalid id returns 400 on both versions with this body:
 {"error":{"code":"INVALID_ID","message":"The id \"abc\" is not an integer."}}
 ```
 
-Jackson writes each quote in the message as `\"`.
+Jackson writes each quote in the message as `\"`. The message quotes at most the first 64 bytes of the id. It adds `...` when the id is longer (ADR-0035).
 
 An unknown version such as `/api/v9/users/1` returns 404 with an empty body. Spring throws `InvalidApiVersionException`, and an `@ExceptionHandler` in `WebConfig` maps it to 404.
 
@@ -52,9 +52,14 @@ Version 1 is retiring. Every response under a v1 path carries two headers, error
 
 `RetirementHeaderFilter` reads the version segment with the app's `ApiVersionStrategy`, so the aliases below carry the headers too. A 405 and an unmapped v1 path such as `/api/v1/nothing` carry them as well. Version 2 and unknown versions carry neither header. ADR-0021 sets the values for every prototype.
 
+## Security headers and hosts
+
+Every response from the app carries `X-Content-Type-Options: nosniff` (ADR-0029, ADR-0035).
+The app accepts the `Host` values `localhost`, `127.0.0.1`, and `[::1]` with any port. Any other `Host`, or none, gets a 400 with no body.
+
 ## Version aliases
 
-Spring parses `v1.0` and `v01` as version 1. The same rule holds for version 2. A capital `V1` returns 404. The app adds no rule to reject these aliases (ADR-0015).
+Spring drops any non-digit prefix after the literal `v` and reads `1.0` or `1.0.0` as 1. So `/api/v1.0`, `/api/v01`, `/api/v-1`, `/api/vX1`, and `/api/v1.0.0` all reach v1. The same rule holds for version 2. A capital `V1` returns 404. The app adds no rule to reject these aliases (ADR-0015, ADR-0035).
 
 ## Breaking changes
 

@@ -8,7 +8,10 @@ A Spring Boot 4.2 prototype on Java 25 that serves two major API versions of one
 
 ```text
 src/main/java/apiversions/
-  Application.java             entry point with fully qualified bean names
+  Application.java             entry point. It exits 2 on a server address that is not loopback
+  LocalOnlyFilter.java         sets nosniff and refuses a Host that is not local
+  LoopbackAddress.java         the loopback rule for server.address
+  LoopbackGuard.java           applies the rule before Tomcat binds
   RetirementHeaderFilter.java  adds the retirement headers to a retiring version
   VersionedHandlerMapping.java reads vN from the controller package
   WebConfig.java               installs the mapping and maps an unknown version to 404
@@ -25,11 +28,12 @@ src/test/java/
   apiversions/versions/        per-version contract
   apiversions/system/          live server tests
   apiversions/ConventionTest.java  version per controller, one bean swap
+  apiversions/                 hardening, Host, address, and build checks
   probe/versions/v3/           probe controller and V3Retirement for the probe tests
 docs/                          component docs and openapi-spec.yaml
 .mvn/wrapper/                  Maven 3.10.2 with a pinned SHA-256
 mvnw, mvnw.cmd                 Maven Wrapper scripts
-pom.xml                        Spring Boot parent, Java 25, and the JaCoCo gate
+pom.xml                        Spring Boot parent, Java 25, Tomcat 11.0.30, and the JaCoCo gate
 ```
 
 ## How versioning works
@@ -40,7 +44,7 @@ Spring creates one `SeedUserService` bean for `UserService`. Each controller tak
 
 `Application` uses fully qualified bean names, so each version package can hold a class named `UsersController`.
 
-Spring parses `v1.0` and `v01` as version 1. The same rule holds for version 2. A capital `V1` returns 404 (ADR-0015).
+Spring drops any non-digit prefix after the literal `v` and reads `1.0` or `1.0.0` as 1. So `/api/v1.0`, `/api/v01`, `/api/v-1`, `/api/vX1`, and `/api/v1.0.0` all reach v1. The same rule holds for version 2. A capital `V1` returns 404. ADR-0015 keeps these aliases, and ADR-0035 records the full rule.
 
 ## How version retirement works
 
@@ -59,6 +63,8 @@ The Maven Wrapper downloads Maven 3.10.2 on first use. It checks the download ag
 ```
 
 Run the command from the component folder. The app binds `127.0.0.1:8080`, as `server.address` in `application.properties` sets. To read a user, call `http://127.0.0.1:8080/api/v1/users/1`.
+
+The app exits with status 2 on an address that is not loopback, such as `--server.address=0.0.0.0`. It also answers 400 to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]` (ADR-0035).
 
 ## Test
 
