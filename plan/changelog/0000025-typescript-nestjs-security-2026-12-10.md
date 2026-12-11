@@ -2,7 +2,7 @@
 
 **Feature:** NestJS security findings
 **Version:** 0.16.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#19](https://github.com/martinmayer-tech/open-api-versioning/pull/19). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 

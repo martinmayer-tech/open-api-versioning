@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -87,5 +88,16 @@ func TestHandlerRejectsOtherMethods(t *testing.T) {
 	h.ServeHTTP(rec, httptest.NewRequest(http.MethodPost, "/users/1", nil))
 	if rec.Code != http.StatusMethodNotAllowed {
 		t.Errorf("status = %d; want 405", rec.Code)
+	}
+}
+
+// 0000026 REQ-001 AC-2: the INVALID_ID message quotes at most 64 bytes of the id.
+func TestInvalidIDEchoIsCapped(t *testing.T) {
+	long := strings.Repeat("a", 200)
+	rec := httptest.NewRecorder()
+	Handler(NewSeedStore(), func(u User) any { return u }).ServeHTTP(rec, httptest.NewRequest("GET", "/users/"+long, nil))
+	want := `{"error":{"code":"INVALID_ID","message":"The id \"` + strings.Repeat("a", 64) + `...\" is not an integer."}}` + "\n"
+	if rec.Code != 400 || rec.Body.String() != want {
+		t.Errorf("got %d %q; want 400 %q", rec.Code, rec.Body.String(), want)
 	}
 }

@@ -20,4 +20,5 @@ flowchart LR
 - The FastAPI, NestJS, Go, Laravel, ASP.NET Core, and Spring Boot retirement headers use only built-in date formatting and add no dependency.
 - The axum retirement headers use `httpdate`, which `Cargo.lock` already held through `hyper`.
 - The NestJS `.npmrc` turns off package install scripts (ADR-0031).
+- The Go component pins its exact Go release in CI and runs `govulncheck` (ADR-0032).
 - The FastAPI component installs hashed locks, and CI scans them with OSV-Scanner (ADR-0030).

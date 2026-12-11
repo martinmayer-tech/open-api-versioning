@@ -32,7 +32,15 @@ func NewWith(reg versions.Registry, ret versions.Retirements, svc users.Service)
 		}
 		mux.Handle(prefix+"/", h)
 	}
-	return mux
+	return nosniff(mux)
+}
+
+// nosniff wraps the whole mux, so its own 404 and 405 replies carry the header too (ADR-0029).
+func nosniff(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		next.ServeHTTP(w, req)
+	})
 }
 
 // retiring sets the headers before next runs, so error responses keep them.

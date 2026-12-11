@@ -55,7 +55,7 @@ func Handler(svc Service, render func(User) any) http.Handler {
 		raw := r.PathValue("id")
 		id, err := strconv.Atoi(raw)
 		if err != nil {
-			writeError(w, http.StatusBadRequest, "INVALID_ID", fmt.Sprintf("The id %q is not an integer.", raw))
+			writeError(w, http.StatusBadRequest, "INVALID_ID", fmt.Sprintf("The id %q is not an integer.", capEcho(raw)))
 			return
 		}
 		u, ok := svc.Get(id)
@@ -66,6 +66,17 @@ func Handler(svc Service, render func(User) any) http.Handler {
 		writeJSON(w, http.StatusOK, render(u))
 	})
 	return mux
+}
+
+// maxEcho caps the bytes of a rejected id that an error message quotes (ADR-0032).
+const maxEcho = 64
+
+// capEcho returns raw, or its first maxEcho bytes followed by "..." when it is longer.
+func capEcho(raw string) string {
+	if len(raw) <= maxEcho {
+		return raw
+	}
+	return raw[:maxEcho] + "..."
 }
 
 func writeError(w http.ResponseWriter, status int, code, message string) {

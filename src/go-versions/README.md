@@ -11,14 +11,14 @@ cmd/
   server/                    bootstrap
   genversions/               writes all_gen.go
 internal/
-  users/                     User, Service, SeedStore and the shared handler
+  users/                     User, Service, SeedStore, and the shared handler
   versions/
     registry.go              Registry, Register and All
     retirement.go            Retirement, Retirements, Retire and AllRetirements
     all/                     generate.go and the generated all_gen.go
     v1/                      v1 factory for /api/v1
     v2/                      v2 factory for /api/v2
-  app/                       app.New mounts each factory and wraps each retiring one
+  app/                       app.New mounts and wraps each factory. ListenAddr checks ADDR
   genversions/               generator logic
 test/system/                 live process tests
 docs/                        component docs and openapi-spec.yaml
@@ -38,7 +38,7 @@ To retire a version, call `versions.Retire` in its `init()`, next to `versions.R
 go run ./cmd/server
 ```
 
-The server reads the `ADDR` environment variable. The default is `127.0.0.1:8080`. Call `http://127.0.0.1:8080/api/v1/users/1` to read a user.
+The server reads the `ADDR` environment variable. The default is `127.0.0.1:8080`. The host must be `localhost` or a loopback IP. Any other value, `:8080` included, stops the server with exit status 2, because the app has no auth (ADR-0004, ADR-0032). Call `http://127.0.0.1:8080/api/v1/users/1` to read a user.
 
 ## Test
 
