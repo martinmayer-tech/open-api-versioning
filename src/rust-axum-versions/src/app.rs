@@ -35,12 +35,25 @@ pub trait ApiVersion {
     fn routes() -> Router<AppState>;
 }
 
-/// Builds the app from every version that `build.rs` found.
+/// Builds the app from every version that `build.rs` found. Every response carries `nosniff`.
 pub fn app(state: AppState) -> Router {
-    with_retirements(
+    with_nosniff(with_retirements(
         build_app(state, crate::versions::all()),
         crate::versions::retirements(),
-    )
+    ))
+}
+
+/// Sets `X-Content-Type-Options: nosniff` on every response of `router` (ADR-0036).
+pub fn with_nosniff(router: Router) -> Router {
+    router.layer(middleware::map_response(
+        |mut response: Response| async move {
+            response.headers_mut().insert(
+                "x-content-type-options",
+                HeaderValue::from_static("nosniff"),
+            );
+            response
+        },
+    ))
 }
 
 /// Adds `Deprecation` and `Sunset` to every response under `/api/vN/` for each retiring N.

@@ -86,3 +86,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- RED: U1 (2026-12-11T03:47:36Z)
+- GREEN: U1 (2026-12-11T03:48:08Z)
+- Done: U1 (code, inline, none, 2026-12-11T03:48:08Z)
+- Tests run: REQ-001: tests/hardening.rs and the component's full cargo test (2026-12-11T03:48:08Z)
