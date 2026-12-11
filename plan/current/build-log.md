@@ -59,12 +59,15 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-11T03:32:35Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-11T03:34:38Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `123` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Dependency check: no new package. Tomcat moves from 11.0.27 to 11.0.30, a patch of a managed dependency (ADR-0035) (2026-12-11T03:34:38Z)
+- Consistency check: clean (2026-12-11T03:34:38Z)
+- Complete: P1 (2026-12-11T03:34:38Z)
