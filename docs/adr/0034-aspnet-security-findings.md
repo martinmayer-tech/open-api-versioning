@@ -1,7 +1,7 @@
 ---
 title: "ADR 0034: ASP.NET security findings fixed by a loopback check, a host filter, nosniff, an echo cap, and a pinned SDK band"
 summary: "The ASP.NET prototype refuses a non-loopback server address and a foreign Host. It sends nosniff and no Server header, caps the echoed id, and pins its runner and SDK band."
-status: "proposed"
+status: "accepted"
 component: "dotnet-aspnet-versions"
 version: "0.19.0"
 ---
