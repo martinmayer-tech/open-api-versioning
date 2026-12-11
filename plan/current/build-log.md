@@ -35,3 +35,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000021. The entry closes in this run, and its folder goes now (2026-12-11T03:21:24Z)
+- Adoption mode: standard-iterative (src/dotnet-aspnet-versions exists) (2026-12-11T03:21:24Z)
+- P0 exchange (problem): Q: Who is the user? / A: A maintainer who needs the ASP.NET prototype with no open finding. Source: backlog 0000021. (2026-12-11T03:21:25Z)
+- P0 exchange (contract): Q: Does the users contract change? / A: No. The INVALID_ID message keeps the id, capped at 64 bytes. Source: ADR-0029. (2026-12-11T03:21:25Z)
+- P0 exchange (findings): Q: Do all 6 findings still hold on main? / A: Yes. Discovery checked each one. Source: discovery. (2026-12-11T03:21:25Z)
+- P0 exchange (stack): Q: Which runtime? / A: Unchanged, .NET 10. CI pins ubuntu-26.04 and SDK band 10.0.4xx, which brings the newest servicing runtime. Source: the last green main run. (2026-12-11T03:21:25Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size S, 3 points, inside the medium budget. Source: discovery coaching. (2026-12-11T03:21:25Z)
+- P0 exchange (scope): Q: What is out? / A: Auth, rate limits, and contract changes. Source: ADR-0004 and ADR-0029. (2026-12-11T03:21:25Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000005 precedent. (2026-12-11T03:21:25Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The run applies the ADR-0029 baseline. (source: ADR-0029) (2026-12-11T03:21:25Z)
+- P0 exchange (risks): Q: Main risks? / A: A configuration source the address check misses (low, medium). The host filter breaking the test server (low, low). (2026-12-11T03:21:25Z)
+- Scope Lock (happy path): A client calls v1 with Host localhost and gets the user with nosniff and no Server header [source: agent] (2026-12-11T03:21:25Z)
+- Scope Lock (first-run path): dotnet run listens on localhost:5000 [source: agent] (2026-12-11T03:21:25Z)
+- Scope Lock (error path): --urls http://0.0.0.0:5055 exits 2, a foreign Host gets a 400, and a long id gets a 64-byte echo [source: agent] (2026-12-11T03:21:25Z)
+- Scope Lock (cross-session continuity): not applicable, the app holds no state [source: agent] (2026-12-11T03:21:25Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-11T03:21:25Z)
