@@ -17,7 +17,7 @@
 | `src/test/java/apiversions/RetirementHeaderFilterTest.java` | integration | The filter refuses a declaration outside a version package and two declarations for one version |
 | `src/test/java/apiversions/ConventionTest.java` | API | REQ-003: the `probe.versions.v3` probe mounts at `/api/v3`, each handler that `versionOf` versions carries its package version, one bean swap changes both versions, and an unknown version returns 404 |
 | `src/test/java/apiversions/system/LiveServerTest.java` | system | Both versions, the error bodies, the unknown version, and the v1 retirement headers over HTTP to a real Tomcat server, and the p95 latency check over 100 requests (p95 5.75 ms on the build host) |
-| `src/test/java/apiversions/HardeningTest.java` | system | `nosniff` on Tomcat for 200, 400, and 404, error dispatch included, and the 64-byte echo cap in whole characters |
+| `src/test/java/apiversions/HardeningTest.java` | system | `nosniff` on Tomcat for 200, 400, and 404, including error dispatch, and the 64-byte echo cap in whole characters |
 | `src/test/java/apiversions/LocalHostTest.java` | system | Local, foreign, and missing `Host` values over raw TCP |
 | `src/test/java/apiversions/LoopbackAddressTest.java` | unit | The `server.address` rule |
 | `src/test/java/apiversions/system/StartCheckTest.java` | system | The app returns status 2 on `--server.address=0.0.0.0` |

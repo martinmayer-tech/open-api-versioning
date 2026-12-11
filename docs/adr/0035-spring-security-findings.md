@@ -25,7 +25,7 @@ Backlog 0000022 lists 9 open findings from the 0000006 security review. ADR-0029
 | S-002 | fixed | `LocalOnlyFilter` allows `localhost`, `127.0.0.1`, and `[::1]` with any port. A foreign or empty `Host` gets a 400. |
 | S-003 | fixed | `pom.xml` sets `tomcat.version` to 11.0.30, the newest Tomcat 11 patch on Maven Central. |
 | S-004 | fixed | The `INVALID_ID` message quotes at most 64 bytes of the id, cut on a character boundary, then `...`. |
-| S-005 | fixed | `LocalOnlyFilter` runs first and sets `nosniff` before the host check. Tomcat's own 400 for a malformed request skips the app. It carries no app data, so the run accepts it. |
+| S-005 | fixed | `LocalOnlyFilter` runs first and sets `nosniff` before the host check. Tomcat's own 400 for a malformed request skips the app. It carries no app data, so this ADR accepts it. |
 | S-006 | accepted | ADR-0015 keeps Spring's lenient parser. Spring drops any non-digit prefix after the literal `v` and reads `1.0.0` as 1. The README and the risk record now state this rule. No path rule keys on `/api/v1/` today. |
 | S-009 | fixed | Both jobs run on `ubuntu-26.04` and check Java 25. The checkout comment names `v4.4.0`. CI never cancels a run on `main`. The OSV image tag stays as the action release sets it. |
 | S-010 | fixed | A weekly `schedule:` runs the workflow, so the scan sees new advisories. |
@@ -37,7 +37,7 @@ This ADR amends the alias sentence of ADR-0015, which names only `v1.0` and `v01
 
 | Alternative | Pros | Cons | Why Rejected |
 |-------------|------|------|-------------|
-| A strict `ApiVersionParser` that accepts digits only | Closes S-006 | Changes which paths reach a version, a contract change | ADR-0015 and the shared contract keep the aliases |
+| A strict `ApiVersionParser` that accepts digits only | Closes S-006 | Changes which paths reach a version, so it changes the contract | ADR-0015 and the shared contract keep the aliases |
 | `server.error.include-*` and header settings only | No new class | No setting adds `nosniff` or filters `Host` | A filter covers both |
 | Spring Security headers | Adds `nosniff` and more | A large dependency for one header, and it changes the default auth | ADR-0004 keeps the prototype without auth |
 
