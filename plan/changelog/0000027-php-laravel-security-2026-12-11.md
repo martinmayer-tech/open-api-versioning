@@ -2,7 +2,7 @@
 
 **Feature:** Laravel security findings
 **Version:** 0.18.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#21](https://github.com/martinmayer-tech/open-api-versioning/pull/21). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 

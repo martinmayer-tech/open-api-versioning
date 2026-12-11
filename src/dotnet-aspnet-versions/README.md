@@ -57,6 +57,8 @@ dotnet run --project Api
 
 To read a user, call `/api/v1/users/1` on the address that Kestrel prints.
 
+The app exits with status 2 on an address that is not loopback, such as `--urls http://0.0.0.0:5055`. It also answers 400 to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]`. Run it on the newest .NET 10 servicing runtime, which `dotnet --list-runtimes` shows.
+
 ## Test
 
 ```bash

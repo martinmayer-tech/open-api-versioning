@@ -22,6 +22,7 @@ A v2 request for user 1 returns this body:
 ```
 
 The `id` path parameter is an integer of one to nine ASCII digits. Any other value returns 400 with the error body below.
+The message quotes at most the first 64 bytes of the id. It adds `...` when the id is longer (ADR-0034).
 
 ## Error body
 
@@ -40,6 +41,11 @@ An invalid id returns 400 on both versions with this body:
 ASP.NET Core writes each quote in the message as `\"`, as a live request showed in P3.
 
 An unknown version such as `/api/v9/users/1` returns 404 with an empty body.
+
+## Security headers and hosts
+
+Every response carries `X-Content-Type-Options: nosniff` and no `Server` header (ADR-0029, ADR-0034).
+The app accepts the `Host` values `localhost`, `127.0.0.1`, and `[::1]` with any port. Any other `Host`, or none, gets a 400.
 
 ## Retirement headers
 

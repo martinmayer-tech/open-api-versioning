@@ -37,6 +37,7 @@
 | [ADR-0031](adr/0031-nestjs-security-findings.md) | NestJS security findings | accepted |
 | [ADR-0032](adr/0032-go-security-findings.md) | Go security findings | accepted |
 | [ADR-0033](adr/0033-laravel-security-findings.md) | Laravel security findings | accepted |
+| [ADR-0034](adr/0034-aspnet-security-findings.md) | ASP.NET security findings | accepted |
 
 ## Status key
 
