@@ -64,14 +64,14 @@ class ConventionTest {
                 .andExpect(content().json("{\"id\":1,\"givenName\":\"Grace\",\"familyName\":\"Hopper\"}", JsonCompareMode.STRICT));
     }
 
-    // Covers risk R-001: every controller under apiversions.versions carries its package prefix and version.
+    // Covers risk R-001 and REQ-003 AC-3 of 0000029: every handler that versionOf versions carries its package prefix and version.
     @Test
     void everyVersionControllerCarriesItsPackageVersion() {
         var versioned = mapping.getHandlerMethods().entrySet().stream()
-                .filter(entry -> entry.getValue().getBeanType().getPackageName().startsWith("apiversions.versions."))
+                .filter(entry -> VersionedHandlerMapping.versionOf(entry.getValue().getBeanType()).isPresent())
                 .toList();
 
-        assertThat(versioned).hasSize(2);
+        assertThat(versioned).hasSize(3);
         for (var entry : versioned) {
             RequestMappingInfo info = entry.getKey();
             HandlerMethod handler = entry.getValue();

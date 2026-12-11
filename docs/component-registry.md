@@ -9,5 +9,5 @@
 | [go-versions](../src/go-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Go binary. v1 carries retirement headers. It listens only on loopback (ADR-0032) | active |
 | [php-laravel-versions](../src/php-laravel-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Laravel app. v1 carries retirement headers. `artisan serve` binds only loopback (ADR-0033) | active |
 | [dotnet-aspnet-versions](../src/dotnet-aspnet-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one ASP.NET Core app. v1 carries retirement headers. It listens and answers only on loopback (ADR-0034) | active |
-| [java-spring-versions](../src/java-spring-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Spring Boot app. v1 carries retirement headers | active |
+| [java-spring-versions](../src/java-spring-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Spring Boot app. v1 carries retirement headers. It listens and answers only on loopback (ADR-0035) | active |
 | [rust-axum-versions](../src/rust-axum-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one axum app. v1 carries retirement headers | active |

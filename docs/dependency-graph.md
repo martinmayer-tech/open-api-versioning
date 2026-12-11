@@ -23,4 +23,5 @@ flowchart LR
 - The Go component pins its exact Go release in CI and runs `govulncheck` (ADR-0032).
 - The Laravel component pins its PHP minor and Composer release in CI and runs `composer audit` (ADR-0033).
 - The ASP.NET component pins its SDK band in CI, so each run gets the newest servicing runtime (ADR-0034).
+- The Spring Boot component pins a newer Tomcat patch than Spring Boot manages, and CI rescans it every week (ADR-0035).
 - The FastAPI component installs hashed locks, and CI scans them with OSV-Scanner (ADR-0030).
