@@ -105,3 +105,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: living docs: docs-check check and ship (2026-12-11T03:25:52Z)
 - Tests run: full suite: 439 passed, 0 failed, clean clone at dfd69a6 (2026-12-11T03:27:54Z)
 - Complete: P2 (2026-12-11T03:27:54Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-11T03:27:55Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
