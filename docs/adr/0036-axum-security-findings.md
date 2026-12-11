@@ -1,7 +1,7 @@
 ---
 title: "ADR 0036: axum security findings fixed by a loopback check, a host layer, connection limits, nosniff, an echo cap, and strict discovery"
 summary: "The axum prototype refuses a non-loopback ADDR and a foreign Host, times out slow header blocks, caps connections, sends nosniff, caps the echoed id, and builds only regular version files."
-status: "proposed"
+status: "accepted"
 component: "rust-axum-versions"
 version: "0.21.0"
 ---
