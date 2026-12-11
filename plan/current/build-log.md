@@ -35,3 +35,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog: this row works on 0000023. The entry closes in this run, and its folder goes now (2026-12-11T03:46:07Z)
+- Adoption mode: standard-iterative (src/rust-axum-versions exists) (2026-12-11T03:46:07Z)
+- P0 exchange (problem): Q: Who is the user? / A: A maintainer who needs the axum prototype with no open finding. Source: backlog 0000023. (2026-12-11T03:46:07Z)
+- P0 exchange (contract): Q: Does the users contract change? / A: No. The INVALID_ID message keeps the id, capped at 64 bytes. Source: ADR-0029. (2026-12-11T03:46:08Z)
+- P0 exchange (findings): Q: Do all 9 open findings still hold on main? / A: Yes. Discovery checked each one. Source: discovery. (2026-12-11T03:46:08Z)
+- P0 exchange (stack): Q: Which runtime? / A: Rust 1.100 and axum 0.8, unchanged. hyper and hyper-util become direct dependencies. CI pins ubuntu-26.04. Source: the lock and the workflow. (2026-12-11T03:46:08Z)
+- P0 exchange (decomposition): Q: Does it fit the budget? / A: Size M, 5 points, inside the medium budget. Source: discovery coaching. (2026-12-11T03:46:08Z)
+- P0 exchange (scope): Q: What is out? / A: Auth, rate limits, TLS, request logging, and contract changes. Source: ADR-0004 and ADR-0029. (2026-12-11T03:46:08Z)
+- P0 exchange (nfr): Q: Targets? / A: p95 under 50 ms and 90% line coverage, both unchanged. Source: 0000007 precedent. (2026-12-11T03:46:08Z)
+- P0 exchange (security): Q: Auth and data? / A: No auth per ADR-0004. The run applies the ADR-0029 baseline. (source: ADR-0029) (2026-12-11T03:46:08Z)
+- P0 exchange (risks): Q: Main risks? / A: Serving through hyper drops an axum feature (low, medium). The connection cap blocks parallel tests (low, low). (2026-12-11T03:46:08Z)
+- Scope Lock (happy path): A client calls v1 with Host 127.0.0.1:8080 and gets the user with nosniff [source: agent] (2026-12-11T03:46:08Z)
+- Scope Lock (first-run path): cargo run listens on 127.0.0.1:8080 [source: agent] (2026-12-11T03:46:08Z)
+- Scope Lock (error path): ADDR=0.0.0.0:8080 exits 2, a foreign Host gets a 400, and a slow header block loses its connection [source: agent] (2026-12-11T03:46:08Z)
+- Scope Lock (cross-session continuity): not applicable, the app holds no state [source: agent] (2026-12-11T03:46:08Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-11T03:46:08Z)
