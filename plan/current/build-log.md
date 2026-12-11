@@ -99,3 +99,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-11T03:25:24Z)
 - Done: U3 (code, inline, none, 2026-12-11T03:25:24Z)
 - Tests run: REQ-003: Api.Tests/WorkflowTests.cs, the full dotnet test run (86 passed) (2026-12-11T03:25:24Z)
+- RED: U4 (2026-12-11T03:25:47Z)
+- GREEN: U4 (2026-12-11T03:25:52Z)
+- Done: U4 (content, inline, none, 2026-12-11T03:25:52Z)
+- Tests run: living docs: docs-check check and ship (2026-12-11T03:25:52Z)
