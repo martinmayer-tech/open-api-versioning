@@ -21,8 +21,8 @@ func TestWorkflowIsPinned(t *testing.T) {
 	w := workflow(t)
 	for _, want := range []string{
 		"runs-on: ubuntu-26.04",
-		"go-version: 1.27.0",
-		`test "$(go env GOVERSION)" = go1.27.0`,
+		"go-version: 1.27.4",
+		`test "$(go env GOVERSION)" = go1.27.4`,
 		"govulncheck@v1.10.0",
 		"cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}",
 	} {
