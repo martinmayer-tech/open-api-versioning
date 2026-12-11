@@ -35,7 +35,7 @@ As a maintainer, I build on a patched Tomcat, a pinned runner, and a weekly scan
 - [ ] AC-3: Full convention count
   - Given the handler mapping
   - When the convention test lists every handler with a version
-  - Then it finds 2, each on `/api/v{version}/users/{id}` with its package version
+  - Then it finds 3, the imported probe v3 included, each with its package version
 
 ## Dependencies
 - None.

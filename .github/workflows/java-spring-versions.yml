@@ -12,25 +12,29 @@ on:
     paths:
       - 'src/java-spring-versions/**'
       - '.github/workflows/java-spring-versions.yml'
+  # ADR-0035: a weekly run lets the scan see advisories published after the last change.
+  schedule:
+    - cron: '17 4 * * 1'
 
 # The jobs read the repo and nothing more.
 permissions:
   contents: read
 
+# ADR-0029: a newer push cancels a superseded run, except on main.
 concurrency:
   group: java-spring-versions-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     defaults:
       run:
         working-directory: src/java-spring-versions
     steps:
       - name: Check out the repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
@@ -41,6 +45,13 @@ jobs:
           java-version: '25'
           cache: maven
           cache-dependency-path: src/java-spring-versions/pom.xml
+
+      # ADR-0035: setup-java installs the newest Java 25 patch. Fail on any other major version.
+      - name: Check the Java version
+        run: |
+          v="$(java -version 2>&1)"
+          echo "$v"
+          echo "$v" | grep -Eq 'version "25(\.|")'
 
       # The Maven Wrapper checks the distribution against distributionSha256Sum.
       # The 90% line coverage gate is the JaCoCo check in pom.xml.
@@ -48,14 +59,14 @@ jobs:
         run: ./mvnw -B -ntp verify
 
   scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     defaults:
       run:
         working-directory: src/java-spring-versions
     steps:
       - name: Check out the repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
@@ -66,6 +77,12 @@ jobs:
           java-version: '25'
           cache: maven
           cache-dependency-path: src/java-spring-versions/pom.xml
+
+      - name: Check the Java version
+        run: |
+          v="$(java -version 2>&1)"
+          echo "$v"
+          echo "$v" | grep -Eq 'version "25(\.|")'
 
       # Maven resolves the full runtime tree into a CycloneDX SBOM, so the scan
       # sees every transitive version. A bare pom.xml scan can miss the parent's versions.
