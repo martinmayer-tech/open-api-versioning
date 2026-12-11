@@ -90,3 +90,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-11T03:35:31Z)
 - Done: U1 (code, inline, none, 2026-12-11T03:35:31Z)
 - Tests run: REQ-001: HardeningTest.java, UsersCoreTest.java, V1Test.java, V2Test.java, LiveServerTest.java (2026-12-11T03:35:31Z)
+- RED: U2 (2026-12-11T03:35:49Z)
+- GREEN: U2 (2026-12-11T03:36:52Z)
+- Done: U2 (code, inline, none, 2026-12-11T03:36:52Z)
+- Tests run: REQ-002: LoopbackAddressTest.java, StartCheckTest.java, LocalHostTest.java, and the component's MockMvc tests (2026-12-11T03:36:52Z)
