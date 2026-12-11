@@ -4,9 +4,11 @@
 
 | Risk | Likelihood | Impact | Mitigation |
 |------|------------|--------|------------|
-| `build.rs` skips a badly named version file, such as `v01.rs` or `V3.rs`, with no message | medium | low | A convention test runs the discovery rule against good and bad file names. ADR-0018 records the rule |
+| `build.rs` skips a badly named version file, such as `v01.rs` or `V3.rs` | medium | low | `build.rs` prints a `cargo::warning` for each such name. A test lists them (ADR-0018, ADR-0036) |
+| A pull request adds a symlink named `vN.rs` that mounts code from outside the folder | low | medium | Discovery fails the build on a symlink or folder with a version name (ADR-0036) |
 | A version file that lacks a `Version` type fails the build with a compiler error, not a clear message | medium | low | The README states the convention |
 | The version list lives in `OUT_DIR`, so a reader sees it only in the build output | high | low | A convention test checks that the app holds exactly the two version files |
-| A crate gains a known vulnerability | low | medium | OSV-Scanner checks `Cargo.lock` in CI (ADR-0020) |
+| A crate gains a known vulnerability | low | medium | OSV-Scanner checks `Cargo.lock` in CI on each change and every week. CI never cancels a run on `main` (ADR-0020, ADR-0036) |
+| A slow or silent client holds every connection | low | medium | A 10-second header read timeout and a cap of 256 connections (ADR-0036) |
 | crates.io becomes unreachable from the build host or CI | low | high | None. A build and the tests need crates.io |
-| Someone binds the app to a public interface through `ADDR` | medium | medium | The default address is `127.0.0.1:8080`. The README warns that no auth exists (ADR-0004) |
+| Someone binds the app to a public interface through `ADDR` | low | medium | The binary exits with status 2 on an `ADDR` that is not loopback. The host layer refuses a foreign `Host` (ADR-0036) |

@@ -11,8 +11,8 @@ build.rs                 runs the discovery rule and writes versions.rs to OUT_D
 build/discover.rs        the file convention, shared by build.rs and the convention tests
 src/
   lib.rs                 exports the modules and the app builder
-  main.rs                binds 127.0.0.1:8080, or the address in ADDR
-  app.rs                 ApiVersion, AppState, app, build_app, with_retirements, DEFAULT_ADDR, listen_addr, and serve
+  main.rs                binds 127.0.0.1:8080, or the loopback address in ADDR. It exits 2 on any other address
+  app.rs                 ApiVersion, AppState, the app builders, the nosniff and host layers, check_addr, and serve
   retirement.rs          Retirement, the deprecation and sunset times
   users/mod.rs           User, UserService, SeedUserService, parse_user_id, ErrorBody, respond
   users/tests.rs         unit tests for the seed, the id parser, and the error bodies
@@ -26,13 +26,17 @@ tests/
   retirement.rs          Retirement header formats
   retirement_headers.rs  retirement headers on each response
   live_server.rs         real HTTP calls and the p95 latency check
+  hardening.rs           nosniff and the echo cap
+  local_only.rs          the address rule, the host layer, and the slow client limits
+  discovery_safety.rs    symlinks, folders, and misnamed version files
+  workflow.rs            the pinned, scheduled workflow
 docs/                    component docs and openapi-spec.yaml
-Cargo.toml               axum, httpdate, tokio, serde, and serde_json on edition 2024
+Cargo.toml               axum, hyper, hyper-util, httpdate, tokio, serde, and serde_json on edition 2024
 ```
 
 ## How versioning works
 
-Rust has no runtime reflection, so the build script does the discovery (ADR-0018). `build.rs` lists each file in `src/versions/` whose name matches `v[1-9][0-9]*.rs`. It skips `v01.rs`, `V3.rs`, `mod.rs`, and every other name.
+Rust has no runtime reflection, so the build script does the discovery (ADR-0018). `build.rs` lists each file in `src/versions/` whose name matches `v[1-9][0-9]*.rs`. It skips `v01.rs`, `V3.rs`, `mod.rs`, and every other name. It prints a `cargo::warning` for each skipped name that starts with `v` or `V` and ends in `.rs`. A symlink or folder with a version name fails the build (ADR-0036).
 
 For each match, `build.rs` writes a `#[path]` module declaration to `OUT_DIR/versions.rs`. It also writes `versions::all()`, a list of version number and router in version order. `versions/mod.rs` includes that file.
 
@@ -57,6 +61,8 @@ cargo run
 ```
 
 Run the command from the component folder. The app binds `127.0.0.1:8080`. To bind another address, set `ADDR`, as in `ADDR=127.0.0.1:9000 cargo run`. To read a user, call `http://127.0.0.1:8080/api/v1/users/1`.
+
+The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It also answers 400 to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]`. It closes a connection that takes over 10 seconds to send its headers, and it holds at most 256 connections (ADR-0036).
 
 ## Test
 

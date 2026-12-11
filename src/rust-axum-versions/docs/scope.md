@@ -7,6 +7,7 @@
 - One `UserService` trait object that `AppState` passes to every version handler.
 - A CI workflow with two jobs. The test job checks format, runs the linter, and runs the tests with a coverage gate. The scan job checks the dependencies for known vulnerabilities.
 - `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
+- `nosniff`, a 64-byte cap on the echoed id, a local `Host` filter, a loopback-only start, connection limits, and strict discovery (ADR-0036).
 
 ## Out of scope
 

@@ -7,7 +7,8 @@ None. The component calls no other component and no component calls it.
 ## Runtime libraries
 
 - `axum` 0.8.9 for the router, the path extractor, state, and JSON responses.
-- `tokio` 1.54 with the `macros`, `rt-multi-thread`, and `net` features. It runs the server and binds the listener.
+- `tokio` 1.54 with the `macros`, `rt-multi-thread`, `net`, `sync`, and `time` features. It runs the server, binds the listener, and caps connections.
+- `hyper` 1.13 with the `http1` and `server` features, and `hyper-util` 0.1 with the `tokio` and `service` features. `serve()` uses them to set a header read timeout. axum already pulled both into `Cargo.lock` (ADR-0036).
 - `serde` 1.0 with the `derive` feature, and `serde_json` 1.0. They write the response and error bodies.
 - `httpdate` 1.0.3 formats the `Sunset` header as an HTTP date. `hyper` already pulled it into `Cargo.lock`, so the lock gains no crate (ADR-0028).
 
