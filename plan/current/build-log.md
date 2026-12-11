@@ -122,3 +122,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 1 cycle, 9 fixes, prose-check exit 0 (2026-12-11T03:17:06Z)
