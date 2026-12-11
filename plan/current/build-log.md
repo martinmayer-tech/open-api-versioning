@@ -98,3 +98,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-11T03:12:16Z)
 - Done: U3 (code, inline, none, 2026-12-11T03:12:16Z)
 - Tests run: REQ-003: tests/Unit/WorkflowTest.php (2026-12-11T03:12:16Z)
+- RED: U4 (2026-12-11T03:12:45Z)
+- Baseline: clean clone at the run start (fde66a5), 394 passed across seven components, 0 failed (2026-12-11T03:13:21Z)
+- GREEN: U4 (2026-12-11T03:13:21Z)
+- Done: U4 (content, inline, none, 2026-12-11T03:13:21Z)
+- Tests run: living docs: docs-check check and ship (2026-12-11T03:13:21Z)
