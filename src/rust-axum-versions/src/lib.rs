@@ -6,6 +6,8 @@ pub mod users;
 pub mod versions;
 
 pub use app::{
-    ApiVersion, AppState, DEFAULT_ADDR, app, build_app, listen_addr, serve, with_retirements,
+    ApiVersion, AppState, DEFAULT_ADDR, HEADER_READ_TIMEOUT, MAX_CONNECTIONS, app, build_app,
+    check_addr, is_local_host, listen_addr, local_only, serve, serve_with, with_nosniff,
+    with_retirements,
 };
 pub use retirement::Retirement;
