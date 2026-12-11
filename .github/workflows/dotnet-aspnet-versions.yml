@@ -19,11 +19,12 @@ permissions:
 
 concurrency:
   group: dotnet-aspnet-versions-${{ github.ref }}
-  cancel-in-progress: true
+  # A run on main always finishes, so each commit keeps its scan result (ADR-0034).
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
@@ -34,14 +35,21 @@ jobs:
         working-directory: src/dotnet-aspnet-versions
     steps:
       - name: Check out the repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
 
       - name: Set up the .NET SDK
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          global-json-file: src/dotnet-aspnet-versions/global.json
+          # ADR-0034: the newest patch of the band carries the newest servicing runtime.
+          dotnet-version: 10.0.4xx
+
+      - name: Check the SDK band and list the runtimes
+        run: |
+          dotnet --version | grep -q '^10\.0\.4'
+          dotnet --version
+          dotnet --list-runtimes
 
       - name: Restore packages from the lock files
         run: dotnet restore --locked-mode
