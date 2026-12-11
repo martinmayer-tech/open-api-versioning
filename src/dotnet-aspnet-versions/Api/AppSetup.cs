@@ -2,6 +2,7 @@ using Api.Users;
 using Api.Versions;
 using Asp.Versioning;
 using Asp.Versioning.Conventions;
+using Microsoft.AspNetCore.HostFiltering;
 
 namespace Api;
 
@@ -13,10 +14,17 @@ public static class AppSetup
     {
         var builder = WebApplication.CreateBuilder(args);
         builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
+
+        // Index 0 makes the filter outermost, ahead of the default host filter.
+        builder.Services.Insert(0, ServiceDescriptor.Singleton<IStartupFilter, SecurityHeadersStartupFilter>());
+        builder.Services.PostConfigure<HostFilteringOptions>(options =>
+        {
+            options.AllowedHosts = LoopbackUrls.AllowedHosts;
+            options.AllowEmptyHosts = false;
+        });
         AddServices(builder.Services);
 
         var app = builder.Build();
-        app.UseMiddleware<SecurityHeaders>();
         app.UseMiddleware<RetirementHeaders>();
         app.MapControllers();
         return app;

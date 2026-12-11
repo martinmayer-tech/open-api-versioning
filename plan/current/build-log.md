@@ -91,3 +91,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-11T03:23:36Z)
 - Done: U1 (code, inline, none, 2026-12-11T03:23:36Z)
 - Tests run: REQ-001: Api.Tests/HardeningTests.cs, the full dotnet test run (65 passed) (2026-12-11T03:23:36Z)
+- RED: U2 (2026-12-11T03:23:59Z)
+- GREEN: U2 (2026-12-11T03:24:58Z)
+- Done: U2 (code, inline, none, 2026-12-11T03:24:58Z)
+- Tests run: REQ-002: Api.Tests/LoopbackUrlsTests.cs, Api.Tests/System/StartCheckTests.cs, the full dotnet test run (84 passed) (2026-12-11T03:24:58Z)
