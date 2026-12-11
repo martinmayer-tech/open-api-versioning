@@ -94,3 +94,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-11T03:11:58Z)
 - Done: U2 (code, inline, none, 2026-12-11T03:11:58Z)
 - Tests run: REQ-002: tests/Unit/LoopbackHostTest.php, tests/System/ServeCommandTest.php, the full PHPUnit suite (2026-12-11T03:11:58Z)
+- RED: U3 (2026-12-11T03:12:06Z)
+- GREEN: U3 (2026-12-11T03:12:16Z)
+- Done: U3 (code, inline, none, 2026-12-11T03:12:16Z)
+- Tests run: REQ-003: tests/Unit/WorkflowTest.php (2026-12-11T03:12:16Z)
