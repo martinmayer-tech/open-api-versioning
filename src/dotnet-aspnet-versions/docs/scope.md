@@ -7,6 +7,7 @@
 - One `IUserService` interface that the container resolves to an in-memory seed.
 - A CI job that checks formatting, scans for vulnerable packages, and runs the tests with a coverage gate.
 - `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
+- `nosniff`, a 64-byte cap on the echoed id, a local `Host` filter, and a loopback-only start (ADR-0034).
 
 ## Out of scope
 

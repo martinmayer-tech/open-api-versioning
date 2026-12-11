@@ -2,7 +2,7 @@
 id: "dotnet-aspnet-versions"
 name: "ASP.NET Core Versions Prototype"
 feature: "0000005-dotnet-aspnet-versions"
-version: "0.6.0"
+version: "0.7.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
@@ -61,6 +61,7 @@ scope:
   inScope:
     - "Two read endpoints, namespace-convention versioning, and one container-registered service interface"
     - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
+    - "nosniff, no Server header, a 64-byte id echo, a local Host filter, and a loopback-only start (ADR-0034)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, header or media-type versioning, OpenAPI UI, Swagger"
   deferred: []
@@ -89,7 +90,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-10T13:42:00Z"
-  updatedAt: "2026-12-10T13:42:00Z"
+  updatedAt: "2026-12-11T03:25:47Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

@@ -17,4 +17,4 @@ None. The component calls no other component and no component calls it.
 
 ## Notes
 
-Both projects target `net10.0`, the long-term .NET release. See ADR-0014 and `ravintio-overrides/library-standards/csharp/quirks.md`. `global.json` pins the 10.0 SDK line. Lock files pin every package, and CI restores in locked mode. `dotnet list package --vulnerable --include-transitive` runs in CI.
+Both projects target `net10.0`, the long-term .NET release. See ADR-0014 and `ravintio-overrides/library-standards/csharp/quirks.md`. `global.json` pins the 10.0 SDK line. Lock files pin every package, and CI restores in locked mode. `dotnet list package --vulnerable --include-transitive` runs in CI. CI installs the newest patch of SDK band `10.0.4xx` and lists the runtimes (ADR-0034).
