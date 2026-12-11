@@ -9,8 +9,8 @@ The full contract is in `openapi-spec.yaml` in this folder. The app serves no ge
 | GET | `/api/v1/users/{id}` | 200 with `id` and `name` |
 | GET | `/api/v2/users/{id}` | 200 with `id`, `givenName` and `familyName` |
 
-The `id` path parameter is an integer of one to 18 digits. Any other value returns 400 with the error body below. A trailing newline counts as another value.
-The message quotes at most the first 64 bytes of the id, followed by `...` when it is longer (ADR-0033).
+The `id` path parameter is an integer of one to 18 digits. Any other value returns 400 with the error body below. An id with a trailing newline also returns 400.
+The message quotes at most the first 64 bytes of the id. It adds `...` when the id is longer (ADR-0033).
 
 ## Error body
 
@@ -32,7 +32,7 @@ A method other than GET on a user path returns 405.
 
 ## Security headers
 
-Every response carries `X-Content-Type-Options: nosniff` and no `X-Powered-By`, the router 404 and the malformed-URL 400 included (ADR-0029, ADR-0033).
+Every response carries `X-Content-Type-Options: nosniff` and no `X-Powered-By` (ADR-0029, ADR-0033). That includes the router 404 and the malformed-URL 400.
 
 ## Retirement headers
 

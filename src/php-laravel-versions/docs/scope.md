@@ -7,7 +7,7 @@
 - One `UserService` interface that the container binds to an in-memory seed.
 - A CI job that runs the component tests.
 - `Deprecation` and `Sunset` headers on every v1 response (ADR-0021).
-- `nosniff`, a 64-byte id echo, and a `serve` command that binds only loopback (ADR-0033).
+- `nosniff`, a 64-byte cap on the echoed id, and a `serve` command that binds only loopback (ADR-0033).
 
 ## Out of scope
 

@@ -10,7 +10,7 @@
 - A `SecurityHeaders` middleware runs first. Every response carries `X-Content-Type-Options: nosniff` and no `X-Powered-By`.
 - The `INVALID_ID` message quotes at most 64 bytes of the rejected id, cut on a character boundary, then `...`.
 - The id pattern ends in `\z`, so a trailing newline gets a 400.
-- The workflow runs on `ubuntu-26.04` with PHP 8.3 and Composer 2.11.4 and checks both. A run on `main` is never cancelled.
+- The workflow runs on `ubuntu-26.04` with PHP 8.3 and Composer 2.11.4 and checks both. CI never cancels a run on `main`.
 - ADR-0033 records the outcome of each finding. The component version is 0.6.0.
 
 ## Why
