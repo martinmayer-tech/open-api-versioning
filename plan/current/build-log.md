@@ -94,3 +94,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-11T03:49:17Z)
 - Done: U2 (code, inline, none, 2026-12-11T03:49:17Z)
 - Tests run: REQ-002: tests/local_only.rs and the component's full cargo test (2026-12-11T03:49:17Z)
+- RED: U3 (2026-12-11T03:49:34Z)
+- GREEN: U3 (2026-12-11T03:49:58Z)
+- Done: U3 (code, inline, none, 2026-12-11T03:49:58Z)
+- Tests run: REQ-003: tests/discovery_safety.rs, tests/workflow.rs, and the component's full cargo test (2026-12-11T03:49:58Z)
