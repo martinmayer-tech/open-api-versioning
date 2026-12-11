@@ -98,3 +98,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-11T03:49:58Z)
 - Done: U3 (code, inline, none, 2026-12-11T03:49:58Z)
 - Tests run: REQ-003: tests/discovery_safety.rs, tests/workflow.rs, and the component's full cargo test (2026-12-11T03:49:58Z)
+- RED: U4 (2026-12-11T03:50:30Z)
+- GREEN: U4 (2026-12-11T03:50:42Z)
+- Done: U4 (content, inline, none, 2026-12-11T03:50:42Z)
+- Baseline: full suite green in a clean clone before P2, 478 passed, 0 failed (2026-12-11T03:50:42Z)
