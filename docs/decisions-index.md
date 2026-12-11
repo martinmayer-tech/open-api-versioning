@@ -39,6 +39,7 @@
 | [ADR-0033](adr/0033-laravel-security-findings.md) | Laravel security findings | accepted |
 | [ADR-0034](adr/0034-aspnet-security-findings.md) | ASP.NET security findings | accepted |
 | [ADR-0035](adr/0035-spring-security-findings.md) | Spring security findings | accepted |
+| [ADR-0036](adr/0036-axum-security-findings.md) | axum security findings | accepted |
 
 ## Status key
 

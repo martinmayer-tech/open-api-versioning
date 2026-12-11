@@ -33,8 +33,8 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 17 | 0000026-go-security | Go security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000019) | shipped | [#20](https://github.com/martinmayer-tech/open-api-versioning/pull/20) |
 | 18 | 0000027-php-laravel-security | PHP Laravel security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000020) | shipped | [#21](https://github.com/martinmayer-tech/open-api-versioning/pull/21) |
 | 19 | 0000028-dotnet-aspnet-security | ASP.NET Core security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000021) | shipped | [#22](https://github.com/martinmayer-tech/open-api-versioning/pull/22) |
-| 20 | 0000029-java-spring-security | Java Spring Boot security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000022) | active | - |
-| 21 | 0000030-rust-axum-security | Rust axum security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000023) | planned | - |
+| 20 | 0000029-java-spring-security | Java Spring Boot security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000022) | shipped | [#23](https://github.com/martinmayer-tech/open-api-versioning/pull/23) |
+| 21 | 0000030-rust-axum-security | Rust axum security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000023) | active | - |
 
 ## Change log
 
@@ -83,3 +83,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-11T03:19:54Z: 0000028-dotnet-aspnet-security set to active (first planned row).
 - 2026-12-11T03:30:04Z: 0000028-dotnet-aspnet-security set to shipped (PR 22 squashed into main).
 - 2026-12-11T03:30:04Z: 0000029-java-spring-security set to active (first planned row).
+- 2026-12-11T03:44:39Z: 0000029-java-spring-security set to shipped (PR 23 squashed into main).
+- 2026-12-11T03:44:41Z: 0000030-rust-axum-security set to active (first planned row).

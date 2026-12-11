@@ -52,6 +52,21 @@ pub fn parse_user_id(raw: &str) -> Option<u32> {
     if digits_only { raw.parse().ok() } else { None }
 }
 
+/// The most UTF-8 bytes of a rejected id that an `INVALID_ID` message quotes (ADR-0036).
+pub const ECHO_CAP: usize = 64;
+
+/// The id cut to whole characters within `ECHO_CAP` bytes, then `...` when cut.
+fn echo(raw: &str) -> String {
+    if raw.len() <= ECHO_CAP {
+        return raw.to_owned();
+    }
+    let mut end = ECHO_CAP;
+    while !raw.is_char_boundary(end) {
+        end -= 1;
+    }
+    format!("{}...", &raw[..end])
+}
+
 /// The shared error body: `{"error": {"code": ..., "message": ...}}`.
 #[derive(Debug, Serialize)]
 pub struct ErrorBody {
@@ -69,8 +84,12 @@ impl ErrorBody {
         Self::new("USER_NOT_FOUND", format!("No user has id {id}."))
     }
 
+    /// The 400 body for an id that is not an integer. It quotes at most `ECHO_CAP` bytes of the id.
     pub fn invalid_id(raw: &str) -> Self {
-        Self::new("INVALID_ID", format!("The id \"{raw}\" is not an integer."))
+        Self::new(
+            "INVALID_ID",
+            format!("The id \"{}\" is not an integer.", echo(raw)),
+        )
     }
 
     pub fn unreadable_id() -> Self {

@@ -1,15 +1,20 @@
 //! The app: the version trait, the shared state, and the router that nests every version.
 
-use std::{io, sync::Arc};
+use std::{io, net::SocketAddr, sync::Arc, time::Duration};
 
 use axum::{
     Router,
     extract::Request,
-    http::{HeaderValue, StatusCode},
+    http::{HeaderValue, StatusCode, header::HOST},
     middleware::{self, Next},
-    response::Response,
+    response::{IntoResponse, Response},
 };
-use tokio::net::TcpListener;
+use hyper::server::conn::http1;
+use hyper_util::{
+    rt::{TokioIo, TokioTimer},
+    service::TowerToHyperService,
+};
+use tokio::{net::TcpListener, sync::Semaphore};
 
 use crate::{Retirement, users::UserService};
 
@@ -35,12 +40,25 @@ pub trait ApiVersion {
     fn routes() -> Router<AppState>;
 }
 
-/// Builds the app from every version that `build.rs` found.
+/// Builds the app from every version that `build.rs` found. Every response carries `nosniff`.
 pub fn app(state: AppState) -> Router {
-    with_retirements(
+    with_nosniff(with_retirements(
         build_app(state, crate::versions::all()),
         crate::versions::retirements(),
-    )
+    ))
+}
+
+/// Sets `X-Content-Type-Options: nosniff` on every response of `router` (ADR-0036).
+pub fn with_nosniff(router: Router) -> Router {
+    router.layer(middleware::map_response(
+        |mut response: Response| async move {
+            response.headers_mut().insert(
+                "x-content-type-options",
+                HeaderValue::from_static("nosniff"),
+            );
+            response
+        },
+    ))
 }
 
 /// Adds `Deprecation` and `Sunset` to every response under `/api/vN/` for each retiring N.
@@ -95,8 +113,99 @@ pub fn listen_addr(from_env: Option<String>) -> String {
     from_env.unwrap_or_else(|| DEFAULT_ADDR.into())
 }
 
+/// Parses `ADDR` as an IP address and port, with `localhost:N` read as `127.0.0.1:N`.
+/// Refuses a host name, a missing port, and any address that is not loopback (ADR-0036).
+pub fn check_addr(addr: &str) -> Result<SocketAddr, String> {
+    let literal = match addr.strip_prefix("localhost:") {
+        Some(port) => format!("127.0.0.1:{port}"),
+        None => addr.to_owned(),
+    };
+    let socket: SocketAddr = literal
+        .parse()
+        .map_err(|_| format!("ADDR {addr} is not an IP address and port"))?;
+    if socket.ip().is_loopback() {
+        Ok(socket)
+    } else {
+        Err(format!("ADDR {addr} is not a loopback address"))
+    }
+}
+
+/// Whether a `Host` value names `localhost`, `127.0.0.1`, or `[::1]`, with an optional port.
+pub fn is_local_host(value: &str) -> bool {
+    let value = value.to_ascii_lowercase();
+    let (host, port) = match value.rfind(':') {
+        Some(at) if !value[at..].contains(']') => (&value[..at], Some(&value[at + 1..])),
+        _ => (value.as_str(), None),
+    };
+    let port_ok =
+        port.is_none_or(|p| (1..=5).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit()));
+    port_ok && matches!(host, "localhost" | "127.0.0.1" | "[::1]")
+}
+
+/// Answers 400 with no body unless the request holds one local `Host` header, and any
+/// absolute-form target names a local host too. That stops a DNS rebinding page (ADR-0036).
+pub fn local_only(router: Router) -> Router {
+    router.layer(middleware::from_fn(
+        |request: Request, next: Next| async move {
+            let mut hosts = request.headers().get_all(HOST).iter();
+            let header_ok = match (hosts.next(), hosts.next()) {
+                (Some(host), None) => host.to_str().is_ok_and(is_local_host),
+                _ => false,
+            };
+            let target_ok = request
+                .uri()
+                .authority()
+                .is_none_or(|authority| is_local_host(authority.as_str()));
+            if header_ok && target_ok {
+                next.run(request).await
+            } else {
+                StatusCode::BAD_REQUEST.into_response()
+            }
+        },
+    ))
+}
+
+/// The time a connection has to send its whole header block (ADR-0036).
+pub const HEADER_READ_TIMEOUT: Duration = Duration::from_secs(10);
+
+/// The most connections `serve` holds open at once (ADR-0036).
+pub const MAX_CONNECTIONS: usize = 256;
+
 /// Serves the app on `listener` until the process stops.
 pub async fn serve(listener: TcpListener, state: AppState) -> io::Result<()> {
+    serve_with(listener, state, HEADER_READ_TIMEOUT).await
+}
+
+/// Serves the app with the host layer, a header read timeout, and a connection cap.
+pub async fn serve_with(
+    listener: TcpListener,
+    state: AppState,
+    header_read_timeout: Duration,
+) -> io::Result<()> {
     eprintln!("rust-axum-versions listening on {}", listener.local_addr()?);
-    axum::serve(listener, app(state)).await
+    let router = with_nosniff(local_only(app(state)));
+    let permits = Arc::new(Semaphore::new(MAX_CONNECTIONS));
+    loop {
+        let permit = Arc::clone(&permits)
+            .acquire_owned()
+            .await
+            .expect("the semaphore stays open");
+        let stream = match listener.accept().await {
+            Ok((stream, _)) => stream,
+            Err(error) => {
+                eprintln!("accept failed: {error}");
+                tokio::time::sleep(Duration::from_millis(50)).await;
+                continue;
+            }
+        };
+        let service = TowerToHyperService::new(router.clone());
+        tokio::spawn(async move {
+            let _ = http1::Builder::new()
+                .timer(TokioTimer::new())
+                .header_read_timeout(header_read_timeout)
+                .serve_connection(TokioIo::new(stream), service)
+                .await;
+            drop(permit);
+        });
+    }
 }

@@ -37,7 +37,7 @@ An invalid id returns 400 on both versions with this body:
 {"error":{"code":"INVALID_ID","message":"The id \"abc\" is not an integer."}}
 ```
 
-`serde_json` writes each quote in the message as `\"`.
+`serde_json` writes each quote in the message as `\"`. The message quotes at most the first 64 bytes of the id. It adds `...` when the id is longer (ADR-0036).
 
 An unknown version such as `/api/v9/users/1` returns 404 with an empty body. The router fallback in `build_app` answers every unmatched path this way.
 
@@ -51,6 +51,11 @@ Version 1 is retiring. Every response under `/api/v1/` carries two headers, erro
 | `Sunset` | `Wed, 30 Jun 2027 23:59:59 GMT` | v1 may stop responding after this time (RFC 8594). The app does not enforce the sunset and keeps serving v1 |
 
 The `with_retirements` middleware wraps the whole router and adds the headers after the router answers. The 405 response and the 404 for an unmapped v1 path such as `/api/v1/nothing` carry them too. Version 2 and unknown versions carry neither header. ADR-0021 sets the values for every prototype.
+
+## Security headers and hosts
+
+Every response carries `X-Content-Type-Options: nosniff` (ADR-0029, ADR-0036).
+The server accepts one `Host` header naming `localhost`, `127.0.0.1`, or `[::1]` with any port. A request with any other `Host`, no `Host`, two `Host` headers, or a foreign absolute-form target gets a 400 with no body.
 
 ## Version aliases
 
