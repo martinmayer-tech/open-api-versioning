@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\AddRetirementHeaders;
+use App\Console\ServeCommand;
 use App\Http\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,5 +13,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(AddRetirementHeaders::class);
         $middleware->append(SecurityHeaders::class);
     })
+    // The app serve command replaces the framework one and refuses a host that is not loopback (ADR-0033).
+    ->withCommands([ServeCommand::class])
     ->withExceptions()
     ->create();
