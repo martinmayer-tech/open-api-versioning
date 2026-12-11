@@ -107,3 +107,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-001: tests/Feature/HardeningTest.php, the full PHPUnit suite (59 passed) (2026-12-11T03:14:09Z)
 - Tests run: full suite: 412 passed, 0 failed, clean clone at ecb35f8 (2026-12-11T03:16:08Z)
 - Complete: P2 (2026-12-11T03:16:08Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-11T03:16:08Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
