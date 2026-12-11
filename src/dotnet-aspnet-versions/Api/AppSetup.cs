@@ -12,9 +12,11 @@ public static class AppSetup
     public static WebApplication Build(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+        builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
         AddServices(builder.Services);
 
         var app = builder.Build();
+        app.UseMiddleware<SecurityHeaders>();
         app.UseMiddleware<RetirementHeaders>();
         app.MapControllers();
         return app;

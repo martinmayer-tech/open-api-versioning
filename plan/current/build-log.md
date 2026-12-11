@@ -72,3 +72,22 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Dependency check: no new package. The lock files stay unchanged (2026-12-11T03:22:45Z)
 - Consistency check: clean (2026-12-11T03:22:45Z)
 - Complete: P1 (2026-12-11T03:22:45Z)
+
+### P2: Implement
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-11T03:22:46Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
+- RED: U1 (2026-12-11T03:23:00Z)
+- GREEN: U1 (2026-12-11T03:23:36Z)
+- Done: U1 (code, inline, none, 2026-12-11T03:23:36Z)
+- Tests run: REQ-001: Api.Tests/HardeningTests.cs, the full dotnet test run (65 passed) (2026-12-11T03:23:36Z)
