@@ -62,7 +62,7 @@ cargo run
 
 Run the command from the component folder. The app binds `127.0.0.1:8080`. To bind another address, set `ADDR`, as in `ADDR=127.0.0.1:9000 cargo run`. To read a user, call `http://127.0.0.1:8080/api/v1/users/1`.
 
-The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It also answers 400 to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]`. It closes a connection that takes over 10 seconds to send its headers, and it holds at most 256 connections (ADR-0036).
+The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It also answers 400 to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]`. It closes a connection that takes over 10 seconds to send its headers. It holds at most 256 connections (ADR-0036).
 
 ## Test
 

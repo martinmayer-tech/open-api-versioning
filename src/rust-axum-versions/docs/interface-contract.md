@@ -55,7 +55,7 @@ The `with_retirements` middleware wraps the whole router and adds the headers af
 ## Security headers and hosts
 
 Every response carries `X-Content-Type-Options: nosniff` (ADR-0029, ADR-0036).
-The server accepts one `Host` header naming `localhost`, `127.0.0.1`, or `[::1]` with any port. Any other `Host`, none, two, or a foreign absolute-form target gets a 400 with no body.
+The server accepts one `Host` header naming `localhost`, `127.0.0.1`, or `[::1]` with any port. A request with any other `Host`, no `Host`, two `Host` headers, or a foreign absolute-form target gets a 400 with no body.
 
 ## Version aliases
 
