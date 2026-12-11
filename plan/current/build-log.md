@@ -59,9 +59,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-11T03:21:37Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-11T03:22:45Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `68` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
 | Agents spawned | `0` |
@@ -69,3 +69,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Baseline: clean clone at the run start (62ad1c2), 412 passed across seven components, 0 failed (2026-12-11T03:22:14Z)
+- Dependency check: no new package. The lock files stay unchanged (2026-12-11T03:22:45Z)
+- Consistency check: clean (2026-12-11T03:22:45Z)
+- Complete: P1 (2026-12-11T03:22:45Z)
