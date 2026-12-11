@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Users API (Spring Boot versions prototype)
-  version: 0.7.0
+  version: 0.8.0
   description: Two major versions of one users contract, served side by side.
 paths:
   /api/v1/users/{id}:

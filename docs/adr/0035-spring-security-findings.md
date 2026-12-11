@@ -1,7 +1,7 @@
 ---
 title: "ADR 0035: Spring security findings fixed by a loopback check, a host filter, nosniff, an echo cap, and Tomcat 11.0.30"
 summary: "The Spring prototype refuses a non-loopback server address and a foreign Host. It sends nosniff, caps the echoed id, patches Tomcat, and pins and schedules CI."
-status: "proposed"
+status: "accepted"
 component: "java-spring-versions"
 version: "0.20.0"
 ---
