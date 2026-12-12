@@ -35,3 +35,18 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+
+- Adoption mode: standard-iterative (signal: 21 archived runs and seven prototypes in `src/`) (2026-12-12T01:39:12Z)
+- Version: 0.22.0 (minor bump from 0.21.0) (2026-12-12T01:39:12Z)
+- Backlog pickup: no open entries. (2026-12-12T01:39:12Z)
+- Baseline: started 2026-12-12T01:37Z in a clean clone, output in the session scratchpad. (2026-12-12T01:39:12Z)
+- P0 exchange (problem): Q: what does the run deliver? / A: a ranked comparison in `docs/` and a download [source: north star] (2026-12-12T01:39:12Z)
+- P0 exchange (evidence): Q: how does the ranking rest on evidence? / A: a Node.js tool measures each prototype. `--check` fails on drift [source: good practice] (2026-12-12T01:39:12Z)
+- P0 exchange (quality bar): Q: which tests prove a tool with no API? / A: unit tests per measure. System tests run the CLI on the repo [source: north star] (2026-12-12T01:39:12Z)
+- P0 exchange (ranking method): Q: weights or rank sums? / A: rank sums with no weights [source: good practice] (2026-12-12T01:39:12Z)
+- P0 exchange (scope): Q: do the prototypes change? / A: no. The tool only reads them [source: north star] (2026-12-12T01:39:12Z)
+- Scope Lock (happy path): the maintainer runs the CLI and gets the metrics table and the ranking that the document holds [source: agent] (2026-12-12T01:39:12Z)
+- Scope Lock (first-run path): a fresh clone needs only Node.js 22, with no install step [source: agent] (2026-12-12T01:39:12Z)
+- Scope Lock (error path): a missing cited file or a stale document makes the CLI name the fault and exit 1 [source: agent] (2026-12-12T01:39:12Z)
+- Scope Lock (cross-session continuity): the tool keeps no state, so an interruption leaves nothing to recover [source: agent] (2026-12-12T01:39:12Z)
+- Scope Lock complete. All four scenario paths captured. (2026-12-12T01:39:12Z)
