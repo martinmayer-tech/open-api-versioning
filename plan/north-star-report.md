@@ -4,13 +4,13 @@ summary: "What the agent built towards the north star, and what remains open."
 ---
 # North Star Report
 
-**Achieved:** 2026-12-11T03:57:07Z
-**Earlier achieved:** 2026-12-10T18:10:21Z, before the backlog extension, and 2026-12-10T20:20:24Z, before the security extension
+**Achieved:** 2026-12-12T02:09:20Z
+**Earlier achieved:** 2026-12-10T18:10:21Z, before the backlog extension, 2026-12-10T20:20:24Z, before the security extension, and 2026-12-11T03:57:07Z, before the comparison extension
 **North star:** `plan/north-star.md`
 
 ## Summary
 
-The repo holds seven prototypes in seven languages. Each one serves `/api/v1/users/{id}` and `/api/v2/users/{id}` side by side from one codebase. Each version lives in its own files and joins the app by convention, and one shared service reaches every version by injection. Unit and API system tests prove each prototype in CI. Every prototype now marks v1 as retiring with `Deprecation` and `Sunset` headers on each v1 response, which resolves backlog 0000008. Rows 15 to 21 close the security backlog under the ADR-0029 baseline. Each prototype now sends `nosniff`, caps the echoed id or rejects it, and pins its CI toolchain. Each binds loopback only. NestJS fixes `127.0.0.1` in code, and the others refuse any other address. 492 tests pass across the seven prototypes.
+The repo holds seven prototypes in seven languages. Each one serves `/api/v1/users/{id}` and `/api/v2/users/{id}` side by side from one codebase. Each version lives in its own files and joins the app by convention, and one shared service reaches every version by injection. Unit and API system tests prove each prototype in CI. Every prototype now marks v1 as retiring with `Deprecation` and `Sunset` headers on each v1 response, which resolves backlog 0000008. Rows 15 to 21 close the security backlog under the ADR-0029 baseline. Each prototype now sends `nosniff`, caps the echoed id or rejects it, and pins its CI toolchain. Each binds loopback only. NestJS fixes `127.0.0.1` in code, and the others refuse any other address. 492 tests pass across the seven prototypes. Row 22 ranks the seven by six measures taken from the code, and CI keeps the ranking current. FastAPI ranks first with a rank sum of 10, and `docs/version-separation-comparison.md` recommends its pattern.
 
 ## Shipped features
 
@@ -37,6 +37,7 @@ The repo holds seven prototypes in seven languages. Each one serves `/api/v1/use
 | 19 | 0000028-dotnet-aspnet-security | ASP.NET Core security hardening | [#22](https://github.com/martinmayer-tech/open-api-versioning/pull/22) | 0.19.0 |
 | 20 | 0000029-java-spring-security | Java Spring Boot security hardening | [#23](https://github.com/martinmayer-tech/open-api-versioning/pull/23) | 0.20.0 |
 | 21 | 0000030-rust-axum-security | Rust axum security hardening | [#24](https://github.com/martinmayer-tech/open-api-versioning/pull/24) | 0.21.0 |
+| 22 | 0000031-version-separation-comparison | Version separation comparison | [#26](https://github.com/martinmayer-tech/open-api-versioning/pull/26) | 0.22.0 |
 
 ## Decisions
 
@@ -78,6 +79,7 @@ The repo holds seven prototypes in seven languages. Each one serves `/api/v1/use
 | [ADR-0034](../docs/adr/0034-aspnet-security-findings.md) | ASP.NET security findings | agent |
 | [ADR-0035](../docs/adr/0035-spring-security-findings.md) | Spring security findings | agent |
 | [ADR-0036](../docs/adr/0036-axum-security-findings.md) | axum security findings | agent |
+| [ADR-0037](../docs/adr/0037-version-separation-measured-and-ranked.md) | Version separation measured and ranked | agent |
 
 ## Stops
 
