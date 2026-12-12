@@ -32,9 +32,9 @@ The north star asks which prototype separates versions best and is easiest to ma
 | Add-a-version steps | Edits outside the new folder plus extra commands | Cited manifest facts |
 | Missing guard rails | Three minus the guard kinds a cited test proves | Cited test files |
 
-- A prototype's rank on a criterion is its position. Ties share the lower rank. Its total is the sum of its six ranks. The lowest total wins. A tie goes to fewer add-a-version steps, then fewer central references, then name order.
+- To rank a criterion, the tool sorts the seven from lowest to highest value. A prototype's rank is its position in that order. Ties share the lower rank. Its total is the sum of its six ranks. The lowest total wins. A tie goes to fewer add-a-version steps, then fewer central references, then name order.
 - `--check` compares the generated block of `docs/version-separation-comparison.md` with fresh output and exits 1 on any difference. A CI job runs it with the tests.
-- The quality bar's API system tests apply as CLI system tests. They run the CLI on the repo and on fixture trees.
+- CLI system tests stand in for the quality bar's API system tests. They run the CLI on the repo and on fixture trees.
 
 ## Alternatives Considered
 
@@ -43,13 +43,13 @@ The north star asks which prototype separates versions best and is easiest to ma
 | Hand-written comparison only | No code | No check against drift, and no number can be traced | The north star asks for evidence |
 | Weighted score | Ranks what matters most higher | Weights invite tuning towards a chosen winner | Rank sums need no weights to defend |
 | Add a v3 to each prototype and count the diff | Measures the real change | Edits seven prototypes and needs seven toolchains | Out of scope. The cited convention tests already add a v3 in most prototypes |
-| A Python or shell tool | Python is on the runner | The pack scripts and their tests use Node.js | One script language keeps the repo simpler |
+| A Python or shell tool | Python is on the runner | The pack scripts and their tests use Node.js | One script language means one toolchain to maintain |
 
 ## Consequences
 
 **Positive:**
 - Each number in the ranking traces to a file, and CI fails when a number drifts.
-- The tool adds no supply chain risk.
+- The tool has no npm dependency, so it adds no supply chain risk.
 
 **Negative:**
 - Static measures miss costs that show only at run time, such as start-up scan time.

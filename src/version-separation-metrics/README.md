@@ -1,10 +1,10 @@
 # version-separation-metrics
 
-Measures how each of the seven prototypes separates major API versions, ranks them, and keeps `docs/version-separation-comparison.md` true (ADR-0037).
+This tool measures how each of the seven prototypes separates major API versions. It ranks them and keeps the table in `docs/version-separation-comparison.md` current (ADR-0037).
 
 ## Run
 
-Node.js 22 or later. The tool has no install step and no dependency.
+The tool needs Node.js 22 or later. It has no install step and no dependency.
 
 ```sh
 node src/version-separation-metrics/cli.mjs           # print the metrics block

@@ -1,12 +1,12 @@
 # Version Separation Comparison
 
-The FastAPI prototype separates major API versions most cleanly and is the easiest of the seven to maintain and govern. It has the lowest rank sum, 10. NestJS follows with 13 and ASP.NET Core with 14. Go comes last with 23.
+The FastAPI prototype separates major API versions most cleanly and costs the least of the seven to maintain and govern. It has the lowest rank sum, 10. NestJS follows with 13 and ASP.NET Core with 14. Go comes last with 23.
 
-`version-separation-metrics` measures each prototype from its code and from the cited facts in `src/version-separation-metrics/evidence.json` (ADR-0037). CI runs `node src/version-separation-metrics/cli.mjs --check`, so the table below fails the build when it differs from the code.
+`version-separation-metrics` measures each prototype from its code and from the cited facts in `src/version-separation-metrics/evidence.json` (ADR-0037). CI runs `node src/version-separation-metrics/cli.mjs --check`. The check fails the build when the table below differs from the code.
 
 ## Ranking
 
-Each cell shows the value, then the rank in brackets. Lower is better on every criterion. Ties share the lower rank. The rank sum adds the six ranks. A tie on the rank sum goes to fewer add-a-version steps, then fewer central references.
+Each cell shows the value, then the rank in brackets. Lower is better on every criterion. Ties share the lower rank. The rank sum adds the six ranks. If two prototypes tie on the rank sum, the one with fewer add-a-version steps places higher. Next come fewer central references, then name order.
 
 <!-- metrics:start -->
 | Place | Prototype | Central refs | Wiring lines | v2 module lines | Retirement outside v1 | Add-a-version steps | Missing guards | Rank sum |
@@ -24,59 +24,59 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 
 ### Central references
 
-Code lines outside the version folders that name a version, such as `v1`. A central reference is a line that someone must edit when a version comes or goes. Comment lines do not count.
+This criterion counts code lines outside the version folders that name a version, such as `v1`. A central reference is a line that someone must edit when a version comes or goes. Comment lines do not count.
 
-- Only Go has any: `internal/versions/all/all_gen.go` imports `v1` and `v2` by path. A generator writes the file, but the repo commits it, and a stale copy hides an added version.
+- Only Go has any: two lines in `internal/versions/all/all_gen.go` import `v1` and `v2` by path. A generator writes the file, and the repo commits it. A stale copy hides an added version.
 - The other six find their versions at start-up or build time, so no committed code lists them.
 
 ### Wiring size
 
-Code lines outside the version folders that find, register, or mount versions, or add the retirement headers. `evidence.json` cites each file and, where a file also holds other code, the exact line ranges. Less wiring means less custom code to own.
+This criterion counts code lines outside the version folders that find, register, or mount versions, or that add the retirement headers. `evidence.json` cites each file. Where a file also holds other code, it adds the exact line ranges. Less wiring means less custom code to own.
 
 - FastAPI needs 47 lines: `discover_versions` in `app/main.py` and the `Retirement` type.
-- Go needs 174 lines, as it adds a registry, a generator, and its command.
+- Go needs 174 lines. It adds a registry, a generator, and a command that runs the generator.
 - axum needs 150 lines. Rust has no run-time reflection, so a build script writes the module list.
 
 ### Version module size
 
-Code lines in the v2 folder, the version with no retirement. A smaller module means less boilerplate to copy for each added version.
+This criterion counts code lines in the v2 folder, the version with no retirement. A smaller module means less boilerplate to copy for each added version.
 
 - ASP.NET Core has the smallest module, 16 lines: one controller and one record.
 - axum has the largest, 28 lines. Each file repeats the imports, the handler, and the trait implementation.
 
 ### Retirement locality
 
-Whether the v1 folder itself declares the v1 deprecation and sunset dates. All seven do, so this criterion does not separate them. It stays in the table so that a regression shows.
+This criterion checks whether the v1 folder itself declares the v1 deprecation and sunset dates. All seven do, so this criterion does not separate them. It stays in the table so that a regression shows.
 
 ### Add-a-version steps
 
-The edits outside the added folder, plus any extra command, that a third version needs. Each step cites a file.
+This criterion counts the edits outside the added folder that a third version needs, plus any extra command. `evidence.json` cites a file for each step.
 
 - FastAPI, NestJS, and Laravel need none.
 - Go needs `go generate`, as its README states.
 - ASP.NET Core, Spring Boot, and axum each need one test edit. A convention test asserts the exact count or list of versions: `ConventionTests.cs`, `ConventionTest.java`, and `tests/convention.rs`.
-- Every prototype also needs its OpenAPI spec and its per-version tests updated. Those steps are the same for all seven, so the count leaves them out.
+- Every prototype also needs edits to its OpenAPI spec and its per-version tests. Those steps are the same for all seven, so the count leaves them out.
 
 ### Guard rails
 
-The count of three guard kinds that no cited test proves. The three kinds:
+This criterion counts the guard kinds that no cited test proves. It checks three kinds:
 
 1. An added version folder joins with no central edit.
 2. Version modules do not import each other.
-3. A badly named version fails loudly instead of passing in silence.
+3. A badly named version raises an error instead of passing in silence.
 
 axum proves all three. FastAPI and NestJS prove the first two. Go proves the first and third. ASP.NET Core, Spring Boot, and Laravel prove only the first.
 
 ## Recommendation
 
-Use the FastAPI pattern as the reference design: one package per version, found by name at start-up, with its retirement dates in the package. It needs no edit outside the added folder and the least wiring code. Close two gaps before you adopt it:
+Use the FastAPI pattern as the reference design: one package per version, found by name at start-up, with its retirement dates in the package. It needs no edit outside the added folder, and it has the least wiring code. Close two gaps before you adopt it:
 
 - `discover_versions` skips a folder such as `v2x` or a package with no `router` and gives no warning. Make it fail at start-up, as axum's build script does.
 - The isolation test looks for the text `app.api.vN`, so a relative import between versions passes it. Check the import graph instead.
 
 On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. Drop the fixed controller count from its convention test, so that an added version needs no test edit.
 
-Avoid the Go pattern where a team adds versions often. The generated import list and its extra command make it the costliest to govern.
+Avoid the Go pattern if a team adds versions often. The generated import list and its extra command make it the costliest to govern.
 
 ## Per-prototype notes
 
