@@ -1,0 +1,25 @@
+doc: docs/version-separation-comparison.md
+type: explanation
+scope: Ranks the seven prototypes by how cleanly they separate major API versions, with the evidence and one recommendation.
+out_of_scope:
+  - "History of changes belongs in plan/changelog/."
+  - "How the metrics tool works belongs in src/version-separation-metrics/docs/."
+sections:
+  - "Ranking"
+  - "Criteria"
+  - "Central references"
+  - "Wiring size"
+  - "Version module size"
+  - "Retirement locality"
+  - "Add-a-version steps"
+  - "Guard rails"
+  - "Recommendation"
+  - "Per-prototype notes"
+  - "Limits of the method"
+limits:
+  words: 1300
+  list_items: 30
+owner: ravintio-implement
+update_when:
+  - "src/version-separation-metrics/evidence.json"
+  - "src/**/component.yml"
