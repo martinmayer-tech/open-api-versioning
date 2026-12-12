@@ -150,3 +150,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 2 cycles, 4 docs changed (585968b), prose-check exit 0 (2026-12-12T02:06:46Z)
+- Docs edit pass follow-up: the Guard rails section now cites each guard test, so the R-001 claim holds (2026-12-12T02:06:46Z)
