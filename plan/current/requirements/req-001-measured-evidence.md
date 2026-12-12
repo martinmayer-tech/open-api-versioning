@@ -18,7 +18,8 @@ As a maintainer, I run one command that measures how each prototype separates ve
 ## Functional Requirements
 - `node src/version-separation-metrics/cli.mjs` reads `evidence.json` and prints a Markdown block with one metrics row per prototype.
 - The six criteria follow ADR-0037.
-- The comment filter skips lines that start with `//`, `#`, `/*`, `*`, or `--`, after leading spaces.
+- The comment filter skips lines that start with `//`, `#`, `/*`, `*`, `--`, or `"""`, after leading spaces.
+- Source files have the extensions `.cs`, `.go`, `.java`, `.php`, `.py`, `.rs`, and `.ts`. The tool skips test files and build or dependency folders.
 - A version name is `v` or `V` followed by digits, as a whole word or a path segment.
 - The CLI exits 1 and names the path when a cited path does not exist.
 

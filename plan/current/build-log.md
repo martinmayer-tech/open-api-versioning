@@ -87,3 +87,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-001: node --test src/version-separation-metrics/test/measure.test.mjs exits 1, measure.mjs missing (2026-12-12T01:47:05Z)
 - Done: REQ-001 test-writer (test, cheaper, high, 2026-12-12T01:47:05Z)
 - In progress: REQ-001 implementer (2026-12-12T01:47:05Z)
+- GREEN: REQ-001: node --test src/version-separation-metrics/test/measure.test.mjs exits 0, 33 passed, commit c53e8d6 (2026-12-12T01:48:24Z)
+- Tests run: REQ-001: src/version-separation-metrics/test/measure.test.mjs (2026-12-12T01:48:24Z)
+- Deviation: REQ-001 comment filter also skips `"""` lines, and the requirement names the source file rules (2026-12-12T01:48:24Z)
+- Done: REQ-001 implementer (code, primary, high, 2026-12-12T01:48:24Z)
+- In progress: REQ-001 refactor (2026-12-12T01:48:24Z)
