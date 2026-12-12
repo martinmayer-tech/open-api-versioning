@@ -100,10 +100,9 @@ function validateCitedPathsExist(entry, repoPath) {
 
 /** Code lines in one wiring file, limited to its cited 1-based inclusive ranges when given. */
 function wiringCodeLines(file, ranges) {
-  const rows = readText(file).split('\n');
-  const isCited = (lineNumber) => ranges.some(([from, to]) => lineNumber >= from && lineNumber <= to);
-  const cited = ranges ? rows.filter((_, index) => isCited(index + 1)) : rows;
-  return codeLines(cited.join('\n'));
+  const isCited = (lineNumber) =>
+    !ranges || ranges.some(([from, to]) => lineNumber >= from && lineNumber <= to);
+  return readText(file).split('\n').filter((row, index) => isCited(index + 1) && isCodeLine(row)).length;
 }
 
 /**
