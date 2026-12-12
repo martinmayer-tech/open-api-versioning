@@ -1,7 +1,7 @@
 ---
 title: "ADR 0037: version separation measured by a zero-dependency Node.js tool and ranked by rank sums"
 summary: "A Node.js tool measures how each prototype separates versions, ranks the seven by summed criterion ranks, and fails CI when the comparison document drifts."
-status: "proposed"
+status: "accepted"
 component: "version-separation-metrics"
 version: "0.22.0"
 ---
