@@ -31,17 +31,40 @@ export function competitionRanks(values) {
  * @returns {object[]} new rows with `ranks` per criterion and `total` (the rank sum), best first
  */
 export function rankPrototypes(rows) {
-  const ranksBy = Object.fromEntries(CRITERIA.map(
+  const ranksByCriterion = Object.fromEntries(CRITERIA.map(
     (criterion) => [criterion, competitionRanks(rows.map((row) => row[criterion]))]));
   const ranked = rows.map((row, index) => {
-    const ranks = Object.fromEntries(CRITERIA.map((criterion) => [criterion, ranksBy[criterion][index]]));
+    const ranks = Object.fromEntries(CRITERIA.map((criterion) => [criterion, ranksByCriterion[criterion][index]]));
     const total = CRITERIA.reduce((sum, criterion) => sum + ranks[criterion], 0);
     return { ...row, ranks, total };
   });
-  return ranked.sort((a, b) => a.total - b.total
+  return ranked.sort(compareRanked);
+}
+
+/**
+ * Orders two ranked rows: lower rank sum first, then fewer add-a-version steps,
+ * then fewer central references, then prototype id in code-unit order.
+ * @param {object} a a ranked row
+ * @param {object} b a ranked row
+ * @returns {number} negative when a comes first, positive when b comes first
+ */
+function compareRanked(a, b) {
+  return a.total - b.total
     || a.addVersionSteps - b.addVersionSteps
     || a.centralRefs - b.centralRefs
-    || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    || compareIds(a.id, b.id);
+}
+
+/**
+ * Compares two prototype ids in code-unit order.
+ * @param {string} a an id
+ * @param {string} b an id
+ * @returns {number} -1, 0, or 1
+ */
+function compareIds(a, b) {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
 }
 
 /**
@@ -53,9 +76,9 @@ export function renderBlock(ranked) {
   const lines = [
     `| ${HEADINGS.join(' | ')} |`,
     `|${HEADINGS.map(() => '---').join('|')}|`,
-    ...ranked.map((item, index) => {
-      const cells = CRITERIA.map((criterion) => `${item[criterion]} (${item.ranks[criterion]})`);
-      return `| ${index + 1} | \`${item.id}\` | ${cells.join(' | ')} | ${item.total} |`;
+    ...ranked.map((prototype, index) => {
+      const cells = CRITERIA.map((criterion) => `${prototype[criterion]} (${prototype.ranks[criterion]})`);
+      return `| ${index + 1} | \`${prototype.id}\` | ${cells.join(' | ')} | ${prototype.total} |`;
     }),
   ];
   return `${lines.join('\n')}\n`;
