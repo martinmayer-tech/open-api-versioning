@@ -1,6 +1,6 @@
 ---
 title: "North Star"
-status: "achieved"
+status: "active"
 speed: "standard"
 ---
 # North Star
@@ -14,6 +14,8 @@ Create a series of rapid prototypes in various programming languages. Each one d
 Extension (2026-12-10): resolve every open backlog item. Backlog 0000008 asks each prototype to mark a retiring version with `Deprecation` and `Sunset` response headers.
 
 Extension (2026-12-10, second): resolve the security backlog. The human asked: "Goal the security backlog". Backlog entries 0000017 to 0000023 hold the open findings from each prototype's security review.
+
+Extension (2026-12-12, third): compare the seven prototypes. Advise which one separates versions best and most cleanly, and so is easiest to maintain and govern. Base the ranking on evidence from the code, the tests, and the ADRs. Deliver the comparison as a document in the repo and as a downloadable report.
 
 ## Limits
 
