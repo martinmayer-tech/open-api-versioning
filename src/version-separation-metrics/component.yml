@@ -24,7 +24,7 @@ exceptions:
 
 stack:
   language: "javascript (es modules)"
-  runtime: "node 22"
+  runtime: "node 22 or later"
   framework: "none"
   frontend: "none"
   styling: "none"
@@ -69,9 +69,9 @@ risk:
 
 quality:
   testCoverage:
-    unit: 90
-    integration: 90
-    e2e: 90
+    unit: 100
+    integration: 100
+    e2e: 100
   techDebt: []
   quirks:
     - "The comment filter works per line"
@@ -83,9 +83,9 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-12T01:41:07Z"
-  updatedAt: "2026-12-12T01:41:07Z"
+  updatedAt: "2026-12-12T02:00:39Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
-  skill: "ravintio-plan"
+  skill: "ravintio-implement"
   tool: "claude-code"
   model: "primary tier"
