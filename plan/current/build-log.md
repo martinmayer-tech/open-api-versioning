@@ -178,6 +178,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Self-corrections: 1 (REQ-001 rework for attribute lines) (2026-12-12T02:07:15Z)
 - Complete: P4 (2026-12-12T02:07:15Z)
+- Version: product-version.mjs derived 0.9.0 from the component maximum, below main's 0.21.0, so the run keeps the design version 0.22.0 (2026-12-12T02:07:31Z)
 
 ---
 
