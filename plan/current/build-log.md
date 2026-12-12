@@ -98,3 +98,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-001: cycle 1: wiring rows joined then split again: count cited rows in place (c07c668): suite pass (2026-12-12T01:50:21Z)
 - Rework: REQ-001 (U1): the `#` marker hid Rust and PHP `#[` attribute lines from every measure (2026-12-12T01:50:21Z)
 - In progress: REQ-001 rework test-writer and implementer (2026-12-12T01:50:21Z)
+- GREEN: REQ-001: rework, 34 passed, commit 395cba9. Rust wiring 148 to 150 and v2 module 26 to 28 (2026-12-12T01:51:10Z)
+- Tests run: REQ-001: src/version-separation-metrics/test/measure.test.mjs (2026-12-12T01:51:10Z)
+- Done: REQ-001 rework test-writer and implementer (code, primary, medium, 2026-12-12T01:51:10Z)
+- Improve: REQ-001: cycle 2: not run, the rework reset the code under review and cycle 1 already landed (2026-12-12T01:51:10Z)
+- In progress: REQ-002 test-writer (2026-12-12T01:51:10Z)
