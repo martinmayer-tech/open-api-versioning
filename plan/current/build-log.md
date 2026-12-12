@@ -103,3 +103,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-001 rework test-writer and implementer (code, primary, medium, 2026-12-12T01:51:10Z)
 - Improve: REQ-001: cycle 2: not run, the rework reset the code under review and cycle 1 already landed (2026-12-12T01:51:10Z)
 - In progress: REQ-002 test-writer (2026-12-12T01:51:10Z)
+- RED: REQ-002: node --test rank.test.mjs cli.test.mjs exits 1, rank.mjs and cli.mjs missing (2026-12-12T01:53:12Z)
+- Done: REQ-002 test-writer (test, cheaper, high, 2026-12-12T01:53:12Z)
+- In progress: REQ-002 implementer (2026-12-12T01:53:12Z)
