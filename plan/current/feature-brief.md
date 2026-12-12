@@ -17,7 +17,7 @@ Tell a team which of the seven prototypes separates major API versions best, and
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
 | Measured evidence | As a maintainer, I run one command that measures how each prototype separates versions, so that the ranking rests on numbers from the code | must-have | 1 |
-| Ranked comparison | As an architect, I read a ranked comparison with one recommendation, so that I can pick the approach that is easiest to maintain and govern | must-have | 1 |
+| Ranked comparison | As an architect, I read a ranked comparison, so that I can pick the approach that is easiest to maintain and govern | must-have | 1 |
 | Drift guard | As a maintainer, I get a CI job that fails when the comparison no longer matches the code, so that the document stays true | must-have | 1 |
 
 ## Waves
