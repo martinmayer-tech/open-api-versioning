@@ -13,7 +13,19 @@ const SKIPPED_FOLDERS = new Set([
 ]);
 const GUARD_KINDS = ['newVersion', 'isolation', 'badName'];
 
-/** True when the line starts with a comment marker after leading spaces. */
+function readText(file) {
+  return fs.readFileSync(file, 'utf8');
+}
+
+function sumOver(items, count) {
+  return items.reduce((sum, item) => sum + count(item), 0);
+}
+
+/**
+ * True when the line starts with a comment marker after leading spaces.
+ * @param {string} line
+ * @returns {boolean}
+ */
 export function isCommentLine(line) {
   return COMMENT_START.test(line);
 }
@@ -22,12 +34,20 @@ function isCodeLine(line) {
   return line.trim() !== '' && !isCommentLine(line);
 }
 
-/** Counts the non-blank, non-comment lines in a text. */
+/**
+ * Counts the non-blank, non-comment lines in a text.
+ * @param {string} text
+ * @returns {number}
+ */
 export function codeLines(text) {
   return text.split('\n').filter(isCodeLine).length;
 }
 
-/** Counts the code lines that name a version, such as `v1`, as a whole word or path segment. */
+/**
+ * Counts the code lines that name a version, such as `v1`, as a whole word or path segment.
+ * @param {string} text
+ * @returns {number}
+ */
 export function versionRefs(text) {
   return text.split('\n').filter((line) => isCodeLine(line) && VERSION_NAME.test(line)).length;
 }
@@ -35,6 +55,8 @@ export function versionRefs(text) {
 /**
  * Lists the app code files under a folder in sorted order, without test files
  * or build and dependency folders. A file path returns itself.
+ * @param {string} root folder or file path
+ * @returns {string[]} file paths
  */
 export function sourceFiles(root) {
   if (fs.statSync(root).isFile()) return [root];
@@ -54,7 +76,7 @@ function isInside(file, folder) {
   return file === folder || file.startsWith(folder + path.sep);
 }
 
-// Every repo path that the evidence manifest entry cites.
+/** Every repo path that the evidence manifest entry cites. */
 function citedPaths(entry) {
   return [
     entry.root,
@@ -68,52 +90,58 @@ function citedPaths(entry) {
   ];
 }
 
-// Code lines in one wiring file, limited to its cited 1-based inclusive ranges when given.
+function validateCitedPathsExist(entry, repoPath) {
+  for (const cited of citedPaths(entry)) {
+    if (!fs.existsSync(repoPath(cited))) {
+      throw new Error(`cited path does not exist: ${cited}`);
+    }
+  }
+}
+
+/** Code lines in one wiring file, limited to its cited 1-based inclusive ranges when given. */
 function wiringCodeLines(file, ranges) {
-  const rows = fs.readFileSync(file, 'utf8').split('\n');
-  const cited = ranges
-    ? rows.filter((_, i) => ranges.some(([from, to]) => i + 1 >= from && i + 1 <= to))
-    : rows;
+  const rows = readText(file).split('\n');
+  const isCited = (lineNumber) => ranges.some(([from, to]) => lineNumber >= from && lineNumber <= to);
+  const cited = ranges ? rows.filter((_, index) => isCited(index + 1)) : rows;
   return codeLines(cited.join('\n'));
 }
 
 /**
- * Measures one prototype from its evidence manifest entry. Repo paths resolve
- * against repoRoot. Throws naming the path when a cited path does not exist.
+ * Measures one prototype from its evidence manifest entry.
+ * @param {object} entry one prototype entry of the evidence manifest
+ * @param {string} repoRoot folder that the entry's repo paths resolve against
+ * @returns {{id: string, centralRefs: number, wiringLines: number, versionModuleLines: number,
+ *   retirementOutside: number, addVersionSteps: number, missingGuards: number}}
+ * @throws {Error} naming the path when a cited path does not exist
  */
 export function measurePrototype(entry, repoRoot) {
-  for (const cited of citedPaths(entry)) {
-    if (!fs.existsSync(path.join(repoRoot, cited))) {
-      throw new Error(`cited path does not exist: ${cited}`);
-    }
-  }
   const repoPath = (rel) => path.join(repoRoot, rel);
-  const versionFolders = [entry.versionFolders.v1, entry.versionFolders.v2].map(repoPath);
-  const read = (file) => fs.readFileSync(file, 'utf8');
+  validateCitedPathsExist(entry, repoPath);
+  const v1Folder = repoPath(entry.versionFolders.v1);
+  const v2Folder = repoPath(entry.versionFolders.v2);
+  const isInVersionFolder = (file) => isInside(file, v1Folder) || isInside(file, v2Folder);
 
-  const centralRefs = entry.sourceRoots
+  const centralFiles = entry.sourceRoots
     .flatMap((root) => sourceFiles(repoPath(root)))
-    .filter((file) => !versionFolders.some((folder) => isInside(file, folder)))
-    .reduce((sum, file) => sum + versionRefs(read(file)), 0);
-  const wiringLines = entry.wiringFiles
-    .reduce((sum, wiring) => sum + wiringCodeLines(repoPath(wiring.path), wiring.lines), 0);
-  const versionModuleLines = sourceFiles(versionFolders[1])
-    .reduce((sum, file) => sum + codeLines(read(file)), 0);
-  const retirementOutside = isInside(repoPath(entry.retirementFile), versionFolders[0]) ? 0 : 1;
-  const missingGuards = GUARD_KINDS.filter((kind) => entry.guards[kind] === null).length;
+    .filter((file) => !isInVersionFolder(file));
 
   return {
     id: entry.id,
-    centralRefs,
-    wiringLines,
-    versionModuleLines,
-    retirementOutside,
+    centralRefs: sumOver(centralFiles, (file) => versionRefs(readText(file))),
+    wiringLines: sumOver(entry.wiringFiles,
+      (wiring) => wiringCodeLines(repoPath(wiring.path), wiring.lines)),
+    versionModuleLines: sumOver(sourceFiles(v2Folder), (file) => codeLines(readText(file))),
+    retirementOutside: isInside(repoPath(entry.retirementFile), v1Folder) ? 0 : 1,
     addVersionSteps: entry.addVersion.length,
-    missingGuards,
+    missingGuards: GUARD_KINDS.filter((kind) => entry.guards[kind] === null).length,
   };
 }
 
-/** Reads the evidence manifest and returns its prototype entries. */
+/**
+ * Reads the evidence manifest and returns its prototype entries.
+ * @param {string} file path to the evidence manifest JSON
+ * @returns {object[]} prototype entries
+ */
 export function loadEvidence(file) {
-  return JSON.parse(fs.readFileSync(file, 'utf8')).prototypes;
+  return JSON.parse(readText(file)).prototypes;
 }
