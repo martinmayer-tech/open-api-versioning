@@ -35,7 +35,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 19 | 0000028-dotnet-aspnet-security | ASP.NET Core security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000021) | shipped | [#22](https://github.com/martinmayer-tech/open-api-versioning/pull/22) |
 | 20 | 0000029-java-spring-security | Java Spring Boot security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000022) | shipped | [#23](https://github.com/martinmayer-tech/open-api-versioning/pull/23) |
 | 21 | 0000030-rust-axum-security | Rust axum security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000023) | shipped | [#24](https://github.com/martinmayer-tech/open-api-versioning/pull/24) |
-| 22 | 0000031-version-separation-comparison | Version separation comparison | A ranked, evidence-based comparison of how the seven prototypes separate versions, with a recommendation for the easiest to maintain and govern | active | |
+| 22 | 0000031-version-separation-comparison | Version separation comparison | A ranked, evidence-based comparison of how the seven prototypes separate versions, with a recommendation for the easiest to maintain and govern | shipped | [#26](https://github.com/martinmayer-tech/open-api-versioning/pull/26) |
 
 ## Change log
 
@@ -89,3 +89,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-11T03:56:37Z: 0000030-rust-axum-security set to shipped (PR 24 squashed into main).
 - 2026-12-12T01:09:39Z: added row 22, 0000031-version-separation-comparison (the human set a new goal: compare the version separation approaches).
 - 2026-12-12T01:37:04Z: 0000031-version-separation-comparison set to active (first planned row).
+- 2026-12-12T02:09:05Z: 0000031-version-separation-comparison set to shipped (PR 26 squashed into main).
