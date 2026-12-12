@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const COMMENT_START = /^\s*(\/\/|#|\/\*|\*|--|""")/;
+const COMMENT_START = /^\s*(\/\/|#(?!\[)|\/\*|\*|--|""")/;
 const VERSION_NAME = /\b[vV]\d+\b/;
 const CODE_EXTENSIONS = new Set(['.cs', '.go', '.java', '.php', '.py', '.rs', '.ts']);
 const TEST_FILE = /(^test_|[._]test\.|\.spec\.)/;

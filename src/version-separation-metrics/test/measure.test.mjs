@@ -115,6 +115,14 @@ test('req-001 AC-2: isCommentLine marks comment lines and leaves code and blank 
   }
 });
 
+test('req-001 AC-2: isCommentLine counts a #[ attribute line as code', () => {
+  assert.equal(isCommentLine('#[derive(Clone)]'), false);
+  assert.equal(isCommentLine('    #[test]'), false);
+  assert.equal(isCommentLine('#[Override]'), false);
+  assert.equal(isCommentLine('# note'), true);
+  assert.equal(codeLines('#[test]\nfn a() {}\n# c'), 2);
+});
+
 test('req-001 AC-2: codeLines skips blank and comment lines', () => {
   const text = lines(
     '// header',
