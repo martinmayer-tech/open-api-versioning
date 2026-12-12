@@ -1,0 +1,62 @@
+// Ranks the prototypes by rank sum over the six ADR-0037 criteria and renders the generated block.
+
+/** The six ADR-0037 criteria, in column order. Lower is better on each. */
+export const CRITERIA = [
+  'centralRefs',
+  'wiringLines',
+  'versionModuleLines',
+  'retirementOutside',
+  'addVersionSteps',
+  'missingGuards',
+];
+
+const HEADINGS = [
+  'Place', 'Prototype', 'Central refs', 'Wiring lines', 'v2 module lines',
+  'Retirement outside v1', 'Add-a-version steps', 'Missing guards', 'Rank sum',
+];
+
+/**
+ * Gives each value its competition rank: 1 plus the count of strictly lower values, so ties share the lower rank.
+ * @param {number[]} values one measure per prototype
+ * @returns {number[]} ranks in the same order as values
+ */
+export function competitionRanks(values) {
+  return values.map((value) => 1 + values.filter((other) => other < value).length);
+}
+
+/**
+ * Ranks each prototype on every criterion, sums the ranks, and orders by rank sum.
+ * A tie goes to fewer add-a-version steps, then fewer central references, then name order.
+ * @param {object[]} rows measure rows from measurePrototype
+ * @returns {object[]} new rows with `ranks` per criterion and `total` (the rank sum), best first
+ */
+export function rankPrototypes(rows) {
+  const ranksBy = Object.fromEntries(CRITERIA.map(
+    (criterion) => [criterion, competitionRanks(rows.map((row) => row[criterion]))]));
+  const ranked = rows.map((row, index) => {
+    const ranks = Object.fromEntries(CRITERIA.map((criterion) => [criterion, ranksBy[criterion][index]]));
+    const total = CRITERIA.reduce((sum, criterion) => sum + ranks[criterion], 0);
+    return { ...row, ranks, total };
+  });
+  return ranked.sort((a, b) => a.total - b.total
+    || a.addVersionSteps - b.addVersionSteps
+    || a.centralRefs - b.centralRefs
+    || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+/**
+ * Renders the generated block: a Markdown table with one row per ranked prototype.
+ * @param {object[]} ranked rows from rankPrototypes
+ * @returns {string} the table, ending with a newline
+ */
+export function renderBlock(ranked) {
+  const lines = [
+    `| ${HEADINGS.join(' | ')} |`,
+    `|${HEADINGS.map(() => '---').join('|')}|`,
+    ...ranked.map((item, index) => {
+      const cells = CRITERIA.map((criterion) => `${item[criterion]} (${item.ranks[criterion]})`);
+      return `| ${index + 1} | \`${item.id}\` | ${cells.join(' | ')} | ${item.total} |`;
+    }),
+  ];
+  return `${lines.join('\n')}\n`;
+}
