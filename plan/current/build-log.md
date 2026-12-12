@@ -84,3 +84,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - In progress: REQ-001 test-writer (2026-12-12T01:44:10Z)
+- RED: REQ-001: node --test src/version-separation-metrics/test/measure.test.mjs exits 1, measure.mjs missing (2026-12-12T01:47:05Z)
+- Done: REQ-001 test-writer (test, cheaper, high, 2026-12-12T01:47:05Z)
+- In progress: REQ-001 implementer (2026-12-12T01:47:05Z)

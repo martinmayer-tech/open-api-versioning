@@ -24,7 +24,7 @@ version: "0.1.0"
 | root | string | no | none | Repo path of the prototype |
 | sourceRoots | string[] | no | none | Paths under `root` that hold app code, tests excluded |
 | versionFolders | object | no | none | Keys `v1` and `v2`, each a repo path |
-| wiringFiles | string[] | no | none | Repo paths outside the version folders |
+| wiringFiles | object[] | no | none | Each has `path`, a repo path outside the version folders, and optional `lines`, a list of 1-based inclusive ranges |
 | retirementFile | string | no | none | Repo path of the v1 retirement declaration |
 | addVersion | object[] | no | none | Each step has `step` and `cite`, a repo path |
 | guards | object | no | none | Keys `newVersion`, `isolation`, `badName`. Each is a cited test path or null |
