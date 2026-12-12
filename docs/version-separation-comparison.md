@@ -67,6 +67,16 @@ This criterion counts the guard kinds that no cited test proves. It checks three
 
 axum proves all three. FastAPI and NestJS prove the first two. Go proves the first and third. ASP.NET Core, Spring Boot, and Laravel prove only the first.
 
+| Prototype | Joins with no edit | Versions stay apart | Bad name fails |
+|-----------|--------------------|---------------------|----------------|
+| axum | `tests/convention.rs` | `tests/convention.rs` | `tests/discovery_safety.rs` |
+| FastAPI | `tests/api/test_discovery.py` | `tests/api/test_discovery.py` | none |
+| NestJS | `test/api/loading.spec.ts` | `test/api/loading.spec.ts` | none |
+| Go | `internal/genversions/genversions_test.go` | none | `internal/versions/registry_test.go` |
+| ASP.NET Core | `Api.Tests/ConventionTests.cs` | none | none |
+| Spring Boot | `src/test/java/apiversions/ConventionTest.java` | none | none |
+| Laravel | `tests/Feature/VersionLoadingTest.php` | none | none |
+
 ## Recommendation
 
 Use the FastAPI pattern as the reference design: one package per version, found by name at start-up, with its retirement dates in the package. It needs no edit outside the added folder, and it has the least wiring code. Close two gaps before you adopt it:
