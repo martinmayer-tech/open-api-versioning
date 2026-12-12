@@ -1,0 +1,49 @@
+name: version-separation-metrics
+
+# ADR-0037: the comparison document must match fresh metrics output.
+on:
+  pull_request:
+    branches: [ main, master ]
+    types: [ opened, synchronize, reopened ]
+    paths:
+      - 'src/**'
+      - 'docs/version-separation-comparison.md'
+      - '.github/workflows/version-separation-metrics.yml'
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'src/**'
+      - 'docs/version-separation-comparison.md'
+      - '.github/workflows/version-separation-metrics.yml'
+
+# The job reads the repo and nothing more.
+permissions:
+  contents: read
+
+concurrency:
+  group: version-separation-metrics-${{ github.ref }}
+  # ADR-0029: a newer push cancels a superseded run, except on main.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The runner image ships Node 24, so no setup-node step.
+      - name: Check the Node version
+        run: |
+          node --version
+          major="$(node -p "process.versions.node.split('.')[0]")"
+          test "$major" -ge 22
+
+      - name: Run the tests with the 90% line coverage gate
+        run: node --test --experimental-test-coverage --test-coverage-lines=90 src/version-separation-metrics/test/*.test.mjs
+
+      - name: Check the comparison document for drift
+        run: node src/version-separation-metrics/cli.mjs --check
