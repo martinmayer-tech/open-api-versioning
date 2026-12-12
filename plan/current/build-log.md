@@ -106,3 +106,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: REQ-002: node --test rank.test.mjs cli.test.mjs exits 1, rank.mjs and cli.mjs missing (2026-12-12T01:53:12Z)
 - Done: REQ-002 test-writer (test, cheaper, high, 2026-12-12T01:53:12Z)
 - In progress: REQ-002 implementer (2026-12-12T01:53:12Z)
+- GREEN: REQ-002: node --test rank.test.mjs cli.test.mjs exits 0, 13 passed, commit 4c25ed4 (2026-12-12T01:54:07Z)
+- Tests run: REQ-002: test/rank.test.mjs, test/cli.test.mjs (2026-12-12T01:54:07Z)
+- Done: REQ-002 implementer (code, primary, high, 2026-12-12T01:54:07Z)
+- In progress: REQ-002 refactor (2026-12-12T01:54:07Z)
