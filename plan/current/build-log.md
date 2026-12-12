@@ -50,3 +50,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a missing cited file or a stale document makes the CLI name the fault and exit 1 [source: agent] (2026-12-12T01:39:12Z)
 - Scope Lock (cross-session continuity): the tool keeps no state, so an interruption leaves nothing to recover [source: agent] (2026-12-12T01:39:12Z)
 - Scope Lock complete. All four scenario paths captured. (2026-12-12T01:39:12Z)
+- Design confirmed: agent (2026-12-12T01:39:33Z)
