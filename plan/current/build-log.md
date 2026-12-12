@@ -92,3 +92,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Deviation: REQ-001 comment filter also skips `"""` lines, and the requirement names the source file rules (2026-12-12T01:48:24Z)
 - Done: REQ-001 implementer (code, primary, high, 2026-12-12T01:48:24Z)
 - In progress: REQ-001 refactor (2026-12-12T01:48:24Z)
+- Baseline: the clean-clone suite of all seven prototypes exits 0. The mixed runner output has no totals line, so the agent wrote the file by hand (2026-12-12T01:49:22Z)
+- Done: REQ-001 refactor (code, primary, high, 2026-12-12T01:49:22Z)
+- In progress: REQ-001 improve cycle 1 (2026-12-12T01:49:22Z)
