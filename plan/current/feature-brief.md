@@ -32,7 +32,7 @@ Tell a team which of the seven prototypes separates major API versions best, and
 
 | Component | Type | New or Existing | Responsibility |
 |-----------|------|-----------------|---------------|
-| version-separation-metrics | cli-tool | new | Measure version separation in each prototype from a cited evidence manifest, rank the prototypes, and check the comparison document |
+| version-separation-metrics | component-pack | new | Measure version separation in each prototype from a cited evidence manifest, rank the prototypes, and check the comparison document |
 
 ### Data Ownership
 

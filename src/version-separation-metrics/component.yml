@@ -1,0 +1,91 @@
+# RAVINTIO Component Manifest
+id: "version-separation-metrics"
+name: "Version Separation Metrics"
+feature: "0000031-version-separation-comparison"
+version: "0.1.0"
+status: "active"
+type: "component-pack"
+domain: "api-versioning"
+summary: "Measures how each prototype separates API versions, ranks the seven by rank sums, and checks the comparison document."
+systemContext: "A command-line tool beside the seven language prototypes. It reads them and never writes to them."
+
+purpose:
+  notResponsibleFor:
+    - "Changing, building, or running any prototype"
+    - "Timing start-up or tests at run time"
+
+responsibilities:
+  - "Measure six separation criteria per prototype from the code and evidence.json (ADR-0037)"
+  - "Rank the prototypes by summed criterion ranks with a stated tie-break"
+  - "Write and check the generated block of docs/version-separation-comparison.md"
+
+exceptions:
+  - "Exit 1 and name the path when a cited file does not exist"
+
+stack:
+  language: "javascript (es modules)"
+  runtime: "node 22"
+  framework: "none"
+  frontend: "none"
+  styling: "none"
+  componentLibrary: "none"
+  database: "none"
+  orm: "none"
+  testing: "node:test"
+  iac: "none"
+  cloud: "none"
+  compute: "none"
+  ci: "github-actions"
+
+contract:
+  apiSpec: "none"
+  inputs:
+    - name: "node src/version-separation-metrics/cli.mjs [--check | --write]"
+      type: "cli"
+      description: "Prints the metrics block, checks the document against it, or rewrites the document block"
+  outputs: []
+  consumedBy: []
+  consumes: []
+  breakingChangePolicy: "semver-major"
+
+data:
+  ownsData: true
+  dataContract: "src/version-separation-metrics/docs/data-contract.md"
+  tables: []
+  schemaVersion: "0.1.0"
+  migrationPath: "src/version-separation-metrics/docs/migrations/"
+
+scope:
+  inScope:
+    - "Six static criteria, rank sums, the document check, and a CI job"
+  outOfScope:
+    - "Prototype changes, runtime timing, header or media-type versioning"
+  deferred: []
+
+risk:
+  level: "low"
+  items:
+    - "A manual fact in evidence.json goes stale while its path still exists"
+
+quality:
+  testCoverage:
+    unit: 90
+    integration: 90
+    e2e: 90
+  techDebt: []
+  quirks:
+    - "The comment filter works per line"
+
+pipeline:
+  templateVersion: "1.0.0"
+  featureMode: "standard-iterative"
+  domainKnowledgePath: "src/version-separation-metrics/docs"
+
+metadata:
+  createdAt: "2026-12-12T01:41:07Z"
+  updatedAt: "2026-12-12T01:41:07Z"
+  createdBy: "agent"
+  lastModifiedBy: "agent"
+  skill: "ravintio-plan"
+  tool: "claude-code"
+  model: "primary tier"
