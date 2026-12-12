@@ -95,3 +95,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Baseline: the clean-clone suite of all seven prototypes exits 0. The mixed runner output has no totals line, so the agent wrote the file by hand (2026-12-12T01:49:22Z)
 - Done: REQ-001 refactor (code, primary, high, 2026-12-12T01:49:22Z)
 - In progress: REQ-001 improve cycle 1 (2026-12-12T01:49:22Z)
+- Improve: REQ-001: cycle 1: wiring rows joined then split again: count cited rows in place (c07c668): suite pass (2026-12-12T01:50:21Z)
+- Rework: REQ-001 (U1): the `#` marker hid Rust and PHP `#[` attribute lines from every measure (2026-12-12T01:50:21Z)
+- In progress: REQ-001 rework test-writer and implementer (2026-12-12T01:50:21Z)
