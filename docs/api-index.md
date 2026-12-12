@@ -23,7 +23,7 @@ Id rules: FastAPI and NestJS take an id from 1 to 2147483647. In Go, Laravel, AS
 
 ## Versioning Strategy
 
-URI versioning. Each app maps one version unit to each `/api/vN/` path. FastAPI, Go, and Spring Boot use a package. NestJS and Laravel use a folder. ASP.NET Core uses a namespace, and axum uses a file. Every response of a deprecated version carries `Deprecation` and `Sunset` headers (ADR-0021).
+URI versioning. Each app maps one version unit to each `/api/vN/` path. FastAPI, Go, and Spring Boot use a package. NestJS and Laravel use a folder. ASP.NET Core uses a namespace, and axum uses a file. Every response of a deprecated version carries `Deprecation` and `Sunset` headers (ADR-0021). `docs/version-separation-comparison.md` ranks the seven approaches.
 
 ## Full Specifications
 

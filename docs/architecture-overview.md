@@ -15,6 +15,7 @@ The repository holds prototypes that show parallel major API versions in one cod
 | dotnet-aspnet-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | java-spring-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
 | rust-axum-versions | microservice | Serves `GET /api/v1/users/{id}` and `GET /api/v2/users/{id}` | active |
+| version-separation-metrics | component-pack | Ranks the seven prototypes by how they separate versions (ADR-0037) | active |
 
 ## Communication Patterns
 
@@ -68,6 +69,7 @@ flowchart LR
 | In-memory user seed (2 users) | dotnet-aspnet-versions | none |
 | In-memory user seed (2 users) | java-spring-versions | none |
 | In-memory user seed (2 users) | rust-axum-versions | none |
+| `evidence.json` | version-separation-metrics | none |
 
 ## External Dependencies
 
@@ -80,6 +82,7 @@ flowchart LR
 | `Asp.Versioning.Mvc` | NuGet | dotnet-aspnet-versions |
 | `spring-boot-starter-webmvc` | Maven Central | java-spring-versions |
 | `axum`, `tokio`, `serde`, `serde_json` | crates.io | rust-axum-versions |
+| Node.js built-ins | runtime | version-separation-metrics |
 
 ## Key Architectural Decisions
 
@@ -95,3 +98,4 @@ Each component owns its own user seed. `docs/decisions-index.md` lists every ADR
 - ADR-0018 and ADR-0020: `build.rs` finds each `src/versions/vN.rs` file. CI scans `Cargo.lock`.
 - ADR-0021 to ADR-0028: v1 sends its retirement dates as `Deprecation` and `Sunset` headers.
 - ADR-0029 to ADR-0036: all seven prototypes close their security findings under one baseline. Each sends `nosniff`. All but NestJS start only on loopback (ADR-0036). FastAPI hashes its locks, and NestJS turns off install scripts.
+- ADR-0037: `version-separation-metrics` ranks the seven by six static measures, and CI checks the comparison document.

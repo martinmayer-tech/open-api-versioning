@@ -1,0 +1,174 @@
+{
+  "prototypes": [
+    {
+      "id": "dotnet-aspnet-versions",
+      "root": "src/dotnet-aspnet-versions",
+      "sourceRoots": ["src/dotnet-aspnet-versions/Api"],
+      "versionFolders": {
+        "v1": "src/dotnet-aspnet-versions/Api/Versions/V1",
+        "v2": "src/dotnet-aspnet-versions/Api/Versions/V2"
+      },
+      "wiringFiles": [
+        { "path": "src/dotnet-aspnet-versions/Api/AppSetup.cs", "lines": [[28, 29], [37, 41]] },
+        { "path": "src/dotnet-aspnet-versions/Api/Versions/IVersionRetirement.cs" },
+        { "path": "src/dotnet-aspnet-versions/Api/Versions/Retirement.cs" },
+        { "path": "src/dotnet-aspnet-versions/Api/Versions/RetirementHeaders.cs" },
+        { "path": "src/dotnet-aspnet-versions/Api/Versions/RetiringVersions.cs" }
+      ],
+      "retirementFile": "src/dotnet-aspnet-versions/Api/Versions/V1/VersionRetirement.cs",
+      "addVersion": [
+        { "step": "Change the expected controller count in EveryVersionControllerCarriesItsNamespaceVersion", "cite": "src/dotnet-aspnet-versions/Api.Tests/ConventionTests.cs" }
+      ],
+      "guards": {
+        "newVersion": "src/dotnet-aspnet-versions/Api.Tests/ConventionTests.cs",
+        "isolation": null,
+        "badName": null
+      }
+    },
+    {
+      "id": "go-versions",
+      "root": "src/go-versions",
+      "sourceRoots": ["src/go-versions/internal", "src/go-versions/cmd"],
+      "versionFolders": {
+        "v1": "src/go-versions/internal/versions/v1",
+        "v2": "src/go-versions/internal/versions/v2"
+      },
+      "wiringFiles": [
+        { "path": "src/go-versions/internal/app/app.go", "lines": [[1, 34], [36, 36], [46, 54]] },
+        { "path": "src/go-versions/internal/versions/registry.go" },
+        { "path": "src/go-versions/internal/versions/retirement.go" },
+        { "path": "src/go-versions/internal/versions/all/generate.go" },
+        { "path": "src/go-versions/internal/versions/all/all_gen.go" },
+        { "path": "src/go-versions/internal/genversions/genversions.go" },
+        { "path": "src/go-versions/cmd/genversions/main.go" }
+      ],
+      "retirementFile": "src/go-versions/internal/versions/v1/v1.go",
+      "addVersion": [
+        { "step": "Run go generate to rewrite all_gen.go", "cite": "src/go-versions/README.md" }
+      ],
+      "guards": {
+        "newVersion": "src/go-versions/internal/genversions/genversions_test.go",
+        "isolation": null,
+        "badName": "src/go-versions/internal/versions/registry_test.go"
+      }
+    },
+    {
+      "id": "java-spring-versions",
+      "root": "src/java-spring-versions",
+      "sourceRoots": ["src/java-spring-versions/src/main/java"],
+      "versionFolders": {
+        "v1": "src/java-spring-versions/src/main/java/apiversions/versions/v1",
+        "v2": "src/java-spring-versions/src/main/java/apiversions/versions/v2"
+      },
+      "wiringFiles": [
+        { "path": "src/java-spring-versions/src/main/java/apiversions/Application.java", "lines": [[5, 5], [8, 8]] },
+        { "path": "src/java-spring-versions/src/main/java/apiversions/WebConfig.java" },
+        { "path": "src/java-spring-versions/src/main/java/apiversions/VersionedHandlerMapping.java" },
+        { "path": "src/java-spring-versions/src/main/java/apiversions/RetirementHeaderFilter.java" },
+        { "path": "src/java-spring-versions/src/main/java/apiversions/versions/Retirement.java" },
+        { "path": "src/java-spring-versions/src/main/java/apiversions/versions/VersionRetirement.java" }
+      ],
+      "retirementFile": "src/java-spring-versions/src/main/java/apiversions/versions/v1/V1Retirement.java",
+      "addVersion": [
+        { "step": "Change the expected controller count in everyVersionControllerCarriesItsPackageVersion", "cite": "src/java-spring-versions/src/test/java/apiversions/ConventionTest.java" }
+      ],
+      "guards": {
+        "newVersion": "src/java-spring-versions/src/test/java/apiversions/ConventionTest.java",
+        "isolation": null,
+        "badName": null
+      }
+    },
+    {
+      "id": "php-laravel-versions",
+      "root": "src/php-laravel-versions",
+      "sourceRoots": ["src/php-laravel-versions/app", "src/php-laravel-versions/bootstrap"],
+      "versionFolders": {
+        "v1": "src/php-laravel-versions/app/Versions/V1",
+        "v2": "src/php-laravel-versions/app/Versions/V2"
+      },
+      "wiringFiles": [
+        { "path": "src/php-laravel-versions/bootstrap/providers.php", "lines": [[5, 5]] },
+        { "path": "src/php-laravel-versions/bootstrap/app.php", "lines": [[3, 3], [15, 15]] },
+        { "path": "src/php-laravel-versions/app/Providers/VersionServiceProvider.php" },
+        { "path": "src/php-laravel-versions/app/Versions/RetiringVersions.php" },
+        { "path": "src/php-laravel-versions/app/Versions/Retirement.php" },
+        { "path": "src/php-laravel-versions/app/Http/AddRetirementHeaders.php" }
+      ],
+      "retirementFile": "src/php-laravel-versions/app/Versions/V1/retirement.php",
+      "addVersion": [],
+      "guards": {
+        "newVersion": "src/php-laravel-versions/tests/Feature/VersionLoadingTest.php",
+        "isolation": null,
+        "badName": null
+      }
+    },
+    {
+      "id": "python-fastapi-versions",
+      "root": "src/python-fastapi-versions",
+      "sourceRoots": ["src/python-fastapi-versions/app"],
+      "versionFolders": {
+        "v1": "src/python-fastapi-versions/app/api/v1",
+        "v2": "src/python-fastapi-versions/app/api/v2"
+      },
+      "wiringFiles": [
+        { "path": "src/python-fastapi-versions/app/main.py", "lines": [[15, 33], [53, 68]] },
+        { "path": "src/python-fastapi-versions/app/core/lifecycle.py" }
+      ],
+      "retirementFile": "src/python-fastapi-versions/app/api/v1/__init__.py",
+      "addVersion": [],
+      "guards": {
+        "newVersion": "src/python-fastapi-versions/tests/api/test_discovery.py",
+        "isolation": "src/python-fastapi-versions/tests/api/test_discovery.py",
+        "badName": null
+      }
+    },
+    {
+      "id": "rust-axum-versions",
+      "root": "src/rust-axum-versions",
+      "sourceRoots": ["src/rust-axum-versions/src", "src/rust-axum-versions/build", "src/rust-axum-versions/build.rs"],
+      "versionFolders": {
+        "v1": "src/rust-axum-versions/src/versions/v1.rs",
+        "v2": "src/rust-axum-versions/src/versions/v2.rs"
+      },
+      "wiringFiles": [
+        { "path": "src/rust-axum-versions/src/app.rs", "lines": [[35, 49], [64, 106]] },
+        { "path": "src/rust-axum-versions/src/lib.rs", "lines": [[6, 6]] },
+        { "path": "src/rust-axum-versions/src/versions/mod.rs" },
+        { "path": "src/rust-axum-versions/src/retirement.rs" },
+        { "path": "src/rust-axum-versions/build.rs" },
+        { "path": "src/rust-axum-versions/build/discover.rs" }
+      ],
+      "retirementFile": "src/rust-axum-versions/src/versions/v1.rs",
+      "addVersion": [
+        { "step": "Change the expected version list in the_app_holds_exactly_the_two_version_files", "cite": "src/rust-axum-versions/tests/convention.rs" }
+      ],
+      "guards": {
+        "newVersion": "src/rust-axum-versions/tests/convention.rs",
+        "isolation": "src/rust-axum-versions/tests/convention.rs",
+        "badName": "src/rust-axum-versions/tests/discovery_safety.rs"
+      }
+    },
+    {
+      "id": "typescript-nestjs-versions",
+      "root": "src/typescript-nestjs-versions",
+      "sourceRoots": ["src/typescript-nestjs-versions/src"],
+      "versionFolders": {
+        "v1": "src/typescript-nestjs-versions/src/versions/v1",
+        "v2": "src/typescript-nestjs-versions/src/versions/v2"
+      },
+      "wiringFiles": [
+        { "path": "src/typescript-nestjs-versions/src/app.module.ts" },
+        { "path": "src/typescript-nestjs-versions/src/configure-app.ts", "lines": [[1, 16], [18, 18], [20, 30]] },
+        { "path": "src/typescript-nestjs-versions/src/versions/load-version-modules.ts" },
+        { "path": "src/typescript-nestjs-versions/src/versions/retirement.ts" }
+      ],
+      "retirementFile": "src/typescript-nestjs-versions/src/versions/v1/version.module.ts",
+      "addVersion": [],
+      "guards": {
+        "newVersion": "src/typescript-nestjs-versions/test/api/loading.spec.ts",
+        "isolation": "src/typescript-nestjs-versions/test/api/loading.spec.ts",
+        "badName": null
+      }
+    }
+  ]
+}

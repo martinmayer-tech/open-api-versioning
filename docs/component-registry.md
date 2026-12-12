@@ -11,3 +11,4 @@
 | [dotnet-aspnet-versions](../src/dotnet-aspnet-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one ASP.NET Core app. v1 carries retirement headers. It listens and answers only on loopback (ADR-0034) | active |
 | [java-spring-versions](../src/java-spring-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one Spring Boot app. v1 carries retirement headers. It listens and answers only on loopback (ADR-0035) | active |
 | [rust-axum-versions](../src/rust-axum-versions/docs/purpose.md) | microservice | Serves the users contract in v1 and v2 from one axum app. v1 carries retirement headers. It listens and answers only on loopback (ADR-0036) | active |
+| [version-separation-metrics](../src/version-separation-metrics/docs/purpose.md) | component-pack | Measures how each prototype separates versions, ranks the seven, and checks `docs/version-separation-comparison.md` in CI (ADR-0037) | active |
