@@ -52,19 +52,7 @@ function compareRanked(a, b) {
   return a.total - b.total
     || a.addVersionSteps - b.addVersionSteps
     || a.centralRefs - b.centralRefs
-    || compareIds(a.id, b.id);
-}
-
-/**
- * Compares two prototype ids in code-unit order.
- * @param {string} a an id
- * @param {string} b an id
- * @returns {number} -1, 0, or 1
- */
-function compareIds(a, b) {
-  if (a < b) return -1;
-  if (a > b) return 1;
-  return 0;
+    || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 }
 
 /**
