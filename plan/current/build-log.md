@@ -84,10 +84,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - In progress: REQ-001 test-writer (2026-12-12T01:44:10Z)
-- RED: REQ-001: node --test src/version-separation-metrics/test/measure.test.mjs exits 1, measure.mjs missing (2026-12-12T01:47:05Z)
+- RED: REQ-001 (2026-12-12T01:47:05Z)
+- Note: REQ-001 RED: node --test src/version-separation-metrics/test/measure.test.mjs exits 1, measure.mjs missing (2026-12-12T01:47:05Z)
 - Done: REQ-001 test-writer (test, cheaper, high, 2026-12-12T01:47:05Z)
 - In progress: REQ-001 implementer (2026-12-12T01:47:05Z)
-- GREEN: REQ-001: node --test src/version-separation-metrics/test/measure.test.mjs exits 0, 33 passed, commit c53e8d6 (2026-12-12T01:48:24Z)
+- GREEN: REQ-001 (2026-12-12T01:48:24Z)
+- Note: REQ-001 GREEN: node --test src/version-separation-metrics/test/measure.test.mjs exits 0, 33 passed, commit c53e8d6 (2026-12-12T01:48:24Z)
 - Tests run: REQ-001: src/version-separation-metrics/test/measure.test.mjs (2026-12-12T01:48:24Z)
 - Deviation: REQ-001 comment filter also skips `"""` lines, and the requirement names the source file rules (2026-12-12T01:48:24Z)
 - Done: REQ-001 implementer (code, primary, high, 2026-12-12T01:48:24Z)
@@ -98,25 +100,31 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Improve: REQ-001: cycle 1: wiring rows joined then split again: count cited rows in place (c07c668): suite pass (2026-12-12T01:50:21Z)
 - Rework: REQ-001 (U1): the `#` marker hid Rust and PHP `#[` attribute lines from every measure (2026-12-12T01:50:21Z)
 - In progress: REQ-001 rework test-writer and implementer (2026-12-12T01:50:21Z)
-- GREEN: REQ-001: rework, 34 passed, commit 395cba9. Rust wiring 148 to 150 and v2 module 26 to 28 (2026-12-12T01:51:10Z)
+- RED: REQ-001-rework (2026-12-12T01:50:21Z)
+- GREEN: REQ-001-rework (2026-12-12T01:51:10Z)
+- Note: REQ-001-rework GREEN: rework, 34 passed, commit 395cba9. Rust wiring 148 to 150 and v2 module 26 to 28 (2026-12-12T01:51:10Z)
 - Tests run: REQ-001: src/version-separation-metrics/test/measure.test.mjs (2026-12-12T01:51:10Z)
 - Done: REQ-001 rework test-writer and implementer (code, primary, medium, 2026-12-12T01:51:10Z)
 - Improve: REQ-001: cycle 2: not run, the rework reset the code under review and cycle 1 already landed (2026-12-12T01:51:10Z)
 - In progress: REQ-002 test-writer (2026-12-12T01:51:10Z)
-- RED: REQ-002: node --test rank.test.mjs cli.test.mjs exits 1, rank.mjs and cli.mjs missing (2026-12-12T01:53:12Z)
+- RED: REQ-002 (2026-12-12T01:53:12Z)
+- Note: REQ-002 RED: node --test rank.test.mjs cli.test.mjs exits 1, rank.mjs and cli.mjs missing (2026-12-12T01:53:12Z)
 - Done: REQ-002 test-writer (test, cheaper, high, 2026-12-12T01:53:12Z)
 - In progress: REQ-002 implementer (2026-12-12T01:53:12Z)
-- GREEN: REQ-002: node --test rank.test.mjs cli.test.mjs exits 0, 13 passed, commit 4c25ed4 (2026-12-12T01:54:07Z)
+- GREEN: REQ-002 (2026-12-12T01:54:07Z)
+- Note: REQ-002 GREEN: node --test rank.test.mjs cli.test.mjs exits 0, 13 passed, commit 4c25ed4 (2026-12-12T01:54:07Z)
 - Tests run: REQ-002: test/rank.test.mjs, test/cli.test.mjs (2026-12-12T01:54:07Z)
 - Done: REQ-002 implementer (code, primary, high, 2026-12-12T01:54:07Z)
 - In progress: REQ-002 refactor (2026-12-12T01:54:07Z)
 - Done: REQ-002 refactor (code, primary, high, 2026-12-12T01:55:19Z)
 - Improve: REQ-002: cycle 1: one-caller id helper: inline the id tie-break (1272ac5): suite pass (2026-12-12T01:55:19Z)
 - In progress: REQ-003 test-writer (2026-12-12T01:55:19Z)
-- RED: REQ-003: node --test drift.test.mjs workflow.test.mjs exits 1, 12 failed (2026-12-12T01:57:20Z)
+- RED: REQ-003 (2026-12-12T01:57:20Z)
+- Note: REQ-003 RED: node --test drift.test.mjs workflow.test.mjs exits 1, 12 failed (2026-12-12T01:57:20Z)
 - Done: REQ-003 test-writer (test, cheaper, high, 2026-12-12T01:57:20Z)
 - In progress: REQ-003 implementer (2026-12-12T01:57:20Z)
-- GREEN: REQ-003: 58 passed, 1 failed, the req-002 AC-3 document test waits for the docs unit. Line coverage 99.55%, commit 812a7b7 (2026-12-12T01:58:38Z)
+- GREEN: REQ-003 (2026-12-12T01:58:38Z)
+- Note: REQ-003 GREEN: 58 passed, 1 failed, the req-002 AC-3 document test waits for the docs unit. Line coverage 99.55%, commit 812a7b7 (2026-12-12T01:58:38Z)
 - Tests run: REQ-003: test/drift.test.mjs, test/workflow.test.mjs (2026-12-12T01:58:38Z)
 - Deviation: REQ-003 the CI image ships Node 24, so the job checks for Node 22 or later and skips setup-node (2026-12-12T01:58:38Z)
 - Done: REQ-003 implementer (code, primary, high, 2026-12-12T01:58:38Z)
@@ -159,12 +167,31 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-12T02:07:01Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-12T02:07:15Z` |
+| Wall clock | `0` |
+| Wall clock (s) | `14` |
 | Model tier | primary |
 | Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Self-corrections: 1 (REQ-001 rework for attribute lines) (2026-12-12T02:07:15Z)
+- Complete: P4 (2026-12-12T02:07:15Z)
+
+---
+
+## Summary
+
+| Metric | Value |
+|--------|-------|
+| Total phases completed | `5` |
+| Total wall clock | `30` |
+| Total wall clock (s) | `1811` |
+| Total agents spawned | `16` |
+| Total MCP calls | `0` |
+| Phases using parallelism | `0` |
+| Primary tier agent calls | `16` |
+| Cheaper tier agent calls | `0` |
+| Self-corrections | `1` |
+| Phases skipped | `none` |
