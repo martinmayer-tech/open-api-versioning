@@ -128,6 +128,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-003 refactor (code, primary, high, 2026-12-12T01:59:33Z)
 - Improve: REQ-003: cycle 1: not run, the refactor split main into four helpers and the suite stays green (2026-12-12T01:59:33Z)
 - Tests run: REQ-002: all 59 tool tests pass with the document in place (2026-12-12T01:59:33Z)
-- Done: U4 living docs (docs, inline, none, 2026-12-12T02:00:50Z)
 - Deviation: product.yml lacked the rust-axum-versions entry. The run adds it with the new component, and the baseline command gains the tool tests (2026-12-12T02:00:50Z)
 - Full suite: started 2026-12-12T02:00:50Z in a clean clone, output in the session scratchpad
+- RED: U4-living-docs (docs, 2026-12-12T02:00:58Z)
+- GREEN: U4-living-docs (docs, 2026-12-12T02:00:59Z)
+- Done: U4-living-docs (docs, inline, none, 2026-12-12T02:00:59Z)
