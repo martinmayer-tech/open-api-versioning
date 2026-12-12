@@ -110,3 +110,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-002: test/rank.test.mjs, test/cli.test.mjs (2026-12-12T01:54:07Z)
 - Done: REQ-002 implementer (code, primary, high, 2026-12-12T01:54:07Z)
 - In progress: REQ-002 refactor (2026-12-12T01:54:07Z)
+- Done: REQ-002 refactor (code, primary, high, 2026-12-12T01:55:19Z)
+- Improve: REQ-002: cycle 1: one-caller id helper: inline the id tie-break (1272ac5): suite pass (2026-12-12T01:55:19Z)
+- In progress: REQ-003 test-writer (2026-12-12T01:55:19Z)
