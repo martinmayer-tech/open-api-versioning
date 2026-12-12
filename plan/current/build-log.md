@@ -113,3 +113,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: REQ-002 refactor (code, primary, high, 2026-12-12T01:55:19Z)
 - Improve: REQ-002: cycle 1: one-caller id helper: inline the id tie-break (1272ac5): suite pass (2026-12-12T01:55:19Z)
 - In progress: REQ-003 test-writer (2026-12-12T01:55:19Z)
+- RED: REQ-003: node --test drift.test.mjs workflow.test.mjs exits 1, 12 failed (2026-12-12T01:57:20Z)
+- Done: REQ-003 test-writer (test, cheaper, high, 2026-12-12T01:57:20Z)
+- In progress: REQ-003 implementer (2026-12-12T01:57:20Z)
