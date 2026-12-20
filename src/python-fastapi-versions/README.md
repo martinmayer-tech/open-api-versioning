@@ -27,7 +27,11 @@ docs/             component docs and OpenAPI spec
 
 `app/main.py` scans `app.api` for packages that match `v[1-9][0-9]*`. It imports each package and mounts its `router` under `/api/vN`. No central list of versions exists.
 
-Start-up stops with `VersionPackageError` if a module under `app.api` breaks the rule. The error names the module. It fires for a name such as `v01` or `beta`, a package with no `APIRouter` named `router`, and a `RETIREMENT` that isn't a `Retirement` (ADR-0040).
+Start-up stops with `VersionPackageError` if a module under `app.api` isn't a valid version package. The error names the module. These cases raise it (ADR-0040):
+
+- a plain module, or a package with a name such as `v01` or `beta`
+- a package with no `APIRouter` named `router`
+- a `RETIREMENT` that isn't a `Retirement`
 
 ## How dependency injection works
 
@@ -55,7 +59,7 @@ Call `http://127.0.0.1:8000/api/v1/users/1` to read a user. To run the tests, us
 
 ## How the host rule works
 
-`app/security.py` holds an ASGI layer that wraps the whole app, outside the error handler. It refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]`, with an optional port. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body. The layer adds `nosniff` and the retirement headers to every response, a 500 included (ADR-0040).
+`app/security.py` holds an ASGI layer that wraps the whole app, outside the error handler. It refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]`, with an optional port. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body. The layer adds `nosniff` to every response, a 500 included. It adds the retirement headers to each response under a retiring version's path (ADR-0040).
 
 The launcher accepts any 127.0.0.0/8 address, but the host rule names only `127.0.0.1`. A launch on `HOST=127.0.0.2` answers 400 to each request that sends that host.
 
