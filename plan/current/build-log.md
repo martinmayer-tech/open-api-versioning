@@ -35,3 +35,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: passed. Discovery probed the host rule, paths, and OPTIONS star on a live binary. (2026-12-20T21:45:14Z)
+- Design confirmed: agent (2026-12-20T21:46:11Z)
