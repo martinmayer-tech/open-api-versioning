@@ -16,7 +16,7 @@ The review found that an overflowing version number gets a 500, and that an enco
 
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
-| Safe version paths | As a maintainer, I see any version segment get the contract answer and the right headers, so that no path gets a 500 or misleading headers | must-have | 1 |
+| Safe version paths | As a maintainer, I see every version segment get the contract answer, so that no path gets a 500 or wrong headers.| must-have | 1 |
 | Host rule | As a maintainer, I see a foreign `Host` get a JSON 400 on every request form, so that every prototype answers alike | must-have | 1 |
 | Guards and tests | As a maintainer, I rely on a test that proves each version uses no other, a loud bad-name check, and tests for each start-up path | should-have | 1 |
 | Hygiene | As a maintainer, I read current docs and `main`-only CI | should-have | 1 |
