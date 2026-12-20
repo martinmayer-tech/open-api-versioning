@@ -35,3 +35,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog pickup: 0000047 pulled in. 0000044 to 0000046 and 0000048 to 0000051 left for later rows.
+- P0 exchange (scope): Q: which findings close here? / A: all nine of entry 0000047, each fixed. Source: ADR-0038 closure rule.
+- P0 exchange (host rule): Q: does the host check conflict with the CORS rule of ADR-0010? / A: no. The check runs first and rejects a foreign host before any CORS header. Source: ADR-0038.
+- P0 exchange (dependencies): Q: how far does the update go? / A: symfony and guzzle within the `^13.46` framework range, with all dependencies. Source: good practice.
+- Scope Lock (happy path): a loopback v1 request gets 200 with both retirement headers [source: agent]
+- Scope Lock (first-run path): an install from the updated lock passes the audit [source: agent]
+- Scope Lock (error path): a foreign host gets a JSON 400, and a malformed v1 URL keeps its retirement headers [source: agent]
+- Scope Lock (cross-session continuity): no state, and each fix commits with its test [source: agent]
+- Scope Lock complete. All four scenario paths captured.
