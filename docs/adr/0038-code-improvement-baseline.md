@@ -1,7 +1,7 @@
 ---
 title: "ADR 0038: Code improvement by component, with one shared quality bar"
 summary: "Rows 24 to 31 each resolve one review entry. Every finding ends fixed or accepted, and each component gates line coverage in CI."
-status: "proposed"
+status: "accepted"
 component: "-"
 version: "0.23.0"
 ---
