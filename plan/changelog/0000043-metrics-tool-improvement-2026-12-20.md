@@ -2,7 +2,7 @@
 
 **Feature:** Version separation metrics tool improvement
 **Version:** 0.31.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#36](https://github.com/martinmayer-tech/open-api-versioning/pull/36). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
