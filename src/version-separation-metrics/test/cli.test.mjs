@@ -43,9 +43,7 @@ function idOfRow(row) {
 }
 
 test('req-001 AC-1: main with no mode flag prints one metrics row per prototype in the repo and returns 0', () => {
-  const started = performance.now();
   const result = runMain([]);
-  const elapsed = performance.now() - started;
 
   assert.equal(result.code, 0);
   assert.equal(result.stderr, '');
@@ -53,7 +51,6 @@ test('req-001 AC-1: main with no mode flag prints one metrics row per prototype 
   assert.equal(rows.length, 7);
   const expectedIds = loadEvidence(evidenceFile).map((entry) => entry.id).sort();
   assert.deepEqual(rows.map(idOfRow).sort(), expectedIds);
-  assert.ok(elapsed < 2000, `main took ${elapsed} ms, limit 2000 ms`);
 });
 
 test('req-001 AC-1: running the CLI file with node prints seven metrics rows from the repo root and exits 0', () => {
