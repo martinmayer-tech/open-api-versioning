@@ -100,3 +100,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Rework: REQ-003 (U2): the genversions error repeated its command prefix (2026-12-20T20:38:11Z)
+- Docs edit pass: 6 files changed in 3 cycles, one wrong timeout claim fixed, prose-check exit 0 (bb8ee77) (2026-12-20T20:38:55Z)
