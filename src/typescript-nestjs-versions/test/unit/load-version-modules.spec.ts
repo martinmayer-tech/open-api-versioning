@@ -63,6 +63,26 @@ describe('loadVersionModules', () => {
     expectFolderError(loadVersionModules, name);
   });
 
+  it('0000037 P3 throws on a symbolic link under the versions folder', () => {
+    const outside = fs.mkdtempSync(path.join(os.tmpdir(), 'outside-'));
+    try {
+      makeVersion(tmp, 'v1', MODULE);
+      fs.symlinkSync(outside, path.join(tmp, 'v2'), 'dir');
+      expectFolderError(loadVersionModules, 'v2');
+    } finally {
+      fs.rmSync(outside, { recursive: true, force: true });
+    }
+  });
+
+  it('0000037 P3 throws when require cannot resolve version.module', () => {
+    fs.mkdirSync(path.join(tmp, 'v2', 'version.module.js'), { recursive: true });
+    expectFolderError(loadVersionModules, 'v2');
+  });
+
+  it('0000037 P3 throws on a versions folder with no version folder', () => {
+    expect(() => loadVersionModules(tmp)).toThrow('holds no version folder');
+  });
+
   it('req-002 AC-2 throws on a folder with no version.module', () => {
     fs.mkdirSync(path.join(tmp, 'v3'));
     fs.writeFileSync(path.join(tmp, 'v3', 'other.js'), MODULE);

@@ -19,16 +19,20 @@ interface VersionFile {
   retirement?: Retirement;
 }
 
-function hasVersionModule(folder: string): boolean {
-  return ['.js', '.ts'].some((ext) => fs.existsSync(path.join(folder, `version.module${ext}`)));
+function resolveVersionModule(folder: string): string | undefined {
+  try {
+    return require.resolve(path.join(folder, 'version.module'));
+  } catch {
+    return undefined;
+  }
 }
 
 function loadVersion(dir: string, name: string): VersionFile {
-  const folder = path.join(dir, name);
-  if (!hasVersionModule(folder)) {
+  const file = resolveVersionModule(path.join(dir, name));
+  if (file === undefined) {
     throw new VersionFolderError(name, 'has no version.module');
   }
-  const exports = require(path.join(folder, 'version.module'));
+  const exports = require(file);
   if (typeof exports.VersionModule !== 'function') {
     throw new VersionFolderError(name, 'exports no VersionModule class');
   }
@@ -40,13 +44,18 @@ function loadVersion(dir: string, name: string): VersionFile {
 }
 
 function versionFiles(dir: string): VersionFile[] {
-  const names = fs
-    .readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name);
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  const link = entries.find((entry) => entry.isSymbolicLink());
+  if (link !== undefined) {
+    throw new VersionFolderError(link.name, 'is a symbolic link');
+  }
+  const names = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
   const misnamed = names.find((name) => !VERSION_DIR.test(name));
   if (misnamed !== undefined) {
     throw new VersionFolderError(misnamed, 'is not named v, then 1 to 9, then digits');
+  }
+  if (names.length === 0) {
+    throw new Error('The versions folder holds no version folder.');
   }
   return names
     .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
