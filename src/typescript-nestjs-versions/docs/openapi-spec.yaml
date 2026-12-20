@@ -36,7 +36,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '400':
-          description: The id is not an integer from 1 to 2147483647. A Host header outside the loopback names also gets 400, with the Error body and code HOST_NOT_ALLOWED.
+          description: The id is not an integer from 1 to 2147483647. A request without exactly one loopback Host header also gets 400, with the Error body and code HOST_NOT_ALLOWED.
           headers:
             Deprecation:
               $ref: '#/components/headers/Deprecation'
@@ -59,7 +59,7 @@ paths:
         '404':
           $ref: '#/components/responses/UserNotFound'
         '400':
-          description: The id is not an integer from 1 to 2147483647. A Host header outside the loopback names also gets 400, with the Error body and code HOST_NOT_ALLOWED.
+          description: The id is not an integer from 1 to 2147483647. A request without exactly one loopback Host header also gets 400, with the Error body and code HOST_NOT_ALLOWED.
 components:
   headers:
     Deprecation:

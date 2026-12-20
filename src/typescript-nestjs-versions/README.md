@@ -33,7 +33,7 @@ docs/                        component docs and openapi-spec.yaml
 
 Start-up stops with a `VersionFolderError` that names the folder in these cases (ADR-0041):
 
-- a folder name other than `v`, then 1 to 9, then digits, such as `v01` or `beta`
+- a folder name other than `v` plus a positive number with no leading zero, such as `v01` or `beta`
 - a folder with no `version.module`
 - a module with no `VersionModule` class
 - a `RETIREMENT` that isn't a `Retirement`
@@ -44,11 +44,11 @@ Start-up stops with a `VersionFolderError` that names the folder in these cases 
 
 ## How version retirement works
 
-To retire a version, export `RETIREMENT` from its `version.module.ts`. The value is a `Retirement` from `src/versions/retirement.ts` that holds the deprecation and sunset dates. `loadRetirements()` reads each export. `configureApp` then registers one Express middleware before the routes. The middleware adds `Deprecation` and `Sunset` to every response under that version's path, errors included.
+To retire a version, export `RETIREMENT` from its `version.module.ts`. The value is a `Retirement` from `src/versions/retirement.ts` that holds the deprecation and sunset dates. `loadRetirements()` reads each export. `configureApp` then registers one Express middleware before the routes. The middleware adds `Deprecation` and `Sunset` to every response under that version's path, errors included. The app keeps serving the version after the sunset. `src/versions/v1/version.module.ts` declares v1's dates (ADR-0021, ADR-0023).
 
 ## How the host rule works
 
-The same middleware refuses any request that lacks exactly one allowed `Host` header. The allowed names are `localhost`, `127.0.0.1`, and `[::1]`, with an optional port from 1 to 65535. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body, `nosniff`, and any retirement headers. Node keeps a second `Host` header out of `req.headers`, so `src/host-rule.ts` counts them in `req.rawHeaders` (ADR-0041). The app keeps serving the version after the sunset. `src/versions/v1/version.module.ts` declares v1's dates (ADR-0021, ADR-0023).
+The same middleware refuses a request unless it carries exactly one `Host` header with an allowed name. The allowed names are `localhost`, `127.0.0.1`, and `[::1]` in any letter case, with an optional port from 1 to 65535. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body, `nosniff`, and any retirement headers. Node keeps only the first `Host` header in `req.headers`, so `src/host-rule.ts` counts them in `req.rawHeaders` (ADR-0041).
 
 ## Add version 3
 
