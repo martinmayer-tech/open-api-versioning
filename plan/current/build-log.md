@@ -99,3 +99,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Verification: 8 criteria verified on the binary, a build, or a run. The cap is not-verifiable live. (2026-12-20T21:59:33Z)
 - Docs edit pass: 8 fixes in 5 docs, 1 cycles, prose-check exit 0. (2026-12-20T22:00:28Z)
+- Rework: REQ-003 (U1): security review F1, a client that never reads held a slot. Connections now close at 60 seconds. (2026-12-20T22:08:18Z)
+- Rework: REQ-003 (U1): security review F2, the binary test could leave a child running. A drop guard stops it. (2026-12-20T22:08:18Z)
+- Rework: REQ-002 (U2): security review F3 and F5, scratch folders refuse an existing path and the build error quotes names. (2026-12-20T22:08:18Z)

@@ -27,6 +27,7 @@ ADR-0038 sets the closure rule and the host rule.
 - The build script fails and names each file in `src/versions` that starts with v or V, holds a digit, and breaks the `vN.rs` rule. A helper with no digit, such as `validate.rs`, stays allowed.
 - The isolation test fails if a version file names another version, uses `super::`, or includes another file.
 - RS-03: `serve_with` takes the connection cap, and a test fills a cap of two.
+- P3 security review: each connection closes after 60 seconds, so a client that never reads its responses cannot hold a slot. The build error quotes each file name.
 - RS-04: tests cover the bind failure and the default wrapper. The accept-error retry stays untested, because a test cannot make `accept` fail on demand.
 - RS-01, RS-02, RS-06, RS-07, RS-08:
   - `serde_json` moves to dev-dependencies.

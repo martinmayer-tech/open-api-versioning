@@ -15,7 +15,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 | 2 | `php-laravel-versions` | 0 (1) | 107 (3) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 14 |
 | 3 | `typescript-nestjs-versions` | 0 (1) | 128 (4) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 14 |
 | 4 | `dotnet-aspnet-versions` | 0 (1) | 104 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
-| 5 | `rust-axum-versions` | 0 (1) | 164 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
+| 5 | `rust-axum-versions` | 0 (1) | 168 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
 | 6 | `java-spring-versions` | 0 (1) | 146 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
 | 7 | `go-versions` | 2 (7) | 191 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
 <!-- metrics:end -->
@@ -36,7 +36,7 @@ This criterion counts code lines outside the version folders that find, register
 - FastAPI shows 40 lines: `discover_versions` in `app/main.py` and the `Retirement` type.
 - NestJS shows 128 lines, and ASP.NET Core shows 104.
 - Go shows 191 lines. It adds a registry, a generator, and a command that runs the generator.
-- axum needs 164 lines. Rust has no run-time reflection, so a build script writes the module list.
+- axum needs 168 lines. Rust has no run-time reflection, so a build script writes the module list.
 - These five figures and the Spring Boot figure of 146 are provisional. ADR-0040 to ADR-0045 moved wiring lines, and row 31 is due to re-cite the ranges.
 
 ### Version module size

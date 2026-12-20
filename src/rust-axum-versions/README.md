@@ -30,7 +30,7 @@ tests/
   live_server.rs         real HTTP calls and the p95 latency check
   hardening.rs           nosniff and the echo cap
   local_only.rs          the address rule, the JSON host 400, and the slow client limits
-  server.rs              the connection cap, the bind failure, the default wrapper, and a live binary
+  server.rs              the connection cap, the bind failure, the connection lifetime, the default wrapper, and a live binary
   manifest.rs            serde_json stays a test dependency
   discovery_safety.rs    symlinks, folders, and the misnamed-file build failure
   workflow.rs            the pinned, scheduled workflow
@@ -66,7 +66,7 @@ cargo run
 
 Run the command from the component folder. The app binds `127.0.0.1:8080`. To bind another address, set `ADDR`, as in `ADDR=127.0.0.1:9000 cargo run`. To read a user, call `http://127.0.0.1:8080/api/v1/users/1`.
 
-The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It answers 400 with a JSON `HOST_NOT_ALLOWED` body to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]` (ADR-0045). A port in `Host` is optional and runs from 1 to 65535. It closes a connection that takes over 10 seconds to send its headers. It holds at most 256 connections (ADR-0036).
+The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It answers 400 with a JSON `HOST_NOT_ALLOWED` body to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]` (ADR-0045). A port in `Host` is optional and runs from 1 to 65535. It closes a connection that takes over 10 seconds to send its headers. It holds at most 256 connections and closes each one after 60 seconds (ADR-0036, ADR-0045).
 
 ## Test
 
