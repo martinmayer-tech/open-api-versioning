@@ -15,25 +15,38 @@ from app.core.lifecycle import Retirement
 from app.core.users import UserNotFound
 from app.security import SecurityLayer
 
-VERSION_PACKAGE = re.compile(r"v[0-9]+")
+VERSION_PACKAGE = re.compile(r"v[1-9][0-9]*")
+
+
+class VersionPackageError(Exception):
+    """A module under app.api is not a valid version package. Start-up stops and names it."""
+
+
+def _load_version(name: str, is_package: bool) -> tuple[APIRouter, Retirement | None]:
+    """Import one version package and check its router and RETIREMENT."""
+    module_name = f"{api.__name__}.{name}"
+    if not (is_package and VERSION_PACKAGE.fullmatch(name)):
+        raise VersionPackageError(
+            f"{module_name} is not a version package. A version package is a package named v, then 1 to 9, "
+            "then any digits. A shared helper belongs in app.core."
+        )
+    package = importlib.import_module(module_name)
+    router = getattr(package, "router", None)
+    if not isinstance(router, APIRouter):
+        raise VersionPackageError(f"{module_name} has no APIRouter named router.")
+    retirement = getattr(package, "RETIREMENT", None)
+    if hasattr(package, "RETIREMENT") and not isinstance(retirement, Retirement):
+        raise VersionPackageError(f"{module_name} declares a RETIREMENT that is not a Retirement.")
+    return router, retirement
 
 
 def discover_versions() -> Iterator[tuple[str, APIRouter, Retirement | None]]:
-    """Yield (name, router, retirement) for each version package, in version order."""
-    names = sorted(
-        (
-            module.name
-            for module in pkgutil.iter_modules(api.__path__)
-            if module.ispkg and VERSION_PACKAGE.fullmatch(module.name)
-        ),
-        key=lambda name: int(name[1:]),
-    )
-    for name in names:
-        package = importlib.import_module(f"{api.__name__}.{name}")
-        router = getattr(package, "router", None)
-        retirement = getattr(package, "RETIREMENT", None)
-        if isinstance(router, APIRouter):
-            yield name, router, retirement if isinstance(retirement, Retirement) else None
+    """Yield (name, router, retirement) for each version package, in version order.
+
+    Raise VersionPackageError for any other module under app.api, so no version vanishes without a word.
+    """
+    loaded = [(module.name, *_load_version(module.name, module.ispkg)) for module in pkgutil.iter_modules(api.__path__)]
+    yield from sorted(loaded, key=lambda version: int(version[0][1:]))
 
 
 async def user_not_found_handler(_: Request, error: Exception) -> JSONResponse:
