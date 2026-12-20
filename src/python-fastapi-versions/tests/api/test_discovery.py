@@ -43,6 +43,15 @@ def test_req_002_ac_1_misnamed_package_stops_start_up(extra_api_path: Path, name
         create_app()
 
 
+@pytest.mark.parametrize("name", ["v3", "v3.x"])
+def test_req_002_ac_1_folder_without_init_stops_start_up(extra_api_path: Path, name: str) -> None:
+    folder = extra_api_path / name
+    folder.mkdir()
+    (folder / "users.py").write_text("")
+    with pytest.raises(VersionPackageError, match=r"has no __init__\.py"):
+        create_app()
+
+
 def test_req_002_ac_1_plain_module_stops_start_up(extra_api_path: Path) -> None:
     (extra_api_path / "helpers.py").write_text("")
     with pytest.raises(VersionPackageError, match=r"app\.api\.helpers\b"):

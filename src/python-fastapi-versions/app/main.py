@@ -5,6 +5,7 @@ import pkgutil
 import re
 from collections.abc import Iterator, Mapping
 from importlib import metadata
+from pathlib import Path
 from typing import Any
 
 from fastapi import APIRouter, FastAPI, Request
@@ -55,6 +56,10 @@ def discover_versions() -> Iterator[tuple[str, APIRouter, Retirement | None]]:
 
     Raise VersionPackageError for any other module under app.api, so no version vanishes without a word.
     """
+    for root in api.__path__:
+        for folder in Path(root).iterdir():
+            if folder.is_dir() and folder.name != "__pycache__" and not (folder / "__init__.py").is_file():
+                raise VersionPackageError(f"{api.__name__}.{folder.name} is a folder that has no __init__.py.")
     loaded = [(module.name, *_load_version(module.name, module.ispkg)) for module in pkgutil.iter_modules(api.__path__)]
     yield from sorted(loaded, key=lambda version: int(version[0][1:]))
 
