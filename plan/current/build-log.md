@@ -84,3 +84,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-20T19:07:54Z)
 - Done: U2 (content, inline, none, 2026-12-20T19:07:54Z)
 - Tests run: REQ-002: grep of docs/decisions-index.md and ADR-0038 (2026-12-20T19:07:54Z) (2026-12-20T19:07:54Z)
+- RED: U3 (2026-12-20T19:08:06Z)
+- GREEN: U1 (2026-12-20T19:09:16Z)
+- Done: U1 (content, inline, none, 2026-12-20T19:09:17Z)
+- Tests run: REQ-001: prose-check on eight entries, backlog-index (2026-12-20T19:09:17Z) (2026-12-20T19:09:17Z)
