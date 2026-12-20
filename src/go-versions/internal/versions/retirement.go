@@ -26,7 +26,7 @@ type Retirements map[string]Retirement
 // or a sunset that does not come after the deprecation.
 func (rs Retirements) Retire(name string, r Retirement) {
 	if !namePattern.MatchString(name) {
-		panic(fmt.Sprintf("versions: name %q does not match v[0-9]+", name))
+		panic(fmt.Sprintf("versions: name %q does not match %s", name, namePattern))
 	}
 	if r.DeprecatedAt.IsZero() || r.SunsetAt.IsZero() {
 		panic(fmt.Sprintf("versions: %s retirement needs both times", name))

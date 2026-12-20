@@ -17,7 +17,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 | 4 | `dotnet-aspnet-versions` | 0 (1) | 88 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
 | 5 | `rust-axum-versions` | 0 (1) | 150 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
 | 6 | `java-spring-versions` | 0 (1) | 140 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
-| 7 | `go-versions` | 2 (7) | 174 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
+| 7 | `go-versions` | 2 (7) | 191 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
 <!-- metrics:end -->
 
 ## Criteria
@@ -35,7 +35,7 @@ This criterion counts code lines outside the version folders that find, register
 
 - FastAPI shows 40 lines: `discover_versions` in `app/main.py` and the `Retirement` type. The figure is provisional. ADR-0040 moved code in `app/main.py` and added `app/security.py`, and roadmap row 31 is due to re-cite the line ranges.
 - NestJS shows 128 lines. The figure is provisional. ADR-0041 added the start-up loader checks and the host rule. Roadmap row 31 is due to re-cite the `configure-app.ts` ranges.
-- Go needs 174 lines. It adds a registry, a generator, and a command that runs the generator.
+- Go shows 191 lines. It adds a registry, a generator, and a command that runs the generator. The figure is provisional. ADR-0042 moved the retirement headers in `internal/app/app.go` and added the host rule. Row 31 is due to re-cite the ranges.
 - axum needs 150 lines. Rust has no run-time reflection, so a build script writes the module list.
 
 ### Version module size
@@ -85,7 +85,7 @@ Use the FastAPI pattern as the reference design: one package per version, found 
 - `discover_versions` raises `VersionPackageError` at start-up for a folder such as `v2x` or a package with no `router`.
 - `tests/api/test_isolation.py` imports each version in a fresh process and checks which version modules load.
 
-The guard table reads `evidence.json`, which cites the tests that existed at review time. Roadmap row 31 is due to add these two tests to it. ADR-0041 gives the NestJS loader the same start-up failure. Row 31 is due to add its tests too.
+The guard table reads `evidence.json`, which cites the tests that existed at review time. Roadmap row 31 is due to add these two tests to it. ADR-0041 gives the NestJS loader the same start-up failure. Row 31 is due to add its tests too. ADR-0042 adds a Go isolation test, which row 31 is due to cite as well.
 
 On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. Drop the fixed controller count from its convention test, so that an added version needs no test edit.
 

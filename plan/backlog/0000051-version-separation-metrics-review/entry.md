@@ -69,6 +69,12 @@ All probes ran against fixtures in the scratchpad (`/tmp/claude-0/s/572534827729
 - Row 25 (ADR-0041) makes the NestJS loader fail on a misnamed or broken version folder. Point the NestJS `badName` guard at `test/unit/load-version-modules.spec.ts`.
 - Re-cite the NestJS `configure-app.ts` ranges. The host rule moved the header lines, and `src/host-rule.ts` holds no version wiring.
 
+### Follow-up from row 26
+
+- Row 26 (ADR-0042) adds `src/go-versions/internal/versions/isolation_test.go`. Point the Go isolation guard at it.
+- Point the Go `badName` guard at the name table in `internal/versions/registry_test.go`.
+- Re-cite the Go `internal/app/app.go` ranges. The host rule moved the wiring lines.
+
 ## Suggested Action
 
 Roadmap row 31 (`0000043-metrics-tool-improvement`) picks up this entry. Check each finding again on `main`. Fix it test-first, or accept it in the row ADR under ADR-0038.

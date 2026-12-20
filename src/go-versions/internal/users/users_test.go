@@ -96,8 +96,63 @@ func TestInvalidIDEchoIsCapped(t *testing.T) {
 	long := strings.Repeat("a", 200)
 	rec := httptest.NewRecorder()
 	Handler(NewSeedStore(), func(u User) any { return u }).ServeHTTP(rec, httptest.NewRequest("GET", "/users/"+long, nil))
-	want := `{"error":{"code":"INVALID_ID","message":"The id \"` + strings.Repeat("a", 64) + `...\" is not an integer."}}` + "\n"
+	want := `{"error":{"code":"INVALID_ID","message":"The id \"` + strings.Repeat("a", 64) + `...\" is not a whole number from 1 to 2147483647."}}` + "\n"
 	if rec.Code != 400 || rec.Body.String() != want {
 		t.Errorf("got %d %q; want 400 %q", rec.Code, rec.Body.String(), want)
+	}
+}
+
+// 0000038 REQ-002 AC-1: an id is [1-9][0-9]* and at most 2147483647.
+func TestParseID(t *testing.T) {
+	cases := []struct {
+		raw  string
+		want int
+		ok   bool
+	}{
+		{"1", 1, true},
+		{"42", 42, true},
+		{"2147483647", 2147483647, true},
+		{"0", 0, false},
+		{"01", 0, false},
+		{"001", 0, false},
+		{"+1", 0, false},
+		{"-1", 0, false},
+		{" 1", 0, false},
+		{"1 ", 0, false},
+		{"", 0, false},
+		{"2147483648", 0, false},
+		{"9999999999", 0, false},
+		{strings.Repeat("9", 400), 0, false},
+		{"١", 0, false},
+		{"1٢", 0, false},
+		{"1e3", 0, false},
+		{"0x1", 0, false},
+	}
+	for _, c := range cases {
+		got, ok := ParseID(c.raw)
+		if got != c.want || ok != c.ok {
+			t.Errorf("ParseID(%q) = %d, %v; want %d, %v", c.raw, got, ok, c.want, c.ok)
+		}
+	}
+}
+
+// 0000038 REQ-002 AC-1: a non-canonical id gets 400 INVALID_ID with the range message.
+func TestHandlerRejectsNonCanonicalID(t *testing.T) {
+	for _, raw := range []string{"+1", "001", "0", "2147483648"} {
+		rec := serve(t, "/users/"+raw)
+		want := `{"error":{"code":"INVALID_ID","message":"The id \"` + raw + `\" is not a whole number from 1 to 2147483647."}}` + "\n"
+		if rec.Code != 400 || rec.Body.String() != want {
+			t.Errorf("%s: got %d %q; want 400 %q", raw, rec.Code, rec.Body.String(), want)
+		}
+	}
+}
+
+// 0000038 REQ-001 AC-1: WriteError writes the shared envelope.
+func TestWriteError(t *testing.T) {
+	rec := httptest.NewRecorder()
+	WriteError(rec, http.StatusBadRequest, "HOST_NOT_ALLOWED", "No.")
+	want := `{"error":{"code":"HOST_NOT_ALLOWED","message":"No."}}` + "\n"
+	if rec.Code != 400 || rec.Body.String() != want || rec.Header().Get("Content-Type") != "application/json" {
+		t.Errorf("got %d %q %v", rec.Code, rec.Body.String(), rec.Header())
 	}
 }

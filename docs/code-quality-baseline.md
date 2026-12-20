@@ -12,7 +12,7 @@ The figures come from the sweep. The status column shows which entries a feature
 |---|---|---|---|---|---|---|---|---|
 | `python-fastapi-versions` | 98.1% | 87 | 0 | 4 | 5 | 2 | `plan/_archive/0000036-python-fastapi-improvement-2026-12-20/feature-brief.md` | closed by ADR-0040 |
 | `typescript-nestjs-versions` | 100% | 65 | 0 | 1 | 5 | 4 | `plan/_archive/0000037-typescript-nestjs-improvement-2026-12-20/feature-brief.md` | closed by ADR-0041 |
-| `go-versions` | 100% of `internal/`, 86.2% overall | 40 | 0 | 0 | 4 | 5 | `plan/backlog/0000046-go-review/` | open |
+| `go-versions` | 100% of `internal/`, 86.2% overall | 40 | 0 | 0 | 4 | 5 | `plan/_archive/0000038-go-improvement-2026-12-20/feature-brief.md` | closed by ADR-0042 |
 | `php-laravel-versions` | 93.9% | 59 | 1 | 0 | 5 | 3 | `plan/_archive/0000039-php-laravel-improvement-2026-12-20/feature-brief.md` | closed by ADR-0039: 100% of 90 lines, 108 tests |
 | `dotnet-aspnet-versions` | 100% | 86 | 0 | 0 | 7 | 2 | `plan/backlog/0000048-dotnet-aspnet-review/` | open |
 | `java-spring-versions` | 95.1% | 107 | 0 | 1 | 3 | 5 | `plan/backlog/0000049-java-spring-review/` | open |

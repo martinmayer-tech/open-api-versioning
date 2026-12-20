@@ -1,8 +1,10 @@
 package versions
 
 import (
+	"fmt"
 	"net/http"
 	"reflect"
+	"strings"
 	"testing"
 
 	"goversions/internal/users"
@@ -20,17 +22,28 @@ func TestRegisterStoresFactory(t *testing.T) {
 	}
 }
 
-// Covers REQ-003.
+// Covers REQ-003 AC-2.
 func TestRegisterPanicsOnBadName(t *testing.T) {
-	for _, name := range []string{"", "v", "V1", "v1a", "version1", "1"} {
-		func() {
+	for _, name := range []string{"", "v", "v0", "v01", "v007", "V1", "v1a", "version1", "1", "v-1"} {
+		t.Run(name, func(t *testing.T) {
 			defer func() {
-				if recover() == nil {
-					t.Errorf("Register(%q) did not panic", name)
+				msg, _ := recover().(string)
+				if msg == "" {
+					t.Fatalf("Register(%q) did not panic", name)
+				}
+				if !strings.Contains(msg, fmt.Sprintf("%q", name)) {
+					t.Errorf("panic %q does not name %q", msg, name)
 				}
 			}()
 			Registry{}.Register(name, stub)
-		}()
+		})
+	}
+}
+
+// Covers REQ-003 AC-2.
+func TestRegisterAcceptsCanonicalNames(t *testing.T) {
+	for _, name := range []string{"v1", "v9", "v10", "v100"} {
+		Registry{}.Register(name, stub)
 	}
 }
 

@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"strconv"
 )
 
 // User is the domain entity. Each version renders its own representation of it.
@@ -53,19 +52,42 @@ func Handler(svc Service, render func(User) any) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /users/{id}", func(w http.ResponseWriter, r *http.Request) {
 		raw := r.PathValue("id")
-		id, err := strconv.Atoi(raw)
-		if err != nil {
-			writeError(w, http.StatusBadRequest, "INVALID_ID", fmt.Sprintf("The id %q is not an integer.", capEcho(raw)))
+		id, ok := ParseID(raw)
+		if !ok {
+			WriteError(w, http.StatusBadRequest, "INVALID_ID", fmt.Sprintf("The id %q is not a whole number from 1 to %d.", capEcho(raw), maxID))
 			return
 		}
 		u, ok := svc.Get(id)
 		if !ok {
-			writeError(w, http.StatusNotFound, "USER_NOT_FOUND", fmt.Sprintf("No user has id %d.", id))
+			WriteError(w, http.StatusNotFound, "USER_NOT_FOUND", fmt.Sprintf("No user has id %d.", id))
 			return
 		}
 		writeJSON(w, http.StatusOK, render(u))
 	})
 	return mux
+}
+
+// maxID is the largest id, the 32-bit range that FastAPI and NestJS accept (ADR-0042).
+const maxID = 2147483647
+
+// ParseID accepts only the canonical form [1-9][0-9]* up to maxID.
+// It refuses a sign, a leading zero, white space, and non-ASCII digits.
+func ParseID(raw string) (int, bool) {
+	if raw == "" || len(raw) > len("2147483647") || raw[0] == '0' {
+		return 0, false
+	}
+	id := 0
+	for i := 0; i < len(raw); i++ {
+		c := raw[i]
+		if c < '0' || c > '9' {
+			return 0, false
+		}
+		id = id*10 + int(c-'0')
+	}
+	if id > maxID {
+		return 0, false
+	}
+	return id, true
 }
 
 // maxEcho caps the bytes of a rejected id that an error message quotes (ADR-0032).
@@ -79,7 +101,8 @@ func capEcho(raw string) string {
 	return raw[:maxEcho] + "..."
 }
 
-func writeError(w http.ResponseWriter, status int, code, message string) {
+// WriteError writes the shared JSON error envelope with the given status.
+func WriteError(w http.ResponseWriter, status int, code, message string) {
 	var body ErrorBody
 	body.Error.Code = code
 	body.Error.Message = message

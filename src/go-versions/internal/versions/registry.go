@@ -17,12 +17,13 @@ type Factory func(users.Service) http.Handler
 // Registry maps a version name such as "v1" to its Factory.
 type Registry map[string]Factory
 
-var namePattern = regexp.MustCompile(`^v[0-9]+$`)
+// namePattern takes v, then 1 to 9, then digits, so v0 and v01 never register.
+var namePattern = regexp.MustCompile(`^v[1-9][0-9]*$`)
 
 // Register stores f under name. It panics on a bad name, a duplicate, or a nil factory.
 func (r Registry) Register(name string, f Factory) {
 	if !namePattern.MatchString(name) {
-		panic(fmt.Sprintf("versions: name %q does not match v[0-9]+", name))
+		panic(fmt.Sprintf("versions: name %q does not match %s", name, namePattern))
 	}
 	if f == nil {
 		panic(fmt.Sprintf("versions: nil factory for %s", name))

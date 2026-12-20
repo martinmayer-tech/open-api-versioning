@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"go/format"
 	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 )
@@ -13,7 +14,12 @@ import (
 // VersionsImportPath is the import path of the folder that holds the vN packages.
 const VersionsImportPath = "goversions/internal/versions"
 
-var folderPattern = regexp.MustCompile(`^v[0-9]+$`)
+var (
+	// folderPattern takes v, then 1 to 9, then digits, as the registry does.
+	folderPattern = regexp.MustCompile(`^v[1-9][0-9]*$`)
+	// numberedPattern finds folders that look like versions, so v0 and v01 fail loudly.
+	numberedPattern = regexp.MustCompile(`^v[0-9]+$`)
+)
 
 // Generate lists the vN folders in dir and returns Go source that imports each one.
 func Generate(dir, importPath string) ([]byte, error) {
@@ -23,9 +29,13 @@ func Generate(dir, importPath string) ([]byte, error) {
 	}
 	var names []string
 	for _, e := range entries {
-		if e.IsDir() && folderPattern.MatchString(e.Name()) {
-			names = append(names, e.Name())
+		if !e.IsDir() || !numberedPattern.MatchString(e.Name()) {
+			continue
 		}
+		if !folderPattern.MatchString(e.Name()) {
+			return nil, fmt.Errorf("folder %s does not match %s", filepath.Join(dir, e.Name()), folderPattern)
+		}
+		names = append(names, e.Name())
 	}
 	slices.Sort(names) // gofmt keeps import lines in lexical order
 	var buf bytes.Buffer

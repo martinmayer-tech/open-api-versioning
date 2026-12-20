@@ -51,3 +51,20 @@ func TestWorkflowActionsPinExactReleases(t *testing.T) {
 		t.Error("no uses: lines found")
 	}
 }
+
+// 0000038 REQ-004 AC-3: push and pull_request trigger on main only.
+func TestWorkflowTriggersOnMainOnly(t *testing.T) {
+	branches := regexp.MustCompile(`(?m)^\s+branches:\s*(.*)$`)
+	found := branches.FindAllStringSubmatch(workflow(t), -1)
+	if len(found) != 2 {
+		t.Fatalf("found %d branches: lines; want 2 (push and pull_request)", len(found))
+	}
+	for _, m := range found {
+		if got := strings.TrimSpace(m[1]); got != "[ main ]" {
+			t.Errorf("branches: %s; want [ main ]", got)
+		}
+	}
+	if strings.Contains(workflow(t), "master") {
+		t.Error("workflow still names master")
+	}
+}

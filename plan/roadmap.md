@@ -39,8 +39,8 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 23 | 0000035-code-review-sweep | Code review sweep | Eight parallel reviews of engineering quality, unit coverage, and security file one backlog entry per component, under a shared improvement baseline ADR | shipped | [#28](https://github.com/martinmayer-tech/open-api-versioning/pull/28) |
 | 27 | 0000039-php-laravel-improvement | PHP Laravel code improvement | Each finding in the Laravel backlog entry ends fixed or accepted in an ADR | shipped | [#29](https://github.com/martinmayer-tech/open-api-versioning/pull/29) |
 | 24 | 0000036-python-fastapi-improvement | Python FastAPI code improvement | Each finding in the FastAPI backlog entry ends fixed or accepted in an ADR, the two comparison gaps included | shipped | [#30](https://github.com/martinmayer-tech/open-api-versioning/pull/30) |
-| 25 | 0000037-typescript-nestjs-improvement | TypeScript NestJS code improvement | Each finding in the NestJS backlog entry ends fixed or accepted in an ADR | active | - |
-| 26 | 0000038-go-improvement | Go code improvement | Each finding in the Go backlog entry ends fixed or accepted in an ADR | planned | - |
+| 25 | 0000037-typescript-nestjs-improvement | TypeScript NestJS code improvement | Each finding in the NestJS backlog entry ends fixed or accepted in an ADR | shipped | [#31](https://github.com/martinmayer-tech/open-api-versioning/pull/31) |
+| 26 | 0000038-go-improvement | Go code improvement | Each finding in the Go backlog entry ends fixed or accepted in an ADR | active | - |
 | 28 | 0000040-dotnet-aspnet-improvement | ASP.NET Core code improvement | Each finding in the ASP.NET Core backlog entry ends fixed or accepted in an ADR | planned | - |
 | 29 | 0000041-java-spring-improvement | Java Spring Boot code improvement | Each finding in the Spring Boot backlog entry ends fixed or accepted in an ADR | planned | - |
 | 30 | 0000042-rust-axum-improvement | Rust axum code improvement | Each finding in the axum backlog entry ends fixed or accepted in an ADR | planned | - |
@@ -108,3 +108,5 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-20T19:39:39Z: 0000036-python-fastapi-improvement set to active (first planned row).
 - 2026-12-20T20:07:20Z: 0000036-python-fastapi-improvement set to shipped (PR 30 squashed into main).
 - 2026-12-20T20:07:37Z: 0000037-typescript-nestjs-improvement set to active (first planned row).
+- 2026-12-20T20:27:03Z: 0000037-typescript-nestjs-improvement set to shipped (PR 31 squashed into main).
+- 2026-12-20T20:27:14Z: 0000038-go-improvement set to active (first planned row).

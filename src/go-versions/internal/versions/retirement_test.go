@@ -1,6 +1,7 @@
 package versions
 
 import (
+	"strings"
 	"testing"
 	"time"
 )
@@ -78,4 +79,15 @@ func TestPackageRetireAndAllRetirementsReturnACopy(t *testing.T) {
 	if _, ok := AllRetirements()["v9999"]; !ok {
 		t.Error("AllRetirements() returned the live map, not a copy")
 	}
+}
+
+// 0000038 security review: the Retire panic names the real name rule.
+func TestRetirePanicNamesTheRule(t *testing.T) {
+	defer func() {
+		msg, _ := recover().(string)
+		if !strings.Contains(msg, "^v[1-9][0-9]*$") {
+			t.Errorf("panic = %q; want it to name ^v[1-9][0-9]*$", msg)
+		}
+	}()
+	Retirements{}.Retire("v0", Retirement{DeprecatedAt: deprecated, SunsetAt: sunset})
 }

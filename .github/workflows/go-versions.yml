@@ -2,13 +2,13 @@ name: go-versions
 
 on:
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
     types: [ opened, synchronize, reopened ]
     paths:
       - 'src/go-versions/**'
       - '.github/workflows/go-versions.yml'
   push:
-    branches: [ main, master ]
+    branches: [ main ]
     paths:
       - 'src/go-versions/**'
       - '.github/workflows/go-versions.yml'

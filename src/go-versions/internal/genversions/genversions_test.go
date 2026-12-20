@@ -49,3 +49,45 @@ func TestGenerateFailsOnMissingFolder(t *testing.T) {
 		t.Error("Generate on a missing folder returned no error")
 	}
 }
+
+// Covers REQ-003 AC-2: a folder that looks like a version but is not canonical stops generation.
+func TestGenerateRefusesNonCanonicalVersionFolder(t *testing.T) {
+	for _, name := range []string{"v0", "v01", "v007"} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			for _, d := range []string{"v1", name} {
+				if err := os.Mkdir(filepath.Join(dir, d), 0o755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			_, err := Generate(dir, "example/versions")
+			if err == nil {
+				t.Fatalf("Generate accepted folder %s", name)
+			}
+			if !strings.Contains(err.Error(), filepath.Join(dir, name)) {
+				t.Errorf("error %q does not name folder %s", err, name)
+			}
+		})
+	}
+}
+
+// Covers REQ-003 AC-2: names that are not version folders are left out.
+func TestGenerateSkipsNonVersionFolders(t *testing.T) {
+	for _, name := range []string{"v", "V1", "v1a", "all", "vx"} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			for _, d := range []string{"v1", name} {
+				if err := os.Mkdir(filepath.Join(dir, d), 0o755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			src, err := Generate(dir, "example/versions")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if strings.Contains(string(src), `"example/versions/`+name+`"`) {
+				t.Errorf("output imports %s:\n%s", name, src)
+			}
+		})
+	}
+}

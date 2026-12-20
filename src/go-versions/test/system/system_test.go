@@ -2,11 +2,14 @@
 package system
 
 import (
+	"bufio"
 	"encoding/json"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -49,8 +52,8 @@ func TestContractOverTCP(t *testing.T) {
 		{"/api/v2/users/2", 200, `{"id":2,"givenName":"Alan","familyName":"Turing"}`},
 		{"/api/v1/users/999", 404, `{"error":{"code":"USER_NOT_FOUND","message":"No user has id 999."}}`},
 		{"/api/v2/users/999", 404, `{"error":{"code":"USER_NOT_FOUND","message":"No user has id 999."}}`},
-		{"/api/v1/users/abc", 400, `{"error":{"code":"INVALID_ID","message":"The id \"abc\" is not an integer."}}`},
-		{"/api/v2/users/abc", 400, `{"error":{"code":"INVALID_ID","message":"The id \"abc\" is not an integer."}}`},
+		{"/api/v1/users/abc", 400, `{"error":{"code":"INVALID_ID","message":"The id \"abc\" is not a whole number from 1 to 2147483647."}}`},
+		{"/api/v2/users/abc", 400, `{"error":{"code":"INVALID_ID","message":"The id \"abc\" is not a whole number from 1 to 2147483647."}}`},
 	}
 	for _, c := range cases {
 		status, body := fetch(t, base+c.path)
@@ -112,5 +115,62 @@ func TestLatencyP95(t *testing.T) {
 	t.Logf("p95 = %s", p95)
 	if p95 >= 50*time.Millisecond {
 		t.Errorf("p95 = %s; want under 50ms", p95)
+	}
+}
+
+// rawStatus sends raw bytes to the server at base and returns the status line.
+func rawStatus(t *testing.T, base, request string) string {
+	t.Helper()
+	conn, err := net.Dial("tcp", strings.TrimPrefix(base, "http://"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	_ = conn.SetDeadline(time.Now().Add(5 * time.Second))
+	if _, err := io.WriteString(conn, request); err != nil {
+		t.Fatal(err)
+	}
+	line, err := bufio.NewReader(conn).ReadString('\n')
+	if err != nil {
+		t.Fatal(err)
+	}
+	return strings.TrimSpace(line)
+}
+
+// 0000038 REQ-001 AC-3: an absolute-form target with a foreign authority gets 400.
+func TestAbsoluteFormTargetGets400(t *testing.T) {
+	base := start(t)
+	got := rawStatus(t, base, "GET http://attacker.example/api/v1/users/1 HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n")
+	if got != "HTTP/1.1 400 Bad Request" {
+		t.Errorf("status line = %q; want 400", got)
+	}
+}
+
+// 0000038 REQ-001: a request with two Host headers gets 400.
+func TestTwoHostHeadersGet400(t *testing.T) {
+	base := start(t)
+	got := rawStatus(t, base, "GET /api/v1/users/1 HTTP/1.1\r\nHost: localhost\r\nHost: attacker.example\r\nConnection: close\r\n\r\n")
+	if !strings.HasPrefix(got, "HTTP/1.1 400") {
+		t.Errorf("status line = %q; want 400", got)
+	}
+}
+
+// 0000038 REQ-001 AC-1: a foreign Host over TCP gets the JSON 400.
+func TestForeignHostOverTCP(t *testing.T) {
+	base := start(t)
+	req, err := http.NewRequest(http.MethodGet, base+"/api/v1/users/1", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Host = "attacker.example"
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+	want := `{"error":{"code":"HOST_NOT_ALLOWED","message":"The Host header is not a loopback name."}}` + "\n"
+	if res.StatusCode != 400 || string(body) != want || res.Header.Get("X-Content-Type-Options") != "nosniff" {
+		t.Errorf("got %d %q %v", res.StatusCode, body, res.Header)
 	}
 }

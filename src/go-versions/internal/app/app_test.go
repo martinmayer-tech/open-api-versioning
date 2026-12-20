@@ -2,9 +2,11 @@ package app
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -18,10 +20,17 @@ func (fakeService) Get(id int) (users.User, bool) {
 	return users.User{ID: id, GivenName: "Fake", FamilyName: "Person"}, true
 }
 
+// localRequest builds a request with an allowed Host, since httptest uses example.com.
+func localRequest(method, path string) *http.Request {
+	req := httptest.NewRequest(method, path, nil)
+	req.Host = "localhost"
+	return req
+}
+
 func get(t *testing.T, h http.Handler, path string) (int, map[string]any) {
 	t.Helper()
 	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+	h.ServeHTTP(rec, localRequest(http.MethodGet, path))
 	var body map[string]any
 	_ = json.Unmarshal(rec.Body.Bytes(), &body)
 	return rec.Code, body
@@ -89,7 +98,7 @@ func TestUnknownVersionOverTCPReturns404(t *testing.T) {
 func headers(t *testing.T, h http.Handler, method, path string) (int, http.Header) {
 	t.Helper()
 	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, httptest.NewRequest(method, path, nil))
+	h.ServeHTTP(rec, localRequest(method, path))
 	return rec.Code, rec.Header()
 }
 
@@ -142,7 +151,6 @@ func TestNewWithAddsDeclaredRetirement(t *testing.T) {
 		DeprecatedAt: time.Date(2030, 1, 1, 0, 0, 0, 0, time.UTC),
 		SunsetAt:     time.Date(2031, 1, 1, 0, 0, 0, 0, time.UTC),
 	})
-	ret.Retire("v7", ret["v3"])
 	h := NewWith(reg, ret, fakeService{})
 	code, hdr := headers(t, h, http.MethodGet, "/api/v3/users/7")
 	if code != 200 || hdr.Get("Deprecation") != "@1893456000" || hdr.Get("Sunset") != "Wed, 01 Jan 2031 00:00:00 GMT" {
@@ -151,7 +159,38 @@ func TestNewWithAddsDeclaredRetirement(t *testing.T) {
 	if _, hdr := headers(t, h, http.MethodGet, "/api/v4/users/7"); hdr.Get("Deprecation") != "" {
 		t.Errorf("v4 carries a retirement header: %v", hdr)
 	}
-	if code, _ := headers(t, h, http.MethodGet, "/api/v7/users/7"); code != 404 {
-		t.Errorf("GET /api/v7/users/7 = %d; want 404 for a retired but unregistered name", code)
+}
+
+// 0000038 GO-04: a retirement with no registered factory panics and names the version.
+func TestNewWithPanicsOnUnregisteredRetirement(t *testing.T) {
+	ret := versions.Retirements{}
+	ret.Retire("v7", versions.Retirement{
+		DeprecatedAt: time.Date(2030, 1, 1, 0, 0, 0, 0, time.UTC),
+		SunsetAt:     time.Date(2031, 1, 1, 0, 0, 0, 0, time.UTC),
+	})
+	defer func() {
+		msg := fmt.Sprint(recover())
+		if !strings.Contains(msg, `"v7"`) {
+			t.Errorf("panic = %q; want it to name \"v7\"", msg)
+		}
+	}()
+	NewWith(versions.Registry{}, ret, fakeService{})
+}
+
+// 0000038 security review: the retirement headers follow the cleaned path, so a
+// dot segment cannot carry v1 headers onto a redirect to v2.
+func TestRetirementHeadersFollowCleanedPath(t *testing.T) {
+	h := New(users.NewSeedStore())
+	cases := map[string]bool{
+		"/api/v1/../v2/users/1": false,
+		"/api/v2/../v1/users/1": true,
+		"/api/v1/./users/1":     true,
+		"/api/v2/../v1/":        true,
+	}
+	for path, want := range cases {
+		_, hdr := headers(t, h, http.MethodGet, path)
+		if got := hdr.Get("Deprecation") != ""; got != want {
+			t.Errorf("GET %s carries Deprecation = %v; want %v", path, got, want)
+		}
 	}
 }

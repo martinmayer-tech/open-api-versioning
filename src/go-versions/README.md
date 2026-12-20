@@ -40,6 +40,8 @@ go run ./cmd/server
 
 The server reads the `ADDR` environment variable. The default is `127.0.0.1:8080`. The host must be `localhost` or a loopback IP. Any other value, `:8080` included, stops the server with exit status 2, because the app has no auth (ADR-0004, ADR-0032). Call `http://127.0.0.1:8080/api/v1/users/1` to read a user.
 
+The app answers 400 `HOST_NOT_ALLOWED` to a request whose host is not `localhost`, `127.0.0.1`, or `[::1]`. The rule guards against DNS rebinding (ADR-0038, ADR-0042). The server sets header read, read, write, and idle timeouts and a 64 KiB header limit.
+
 ## Test
 
 ```bash
@@ -48,9 +50,9 @@ go test ./...
 
 ## Add a version
 
-1. Create `internal/versions/vN` with a package that has an `init()` calling `versions.Register`.
+1. Create a package folder `internal/versions/vN`, such as `v3`. Its name is `v`, a digit from 1 to 9, then any digits. Give the package an `init()` calling `versions.Register`.
 2. Run `go generate ./...` to rewrite `all_gen.go`.
 
-A test compares `all_gen.go` with fresh generator output, so a missed step fails the suite.
+A test compares `all_gen.go` with fresh generator output, so a missed step fails the suite. Another test runs `go list -deps` and fails if one version package imports another.
 
 See `docs/purpose.md` and `docs/interface-contract.md` for the contract.
