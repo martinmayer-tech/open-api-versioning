@@ -109,3 +109,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 2 cycles over three docs. It fixed a false claim about coverage gates, the Go coverage claim, and the Go audit tool. prose-check exit 0 (2026-12-20T19:13:35Z) (2026-12-20T19:13:35Z)
