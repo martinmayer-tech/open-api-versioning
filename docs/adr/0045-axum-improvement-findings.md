@@ -1,7 +1,7 @@
 ---
 title: "ADR 0045: axum review findings closed"
 summary: "Row 30 resolves all 8 findings of backlog entry 0000050 and three gaps from discovery. The host 400 gains its JSON body, and a misnamed version file stops the build."
-status: "proposed"
+status: "accepted"
 component: "rust-axum-versions"
 version: "0.30.0"
 ---
