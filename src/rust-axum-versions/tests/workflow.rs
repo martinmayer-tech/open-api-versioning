@@ -1,4 +1,4 @@
-//! Covers REQ-003 AC-3 of 0000030: the pinned, scheduled workflow.
+//! Covers REQ-003 AC-3 of 0000030 and REQ-004 AC-1 of 0000042: the pinned, scheduled workflow.
 
 use std::{fs, path::PathBuf};
 
@@ -34,4 +34,12 @@ fn every_action_pins_a_full_sha() {
         assert!(sha.bytes().all(|b| b.is_ascii_hexdigit()), "{line}");
         assert!(comment.starts_with('v'), "{line}");
     }
+}
+
+#[test]
+fn push_and_pull_request_trigger_on_main_only() {
+    // Covers REQ-004 AC-1.
+    let text = workflow();
+    assert_eq!(text.matches("    branches: [ main ]\n").count(), 2);
+    assert!(!text.contains("master"));
 }
