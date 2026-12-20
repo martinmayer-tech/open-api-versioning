@@ -79,3 +79,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3 (2026-12-20T21:53:38Z)
 - GREEN: U3 (2026-12-20T21:56:45Z)
 - Done: U3 (content, inline, none, 2026-12-20T21:56:45Z)
+- Rework: REQ-004 (U3): the ship check found the registry and dependency graph not updated. (2026-12-20T21:57:20Z)
