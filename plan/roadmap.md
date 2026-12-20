@@ -44,7 +44,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 28 | 0000040-dotnet-aspnet-improvement | ASP.NET Core code improvement | Each finding in the ASP.NET Core backlog entry ends fixed or accepted in an ADR | shipped | [#33](https://github.com/martinmayer-tech/open-api-versioning/pull/33) |
 | 29 | 0000041-java-spring-improvement | Java Spring Boot code improvement | Each finding in the Spring Boot backlog entry ends fixed or accepted in an ADR | shipped | [#34](https://github.com/martinmayer-tech/open-api-versioning/pull/34) |
 | 30 | 0000042-rust-axum-improvement | Rust axum code improvement | Each finding in the axum backlog entry ends fixed or accepted in an ADR | shipped | [#35](https://github.com/martinmayer-tech/open-api-versioning/pull/35) |
-| 31 | 0000043-metrics-tool-improvement | Metrics tool code improvement | Each finding in the metrics tool backlog entry ends fixed or accepted in an ADR, and the comparison stays current | planned | - |
+| 31 | 0000043-metrics-tool-improvement | Metrics tool code improvement | Each finding in the metrics tool backlog entry ends fixed or accepted in an ADR, and the comparison stays current | active | - |
 
 ## Change log
 
@@ -117,3 +117,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-20T21:42:00Z: 0000041-java-spring-improvement set to shipped (PR 34 squashed into main).
 - 2026-12-20T21:42:11Z: 0000042-rust-axum-improvement set to active (first planned row).
 - 2026-12-20T22:11:51Z: 0000042-rust-axum-improvement set to shipped (PR 35 squashed into main).
+- 2026-12-20T22:12:07Z: 0000043-metrics-tool-improvement set to active (first planned row).
