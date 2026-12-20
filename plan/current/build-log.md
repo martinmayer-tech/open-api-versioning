@@ -26,14 +26,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T19:00:54Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T19:03:24Z` |
+| Wall clock | `2` |
+| Wall clock (s) | `150` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
-| Agents spawned | `0` |
+| Agents spawned | `8` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - P0 exchange (scope): Q: what does the sweep ship? / A: eight backlog entries, ADR-0038, and a quality baseline doc. No application code changes. Source: roadmap row 23 and ADR-0029 as the model.
 - P0 exchange (coverage): Q: what coverage bar do rows 24 to 31 meet? / A: 90% line coverage gated in CI, matching the metrics tool gate. Where a toolchain cannot measure, the row ADR says why. Source: good practice and the existing metrics gate.
@@ -46,3 +46,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock complete. All four scenario paths captured.
 - Design confirmed: agent (2026-12-20T19:03:15Z)
 - Run speed: fast (2026-12-20T19:03:15Z)
+- Complete: P0 (2026-12-20T19:03:24Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T19:03:24Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
