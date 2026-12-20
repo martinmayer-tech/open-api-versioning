@@ -59,14 +59,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T20:50:05Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T21:01:45Z` |
+| Wall clock | `11` |
+| Wall clock (s) | `700` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U2 (2026-12-20T20:53:20Z)
 - GREEN: U2 (2026-12-20T20:53:37Z)
@@ -81,3 +81,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Tests run: REQ-003, REQ-004: IsolationTests, ConventionTests, LoopbackUrlsTests, EmptyIdTests, WorkflowTests (U2) (2026-12-20T21:00:19Z)
 - Rework: REQ-001 (U3): the metrics block went stale after the start-up checks moved the wiring lines (2026-12-20T21:01:44Z)
 - Tests run: full suite: all component suites passed, metrics 58 passed, 1 failed (stale block). Rerun of the metrics suite after --write: 59 passed, 0 failed (2026-12-20T21:01:44Z)
+- Complete: P2 (2026-12-20T21:01:45Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T21:01:45Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
