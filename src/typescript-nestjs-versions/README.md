@@ -37,6 +37,9 @@ Start-up stops with a `VersionFolderError` that names the folder in these cases 
 - a folder with no `version.module`
 - a module with no `VersionModule` class
 - a `RETIREMENT` that isn't a `Retirement`
+- a symbolic link under `src/versions`
+
+An empty versions folder also stops start-up.
 
 ## How dependency injection works
 
@@ -48,7 +51,7 @@ To retire a version, export `RETIREMENT` from its `version.module.ts`. The value
 
 ## How the host rule works
 
-The same middleware refuses a request unless it carries exactly one `Host` header with an allowed name. The allowed names are `localhost`, `127.0.0.1`, and `[::1]` in any letter case, with an optional port from 1 to 65535. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body, `nosniff`, and any retirement headers. Node keeps only the first `Host` header in `req.headers`, so `src/host-rule.ts` counts them in `req.rawHeaders` (ADR-0041).
+The same middleware refuses a request unless it carries exactly one `Host` header with an allowed name. The allowed names are `localhost`, `127.0.0.1`, and `[::1]` in any letter case, with an optional port from 1 to 65535. It also refuses an absolute-form target such as `http://host/path`, which carries its own authority. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body, `nosniff`, and any retirement headers. Node keeps only the first `Host` header in `req.headers`, so `src/host-rule.ts` counts them in `req.rawHeaders` (ADR-0041).
 
 ## Add version 3
 

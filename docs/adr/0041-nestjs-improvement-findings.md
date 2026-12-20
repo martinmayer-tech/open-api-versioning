@@ -48,7 +48,7 @@ The code review sweep filed 10 findings for the NestJS prototype in backlog entr
 
 **Risks:**
 - `evidence.json` lists the NestJS loud-failure guard as missing until row 31.
-- The loud loader adds 27 wiring lines, so NestJS drops to a three-way tie for second place on 14. Row 31 counts the guard, which takes NestJS to 13. Until then, its wiring figure also counts stale `configure-app.ts` ranges.
+- The loud loader adds 36 wiring lines, so NestJS drops to a three-way tie for second place on 14. Row 31 counts the guard, which takes NestJS to 13. Until then, its wiring figure also counts stale `configure-app.ts` ranges.
 
 ## Related ADRs
 

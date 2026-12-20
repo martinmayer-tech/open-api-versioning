@@ -102,3 +102,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Rework: REQ-001 (U1): P3 review, an absolute-form target dropped the retirement headers and skipped the host rule (2026-12-20T20:24:22Z)
+- Rework: REQ-002 (U2): P3 review, the loader skipped symlinks and empty folders in silence (2026-12-20T20:24:22Z)

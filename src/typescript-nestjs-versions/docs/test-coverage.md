@@ -1,6 +1,6 @@
 # Test Coverage - typescript-nestjs-versions
 
-**Line coverage of `src/`:** 100%, branch coverage 100% (160 tests, P2 full suite run). `src/main.ts` stays out of the count. `src/listen-address.ts` holds its logic and has its own tests.
+**Line coverage of `src/`:** 100%, branch coverage 100% (164 tests, P3 run). `src/main.ts` stays out of the count. `src/listen-address.ts` holds its logic and has its own tests.
 
 ## Test files
 
