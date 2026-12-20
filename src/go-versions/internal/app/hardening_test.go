@@ -23,7 +23,7 @@ func TestEveryResponseCarriesNosniff(t *testing.T) {
 	}
 	for _, c := range cases {
 		rec := httptest.NewRecorder()
-		h.ServeHTTP(rec, httptest.NewRequest(c.method, c.path, nil))
+		h.ServeHTTP(rec, localRequest(c.method, c.path))
 		if rec.Code != c.status {
 			t.Errorf("%s %s = %d; want %d", c.method, c.path, rec.Code, c.status)
 		}
