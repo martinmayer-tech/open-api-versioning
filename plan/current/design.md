@@ -36,6 +36,7 @@
 ## Component Paths
 - plan/
 - docs/
+- product.yml
 
 ## Scope
 - In: eight reviews, eight backlog entries, ADR-0038, `docs/code-quality-baseline.md` and its manifest, index links.
