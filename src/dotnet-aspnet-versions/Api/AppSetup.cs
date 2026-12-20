@@ -21,8 +21,9 @@ public static class AppSetup
         builder.Services.Insert(0, ServiceDescriptor.Singleton<IStartupFilter, SecurityHeadersStartupFilter>());
         builder.Services.PostConfigure<HostFilteringOptions>(options =>
         {
-            options.AllowedHosts = LoopbackUrls.AllowedHosts;
+            options.AllowedHosts = [.. LoopbackUrls.AllowedHosts];
             options.AllowEmptyHosts = false;
+            options.IncludeFailureMessage = false;
         });
         AddServices(builder.Services);
 

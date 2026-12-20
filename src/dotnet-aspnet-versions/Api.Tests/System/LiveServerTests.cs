@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.Net;
+using System.Net.Sockets;
+using System.Text;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
@@ -90,5 +92,61 @@ public sealed class LiveServerTests : IAsyncLifetime
         Assert.Equal("Wed, 30 Jun 2027 23:59:59 GMT", v1.Headers.GetValues("Sunset").Single());
         Assert.False(v2.Headers.Contains("Deprecation"));
         Assert.False(v2.Headers.Contains("Sunset"));
+    }
+
+    // Covers 0000040 REQ-002 over TCP: Kestrel or the host rule refuses each foreign authority.
+    [Theory]
+    [InlineData("GET http://evil.example/api/v1/users/1 HTTP/1.1\r\nHost: localhost\r\n")]
+    [InlineData("GET /api/v1/users/1 HTTP/1.1\r\nHost: localhost\r\nHost: evil.example\r\n")]
+    [InlineData("OPTIONS * HTTP/1.1\r\nHost: evil.example\r\n")]
+    [InlineData("GET /api/v1/users/1 HTTP/1.1\r\nHost: evil.example\r\n")]
+    [InlineData("GET /api/v1/users/1 HTTP/1.1\r\nHost:\r\n")]
+    [InlineData("GET /api/v1/users/1 HTTP/1.0\r\n")]
+    public async Task ForeignAuthorityGets400(string head)
+    {
+        var response = await SendRaw(head);
+
+        Assert.StartsWith("HTTP/1.1 400 ", response, StringComparison.Ordinal);
+    }
+
+    // Covers 0000040 REQ-002 AC-1 over TCP: a foreign host gets the JSON body and nosniff.
+    [Fact]
+    public async Task ForeignHostGetsTheJsonBodyOverTcp()
+    {
+        var response = await SendRaw("GET /api/v2/users/1 HTTP/1.1\r\nHost: evil.example:8080\r\n");
+        var parts = response.Split("\r\n\r\n", 2);
+
+        Assert.StartsWith("HTTP/1.1 400 ", response, StringComparison.Ordinal);
+        Assert.Contains("Content-Type: application/json", parts[0], StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("X-Content-Type-Options: nosniff", parts[0], StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("""{"error":{"code":"HOST_NOT_ALLOWED","message":"The Host header is not a loopback name."}}""", parts[1]);
+    }
+
+    // Covers 0000040 REQ-002 AC-2 over TCP.
+    [Fact]
+    public async Task LoopbackHostIsServedOverTcp()
+    {
+        var response = await SendRaw("GET /api/v2/users/1 HTTP/1.1\r\nHost: [::1]:5000\r\n");
+
+        Assert.StartsWith("HTTP/1.1 200 ", response, StringComparison.Ordinal);
+    }
+
+    // Covers 0000040 REQ-002 over TCP: a loopback OPTIONS * passes the host rule and reaches routing.
+    [Fact]
+    public async Task LoopbackAsteriskReachesRouting()
+    {
+        var response = await SendRaw("OPTIONS * HTTP/1.1\r\nHost: localhost\r\n");
+
+        Assert.StartsWith("HTTP/1.1 404 ", response, StringComparison.Ordinal);
+    }
+
+    private async Task<string> SendRaw(string head)
+    {
+        using var tcp = new TcpClient();
+        await tcp.ConnectAsync(IPAddress.Loopback, _client!.BaseAddress!.Port, TestContext.Current.CancellationToken);
+        var stream = tcp.GetStream();
+        await stream.WriteAsync(Encoding.ASCII.GetBytes(head + "Connection: close\r\n\r\n"), TestContext.Current.CancellationToken);
+        using var reader = new StreamReader(stream, Encoding.UTF8);
+        return await reader.ReadToEndAsync(TestContext.Current.CancellationToken);
     }
 }
