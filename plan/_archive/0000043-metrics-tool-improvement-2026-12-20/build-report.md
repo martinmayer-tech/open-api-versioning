@@ -1,3 +1,19 @@
+# Build report - 0000043-metrics-tool-improvement
+
+**Run speed:** fast
+
+## Phases
+
+| Phase | Agents | Model tier | Wall clock (min) | Wall clock (s) | Parallel batches |
+|-------|--------|------------|------------------|----------------|------------------|
+| P0 Discovery | 0 | primary | 1 | 84 | 0 |
+| P1 Plan | 0 | primary | 0 | 58 | 0 |
+| P2 Implement | 2 | primary | 10 | 600 | 2 |
+| P3 Validate and Accept | 2 | primary | 9 | 546 | 1 |
+| P4 Ship | 0 | primary | 0 | 14 | 0 |
+
+- The P4 time is provisional. `post-squash.mjs` closes it at the PR's close time.
+
 # Build Report - 0000043-metrics-tool-improvement
 
 **Run speed:** fast
@@ -29,3 +45,22 @@
 ## Inherited failures
 
 - Inherited failures: none.
+
+## Workflow governance
+
+| Metric | Value | Threshold | Result |
+|--------|-------|-----------|--------|
+| Rework loops per requirement (highest) | 1 (REQ-001) | 2 | ok |
+| `Blocked:` stops | 0 | 1 | ok |
+| Mid-pipeline design changes | 0 | 1 | ok |
+| Human corrections at gates | 0 | 2 | ok |
+| Longest CI run (seconds) | not measured | 420 | ok |
+
+Breaches: 0. The gate reports and does not block. Counts come from marker lines only.
+
+## Dispatch by class and tier
+
+| Class | Tier | Units | Rework |
+|-------|------|-------|--------|
+| code | primary | 2 | 2 |
+| content | inline | 1 | 0 |
