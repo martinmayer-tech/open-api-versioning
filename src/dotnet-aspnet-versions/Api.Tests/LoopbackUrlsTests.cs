@@ -22,9 +22,18 @@ public sealed class LoopbackUrlsTests(WebApplicationFactory<Program> factory) : 
     [InlineData("http://127.0.0.1:5000")]
     [InlineData("http://localhost:5000;http://[::1]:5001")]
     [InlineData("http://127.0.0.5:0")]
+    [InlineData("127.0.0.1:5000")]
+    [InlineData("http://LOCALHOST:5000")]
     public void LoopbackUrlsPass(string urls)
     {
         Assert.Empty(LoopbackUrls.Refused(Config(("urls", urls))));
+    }
+
+    // Covers 0000040 REQ-003: an HTTPS Kestrel endpoint on loopback passes.
+    [Fact]
+    public void LoopbackHttpsEndpointPasses()
+    {
+        Assert.Empty(LoopbackUrls.Refused(Config(("Kestrel:Endpoints:Https:Url", "https://localhost:5001"))));
     }
 
     // Covers 0000028 REQ-002 AC-2: an empty configuration keeps the localhost default.
@@ -45,6 +54,10 @@ public sealed class LoopbackUrlsTests(WebApplicationFactory<Program> factory) : 
     [InlineData("http_ports", "8080")]
     [InlineData("https_ports", "8443")]
     [InlineData("Kestrel:Endpoints:Http:Url", "http://0.0.0.0:5055")]
+    [InlineData("urls", "0.0.0.0:5000")]
+    [InlineData("urls", "http://[::1:5000")]
+    [InlineData("urls", "http://unix:/tmp/s")]
+    [InlineData("Kestrel:Endpoints:Https:Url", "https://0.0.0.0:5001")]
     public void OtherAddressesFail(string key, string value)
     {
         Assert.NotEmpty(LoopbackUrls.Refused(Config((key, value))));
