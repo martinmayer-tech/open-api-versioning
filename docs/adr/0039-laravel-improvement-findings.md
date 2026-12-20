@@ -1,7 +1,7 @@
 ---
 title: "ADR 0039: Laravel review findings closed"
 summary: "Row 27 fixes all nine findings of backlog entry 0000047, led by a dependency update that clears 26 advisories."
-status: "proposed"
+status: "accepted"
 component: "php-laravel-versions"
 version: "0.24.0"
 ---

@@ -20,7 +20,6 @@ The code review sweep filed nine findings for Laravel, one high. ADR-0038 requir
 ## Deviations
 
 - The P3 security review found open framework CORS and three smaller host rule gaps. A P3 rework fixed them. ADR-0039 replaces the CORS point of ADR-0010.
-- The design paths gained `product.yml` at the start of the run.
 
 ## Validation results
 
