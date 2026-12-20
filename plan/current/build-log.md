@@ -77,3 +77,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-20T20:12:52Z)
 - Done: U1 (code, primary, medium, 2026-12-20T20:13:11Z)
 - Done: U2 (code, primary, medium, 2026-12-20T20:13:24Z)
+- Rework: REQ-002 (U2): retirement.spec.ts expected a bad RETIREMENT to pass in silence (2026-12-20T20:14:10Z)

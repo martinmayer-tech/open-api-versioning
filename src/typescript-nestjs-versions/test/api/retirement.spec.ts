@@ -6,7 +6,11 @@ import * as path from 'path';
 import request from 'supertest';
 import { AppModule } from '../../src/app.module';
 import { configureApp } from '../../src/configure-app';
-import { loadRetirements, loadVersionModules } from '../../src/versions/load-version-modules';
+import {
+  VersionFolderError,
+  loadRetirements,
+  loadVersionModules,
+} from '../../src/versions/load-version-modules';
 import { Retirement } from '../../src/versions/retirement';
 
 const COMMON = require.resolve('@nestjs/common');
@@ -55,7 +59,6 @@ describe('0000011 retirement by convention', () => {
         'exports.RETIREMENT = new Retirement(new Date(Date.UTC(2030, 0, 1)), new Date(Date.UTC(2031, 0, 1)));',
       ),
     );
-    writeVersion(tmp, 'v4', versionSource(4, 'exports.RETIREMENT = { headers: () => ({}) };'));
     app = await buildApp(tmp);
   });
   afterAll(async () => {
@@ -70,10 +73,15 @@ describe('0000011 retirement by convention', () => {
     expect(res.headers['sunset']).toBe('Wed, 01 Jan 2031 00:00:00 GMT');
   });
 
-  it('req-002 a RETIREMENT that is not a Retirement is ignored', async () => {
-    expect(loadRetirements(tmp).has('v4')).toBe(false);
-    const res = await request(app.getHttpServer()).get('/api/v4/ping').expect(200);
-    expect(res.headers['deprecation']).toBeUndefined();
+  it('0000037 req-002 a RETIREMENT that is not a Retirement stops loading', () => {
+    const bad = fs.mkdtempSync(path.join(os.tmpdir(), 'retiring-'));
+    try {
+      writeVersion(bad, 'v4', versionSource(4, 'exports.RETIREMENT = { headers: () => ({}) };'));
+      expect(() => loadRetirements(bad)).toThrow(VersionFolderError);
+      expect(() => loadRetirements(bad)).toThrow('"v4"');
+    } finally {
+      fs.rmSync(bad, { recursive: true, force: true });
+    }
   });
 
   it('req-002 AC-2 v1 keeps its own headers next to the new version', async () => {
