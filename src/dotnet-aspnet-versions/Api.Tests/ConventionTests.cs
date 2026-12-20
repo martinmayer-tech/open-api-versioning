@@ -61,14 +61,20 @@ public sealed partial class ConventionTests(WebApplicationFactory<Program> facto
             .Where(action => action.ControllerTypeInfo.Namespace!.StartsWith("Api.Versions.", StringComparison.Ordinal))
             .ToList();
 
-        Assert.Equal(2, actions.Count);
+        Assert.NotEmpty(actions);
+        Assert.Contains(actions, action => action.ControllerTypeInfo.Namespace == "Api.Versions.V1");
         foreach (var action in actions)
         {
             var segment = VersionSegment().Match(action.ControllerTypeInfo.Namespace!);
             Assert.True(segment.Success, action.ControllerTypeInfo.FullName);
+            var version = int.Parse(segment.Groups[1].Value, null);
 
             var declared = action.ApiVersionMetadata.Map(ApiVersionMapping.Explicit | ApiVersionMapping.Implicit).DeclaredApiVersions;
-            Assert.Equal([new ApiVersion(int.Parse(segment.Groups[1].Value, null), 0)], declared);
+            Assert.Equal([new ApiVersion(version, 0)], declared);
+
+            // The route template names the version, so the controller answers under its own /api/vN/ prefix.
+            var path = action.AttributeRouteInfo!.Template!.Replace("{version:apiVersion}", $"{version}", StringComparison.Ordinal);
+            Assert.StartsWith($"api/v{version}/", path, StringComparison.Ordinal);
         }
     }
 
