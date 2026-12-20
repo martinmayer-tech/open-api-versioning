@@ -102,17 +102,33 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T19:31:01Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T19:37:38Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `397` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `3` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - Docs edit pass: 2 cycles over 10 docs. It fixed the host rule wording, a wrong CORS claim in ADR-0039, and the README test notes. prose-check exit 0 (2026-12-20T19:33:23Z) (2026-12-20T19:33:23Z)
 - Rework: REQ-003 (U5): P3 review found open framework CORS, a loose port pattern, and a 400 with no retirement headers (2026-12-20T19:35:12Z) (2026-12-20T19:35:12Z)
 - RED: U5 (2026-12-20T19:35:26Z)
 - GREEN: U5 (2026-12-20T19:35:41Z)
 - Done: U5 (code, primary, medium, 2026-12-20T19:35:58Z)
+- Complete: P3 (2026-12-20T19:37:38Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T19:37:38Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
