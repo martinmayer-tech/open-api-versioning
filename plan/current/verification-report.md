@@ -23,4 +23,4 @@
 
 ## Observation
 
-The `genversions` error repeats its prefix: `genversions: genversions: folder ...`. The security report lists it as a low finding.
+The `genversions` error repeated its prefix: `genversions: genversions: folder ...`. The agent fixed it test-first in P3.

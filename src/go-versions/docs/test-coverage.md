@@ -2,7 +2,7 @@
 
 **Statement coverage of `internal/`:** 100.0% (target 90% or more). Coverage of the whole module is 93.3%. The two `main` functions stay at 0%.
 
-**Test count:** 63 top-level tests, all passing under `-race`
+**Test count:** 66 top-level tests, all passing under `-race`
 
 ## Test files
 
@@ -20,7 +20,7 @@
 | `cmd/server/main_test.go` | unit | The server `run` function: a bad `ADDR`, a listen failure, and a clean stop |
 | `internal/app/app_test.go` | API | Mounting, one fake service across versions, the retirement headers, the unknown version 404, and the panic on a retirement with no factory |
 | `internal/app/host_test.go` | API | The host allowlist table and the `HOST_NOT_ALLOWED` 400 |
-| `internal/app/server_test.go` | unit | The server timeouts and header limit |
+| `internal/app/server_test.go` | unit | The server timeouts, the header limit, and the host rule on `OPTIONS *` |
 | `internal/app/hardening_test.go` | API | `nosniff` on every response, the mux 404 and 405 included |
 | `internal/app/listen_test.go` | unit | The loopback check on `ADDR` |
 | `test/system/system_test.go` | system | A live server over real HTTP and raw TCP, with an absolute-form target and two `Host` headers. The NFR-001 p95 latency check measured 120 µs on the build host |
