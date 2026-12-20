@@ -1,13 +1,10 @@
 """REQ-002 AC-2 and AC-3: a version package declares RETIREMENT, and only its responses carry the headers."""
 
-import sys
-from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 
-import app.api
 from app.main import create_app
 
 # The host rule refuses the TestClient default name `testserver`.
@@ -30,14 +27,6 @@ RETIREMENT = Retirement(
 def ping() -> dict[str, int]:
     return {"version": 3}
 """
-
-
-@pytest.fixture
-def extra_api_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
-    """Prepend tmp_path to app.api.__path__ and clean up the imported test package."""
-    monkeypatch.setattr(app.api, "__path__", [str(tmp_path), *app.api.__path__])
-    yield tmp_path
-    sys.modules.pop("app.api.v3", None)
 
 
 def test_req_002_declared_version_gets_its_headers(extra_api_path: Path) -> None:
