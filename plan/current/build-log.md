@@ -51,9 +51,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Wall clock (s) | `96` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
-| Agents spawned | `3` |
+| Agents spawned | `0` |
 | MCP calls | `0` |
-| Parallel task batches | `2` |
+| Parallel task batches | `0` |
 | Notes | `none` |
 - Complete: P1 (2026-12-20T20:11:05Z)
 
