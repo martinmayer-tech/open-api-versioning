@@ -19,7 +19,7 @@
 | REQ-003 AC-1: Versions stay apart | Test run in fresh processes | verified | `tests/api/test_isolation.py` passed 4 of 4. Each test starts its own `sys.executable` process |
 | REQ-003 AC-2: Planted import fails | Test run in fresh processes | verified | The planted `v9` case in the same file passed, so the helper reports a cross-version import |
 | REQ-004 AC-1: Static checks pass | CLI | verified | `ruff check` passed, `ruff format --check` found 41 files formatted, and `mypy` found no issues in 33 files |
-| REQ-004 AC-2: One version | CLI and a test | verified | `create_app().version` reads package metadata. `pyproject.toml`, `component.yml`, and the spec all read 0.4.0, and a test checks it |
+| REQ-004 AC-2: One version | CLI and a test | verified | `create_app().version` reads `pyproject.toml`, which a clean clone confirmed. `pyproject.toml`, `component.yml`, and the spec all read 0.4.0, and a test checks it |
 | REQ-004 AC-3: Main only | File inspection | verified | `.github/workflows/python-fastapi-versions.yml` lists `branches: [ main ]` for both `pull_request` and `push` |
 
 ## Other observations

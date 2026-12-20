@@ -116,3 +116,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-004 (U2): pyproject.toml kept 0.3.0 while component.yml and the spec moved to 0.4.0 (2026-12-20T19:56:05Z)
 - Rework: REQ-001 (U1): P3 review, a duplicate Host header and a WebSocket scope bypassed the host rule (2026-12-20T20:02:04Z)
 - Rework: REQ-002 (U1): P3 review, discovery skipped a vN folder with no __init__.py in silence (2026-12-20T20:02:09Z)
+- Rework: REQ-004 (U1): the clean clone found that CI has no package metadata, so the version reads pyproject.toml first (2026-12-20T20:03:40Z)

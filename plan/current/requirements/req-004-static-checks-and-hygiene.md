@@ -17,7 +17,7 @@ As a maintainer, I see ruff and mypy in CI, one version string, and shared test 
 
 ## Functional Requirements
 - `requirements-dev.lock` pins ruff and mypy with hashes. CI runs both, and a failure fails the job.
-- The app reads its version from the package metadata.
+- The app reads its version from `pyproject.toml` in a source checkout, else from the package metadata (P3 deviation, ADR-0040).
 - `conftest.py` files hold the shared `extra_api_path` and free-port helpers.
 - The workflow triggers on `main` only.
 

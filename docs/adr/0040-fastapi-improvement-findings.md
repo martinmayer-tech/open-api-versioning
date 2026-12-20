@@ -21,7 +21,7 @@ The code review sweep filed 11 findings for the FastAPI prototype in backlog ent
 - PY-04: a test imports each version package in a fresh process and fails if another version module loads.
 - PY-01: a pure ASGI layer answers 400 with a JSON error body to a foreign host. It allows `localhost`, `127.0.0.1`, and `[::1]`, with a port from 1 to 65535.
 - PY-05: the same ASGI layer wraps the whole app, so `nosniff` reaches every response, a 500 included. The retirement headers reach every v1 response.
-- PY-07: the app reads its version from the package metadata.
+- PY-07: the app reads its version from `pyproject.toml` in a source checkout, and from the package metadata once installed. CI installs only the locks, so a metadata-only read reports a placeholder there.
 - PY-11: ruff and mypy join the dev lock with hashes and run in CI.
 - PY-06, PY-09, PY-10: tests cover each branch, shared `conftest.py` files hold the helpers, and the workflow triggers on `main` only.
 - Row 31 refreshes the FastAPI guard evidence in `evidence.json`, because the metrics component owns that file.
