@@ -44,3 +44,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Scope Lock (error path): a foreign host gets a JSON 400, and a malformed v1 URL keeps its retirement headers [source: agent]
 - Scope Lock (cross-session continuity): no state, and each fix commits with its test [source: agent]
 - Scope Lock complete. All four scenario paths captured.
+- Design confirmed: agent (2026-12-20T19:19:22Z)
+- Run speed: fast (2026-12-20T19:19:22Z)
