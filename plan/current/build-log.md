@@ -77,3 +77,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-20T20:33:34Z)
 - Done: U1 (code, primary, medium, 2026-12-20T20:33:56Z)
 - Done: U2 (code, primary, medium, 2026-12-20T20:34:02Z)
+- RED: U3 (2026-12-20T20:35:00Z)
+- GREEN: U3 (2026-12-20T20:35:37Z)
+- Done: U3 (content, inline, none, 2026-12-20T20:35:37Z)
+- Tests run: REQ-001, REQ-002: internal/app, internal/users, cmd/server, test/system (U1) (2026-12-20T20:35:37Z)
+- Tests run: REQ-003, REQ-004: internal/versions, internal/genversions, cmd/genversions, test/system/ci_test.go (U2) (2026-12-20T20:35:37Z)
