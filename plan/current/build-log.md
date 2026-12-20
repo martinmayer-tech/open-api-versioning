@@ -70,14 +70,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T19:04:48Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T19:10:56Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `368` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `9` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `3` |
 | Notes | `none` |
 - RED: U1 (2026-12-20T19:05:18Z)
 - RED: U2 (2026-12-20T19:07:52Z)
@@ -92,3 +92,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-20T19:09:56Z)
 - Done: U3 (content, inline, none, 2026-12-20T19:09:56Z)
 - Tests run: REQ-003: docs-check check and ship (2026-12-20T19:09:56Z) (2026-12-20T19:09:56Z)
+- Tests run: full suite: 8 passed, 0 failed (2026-12-20T19:10:56Z) (2026-12-20T19:10:56Z)
+- Complete: P2 (2026-12-20T19:10:56Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T19:10:56Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
