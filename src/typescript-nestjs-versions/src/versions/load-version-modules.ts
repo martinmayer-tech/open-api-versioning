@@ -46,7 +46,7 @@ function versionFiles(dir: string): VersionFile[] {
     .map((entry) => entry.name);
   const misnamed = names.find((name) => !VERSION_DIR.test(name));
   if (misnamed !== undefined) {
-    throw new VersionFolderError(misnamed, 'is not named v1, v2 and so on');
+    throw new VersionFolderError(misnamed, 'is not named v, then 1 to 9, then digits');
   }
   return names
     .sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)))
