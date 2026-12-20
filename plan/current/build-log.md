@@ -62,14 +62,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T20:29:37Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T20:36:44Z` |
+| Wall clock | `7` |
+| Wall clock (s) | `427` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U2 (2026-12-20T20:32:16Z)
 - GREEN: U2 (2026-12-20T20:32:37Z)
@@ -82,3 +82,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (content, inline, none, 2026-12-20T20:35:37Z)
 - Tests run: REQ-001, REQ-002: internal/app, internal/users, cmd/server, test/system (U1) (2026-12-20T20:35:37Z)
 - Tests run: REQ-003, REQ-004: internal/versions, internal/genversions, cmd/genversions, test/system/ci_test.go (U2) (2026-12-20T20:35:37Z)
+- Tests run: full suite: 59 passed, 0 failed. Go: 63 top-level tests pass under -race, internal/ at 100.0% (2026-12-20T20:36:44Z)
+- Complete: P2 (2026-12-20T20:36:44Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T20:36:44Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
