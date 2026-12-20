@@ -1,0 +1,18 @@
+doc: docs/code-quality-baseline.md
+type: reference
+scope: Line coverage and review finding counts for each component, from the code review sweep, with the shared quality bar from ADR-0038.
+out_of_scope:
+  - "History of changes belongs in plan/changelog/."
+  - "Each finding in full belongs in its plan/backlog/ entry."
+sections:
+  - "Baseline by component"
+  - "Cross-cutting findings"
+  - "Quality bar"
+  - "Method"
+limits:
+  words: 900
+  list_items: 25
+owner: ravintio-implement
+update_when:
+  - "plan/backlog/**/entry.md"
+  - "src/**/component.yml"
