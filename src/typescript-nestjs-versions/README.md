@@ -8,9 +8,11 @@ A NestJS prototype that serves two major API versions of one users contract side
 
 ```text
 src/
-  main.ts                    bootstrap
+  main.ts                    bootstrap, exit code 1 on failure
+  listen-address.ts          127.0.0.1 and a checked PORT
+  host-rule.ts               loopback Host allowlist
   app.module.ts              AppModule.register()
-  configure-app.ts           prefix api, URI versioning, retirement and security headers
+  configure-app.ts           prefix api, URI versioning, headers, and the host rule
   users/                     user, UserService, in-memory repository, id pipe, not-found error and filter
     users-core.module.ts     UsersCoreModule exports UserService
   versions/
@@ -27,7 +29,14 @@ docs/                        component docs and openapi-spec.yaml
 
 ## How loading works
 
-`src/versions/load-version-modules.ts` reads the folders named `v` plus digits. It sorts them by number, requires each `version.module`, and returns its `VersionModule`. `AppModule.register()` adds them to its `imports`. `configureApp` sets the prefix `api` and URI versioning. No central list of versions exists.
+`src/versions/load-version-modules.ts` reads the folders under `src/versions` and sorts them by number. It requires each `version.module` and returns its `VersionModule`. `AppModule.register()` adds them to its `imports`. `configureApp` sets the prefix `api` and URI versioning. No central list of versions exists.
+
+Start-up stops with a `VersionFolderError` that names the folder in these cases (ADR-0041):
+
+- a folder name other than `v`, then 1 to 9, then digits, such as `v01` or `beta`
+- a folder with no `version.module`
+- a module with no `VersionModule` class
+- a `RETIREMENT` that isn't a `Retirement`
 
 ## How dependency injection works
 
@@ -35,7 +44,11 @@ docs/                        component docs and openapi-spec.yaml
 
 ## How version retirement works
 
-To retire a version, export `RETIREMENT` from its `version.module.ts`. The value is a `Retirement` from `src/versions/retirement.ts` that holds the deprecation and sunset dates. `loadRetirements()` reads each export. `configureApp` then registers one Express middleware before the routes. The middleware adds `Deprecation` and `Sunset` to every response under that version's path, errors included. The app keeps serving the version after the sunset. `src/versions/v1/version.module.ts` declares v1's dates (ADR-0021, ADR-0023).
+To retire a version, export `RETIREMENT` from its `version.module.ts`. The value is a `Retirement` from `src/versions/retirement.ts` that holds the deprecation and sunset dates. `loadRetirements()` reads each export. `configureApp` then registers one Express middleware before the routes. The middleware adds `Deprecation` and `Sunset` to every response under that version's path, errors included.
+
+## How the host rule works
+
+The same middleware refuses any request that lacks exactly one allowed `Host` header. The allowed names are `localhost`, `127.0.0.1`, and `[::1]`, with an optional port from 1 to 65535. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body, `nosniff`, and any retirement headers. Node keeps a second `Host` header out of `req.headers`, so `src/host-rule.ts` counts them in `req.rawHeaders` (ADR-0041). The app keeps serving the version after the sunset. `src/versions/v1/version.module.ts` declares v1's dates (ADR-0021, ADR-0023).
 
 ## Add version 3
 
@@ -48,6 +61,6 @@ npm ci
 npm run build && npm start
 ```
 
-`.npmrc` sets `ignore-scripts=true`, so `npm ci` runs no package install script. The server binds to `127.0.0.1` and listens on port 3000. Set `PORT` to use another port. Call `http://127.0.0.1:3000/api/v1/users/1` to read a user. Run the tests with `npm test`. Check types with `npm run typecheck`.
+`.npmrc` sets `ignore-scripts=true`, so `npm ci` runs no package install script. The server binds to `127.0.0.1` and listens on port 3000. Set `PORT` to a whole number from 1 to 65535 to use another port. Any other value stops start-up with exit code 1. CI runs Node 24, which `engines` names. Call `http://127.0.0.1:3000/api/v1/users/1` to read a user. Run the tests with `npm test`. Check types with `npm run typecheck`.
 
 See `docs/purpose.md` and `docs/interface-contract.md` for the contract.
