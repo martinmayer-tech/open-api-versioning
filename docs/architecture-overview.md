@@ -99,3 +99,4 @@ Each component owns its own user seed. `docs/decisions-index.md` lists every ADR
 - ADR-0021 to ADR-0028: v1 sends its retirement dates as `Deprecation` and `Sunset` headers.
 - ADR-0029 to ADR-0036: all seven prototypes close their security findings under one baseline. Each sends `nosniff`. All but NestJS start only on loopback (ADR-0036). FastAPI hashes its locks, and NestJS turns off install scripts.
 - ADR-0037: `version-separation-metrics` ranks the seven by six static measures, and CI checks the comparison document.
+- ADR-0038: each component gates 90% line coverage in CI. See `docs/code-quality-baseline.md`.
