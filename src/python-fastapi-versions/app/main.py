@@ -3,6 +3,7 @@
 import importlib
 import pkgutil
 import re
+import tomllib
 from collections.abc import Iterator, Mapping
 from importlib import metadata
 from pathlib import Path
@@ -19,10 +20,16 @@ from app.security import SecurityLayer
 
 VERSION_PACKAGE = re.compile(r"v[1-9][0-9]*")
 DISTRIBUTION = "python-fastapi-versions"
+PYPROJECT = Path(__file__).resolve().parents[1] / "pyproject.toml"
 
 
 def package_version() -> str:
-    """Return the installed package version, or a marked placeholder when no metadata exists."""
+    """Return the version from pyproject.toml in a source checkout, else the package metadata.
+
+    A marked placeholder covers an install with no metadata. pyproject.toml stays the one source either way.
+    """
+    if PYPROJECT.is_file():
+        return str(tomllib.loads(PYPROJECT.read_text())["project"]["version"])
     try:
         return metadata.version(DISTRIBUTION)
     except metadata.PackageNotFoundError:

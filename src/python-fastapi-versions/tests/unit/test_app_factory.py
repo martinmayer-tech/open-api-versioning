@@ -1,6 +1,8 @@
-"""REQ-003: version discovery by package convention. REQ-004: the app version comes from the package metadata."""
+"""REQ-003: discovery by package convention. REQ-004: the version comes from pyproject.toml or metadata."""
 
+import tomllib
 from importlib import metadata
+from pathlib import Path
 
 import pytest
 
@@ -22,13 +24,23 @@ def test_req_003_app_mounts_routes_under_api_prefix() -> None:
         assert any(path.startswith(f"/api/{name}/") for path in paths)
 
 
-def test_req_004_app_version_matches_package_metadata() -> None:
-    assert create_app().version == metadata.version("python-fastapi-versions")
+PYPROJECT = Path(__file__).resolve().parents[2] / "pyproject.toml"
 
 
-def test_req_004_missing_metadata_falls_back(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_req_004_app_version_matches_pyproject() -> None:
+    assert create_app().version == tomllib.loads(PYPROJECT.read_text())["project"]["version"]
+
+
+def test_req_004_installed_app_reads_package_metadata(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setattr("app.main.PYPROJECT", tmp_path / "absent.toml")
+    monkeypatch.setattr("app.main.metadata.version", lambda name: "9.8.7")
+    assert package_version() == "9.8.7"
+
+
+def test_req_004_missing_metadata_falls_back(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     def missing(name: str) -> str:
         raise metadata.PackageNotFoundError(name)
 
+    monkeypatch.setattr("app.main.PYPROJECT", tmp_path / "absent.toml")
     monkeypatch.setattr("app.main.metadata.version", missing)
     assert package_version() == "0.0.0+unknown"

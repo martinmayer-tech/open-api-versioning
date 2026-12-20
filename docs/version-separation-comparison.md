@@ -11,7 +11,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 <!-- metrics:start -->
 | Place | Prototype | Central refs | Wiring lines | v2 module lines | Retirement outside v1 | Add-a-version steps | Missing guards | Rank sum |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `python-fastapi-versions` | 0 (1) | 39 (1) | 20 (4) | 0 (1) | 0 (1) | 1 (2) | 10 |
+| 1 | `python-fastapi-versions` | 0 (1) | 40 (1) | 20 (4) | 0 (1) | 0 (1) | 1 (2) | 10 |
 | 2 | `typescript-nestjs-versions` | 0 (1) | 92 (3) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 13 |
 | 3 | `dotnet-aspnet-versions` | 0 (1) | 88 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
 | 4 | `php-laravel-versions` | 0 (1) | 107 (4) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 15 |
@@ -33,7 +33,7 @@ This criterion counts code lines outside the version folders that name a version
 
 This criterion counts code lines outside the version folders that find, register, or mount versions, or that add the retirement headers. `evidence.json` cites each file. Where a file also holds other code, it adds the exact line ranges. Less wiring means less custom code to own.
 
-- FastAPI shows 39 lines: `discover_versions` in `app/main.py` and the `Retirement` type. The figure is provisional. ADR-0040 moved code in `app/main.py` and added `app/security.py`, and roadmap row 31 is due to re-cite the line ranges.
+- FastAPI shows 40 lines: `discover_versions` in `app/main.py` and the `Retirement` type. The figure is provisional. ADR-0040 moved code in `app/main.py` and added `app/security.py`, and roadmap row 31 is due to re-cite the line ranges.
 - Go needs 174 lines. It adds a registry, a generator, and a command that runs the generator.
 - axum needs 150 lines. Rust has no run-time reflection, so a build script writes the module list.
 
