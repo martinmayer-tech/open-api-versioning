@@ -88,14 +88,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T21:58:19Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T22:09:39Z` |
+| Wall clock | `11` |
+| Wall clock (s) | `680` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Verification: 8 criteria verified on the binary, a build, or a run. The cap is not-verifiable live. (2026-12-20T21:59:33Z)
 - Docs edit pass: 8 fixes in 5 docs, 1 cycles, prose-check exit 0. (2026-12-20T22:00:28Z)
@@ -103,3 +103,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-003 (U1): security review F2, the binary test could leave a child running. A drop guard stops it. (2026-12-20T22:08:18Z)
 - Rework: REQ-002 (U2): security review F3 and F5, scratch folders refuse an existing path and the build error quotes names. (2026-12-20T22:08:18Z)
 - Clean clone: axum 71 passed at 96.3% of lines. fmt, clippy, metrics check, and 59 metrics tests pass. (2026-12-20T22:09:23Z)
+- Complete: P3 (2026-12-20T22:09:39Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T22:09:39Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
