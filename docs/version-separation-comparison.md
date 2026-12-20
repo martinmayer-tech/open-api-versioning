@@ -84,7 +84,7 @@ Use the FastAPI pattern as the reference design: one package per version, found 
 - `discover_versions` raises `VersionPackageError` at start-up for a folder such as `v2x` or a package with no `router`.
 - `tests/api/test_isolation.py` imports each version in a fresh process and checks which version modules load.
 
-The guard table reads `evidence.json`, which cites the tests that existed at review time. Roadmap row 31 is due to add these two tests to it.
+The guard table reads `evidence.json`, which cites the tests that existed at review time. Roadmap row 31 is due to add these two tests to it. ADR-0041 gives the NestJS loader the same start-up failure, which row 31 also adds.
 
 On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. Drop the fixed controller count from its convention test, so that an added version needs no test edit.
 

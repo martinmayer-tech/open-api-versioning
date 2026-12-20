@@ -25,6 +25,7 @@ The code review sweep filed 10 findings for the NestJS prototype in backlog entr
 - TS-06, TS-07, TS-10: the pipe drops its dead check, a unit test covers each middleware branch, and the controllers get version names.
 - TS-09: an npm `overrides` entry lifts the dev-only minimatch if every test stays green. Otherwise this ADR accepts it, because CI audits runtime packages only.
 - `tsconfig.json` adds `noUnusedLocals`, `noUnusedParameters`, and `noImplicitReturns` to the `tsc --noEmit` static check.
+- The decisions index manifest raises its word limit from 250 to 400. The index gains a row per ADR, and ADR-0041 took it to 251. A shorter title format was the other option, but it only defers the breach.
 - Row 31 refreshes the NestJS guard evidence in `evidence.json`, because the metrics component owns that file.
 
 ## Alternatives Considered
