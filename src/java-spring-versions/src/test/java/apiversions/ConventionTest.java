@@ -91,7 +91,7 @@ class ConventionTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"apiversions.versions.v1, 1", "apiversions.versions.v2, 2", "probe.versions.v12, 12"})
+    @CsvSource({"apiversions.versions.v1, 1", "apiversions.versions.v2, 2", "probe.versions.v12, 12", "versions.v3, 3"})
     void validVersionPackageGivesItsNumber(String packageName, String version) {
         assertThat(VersionedHandlerMapping.versionOf(packageName)).contains(version);
     }
@@ -104,7 +104,9 @@ class ConventionTest {
 
     // Covers REQ-003 AC-2 of 0000041: a name that looks like a version but breaks v[1-9][0-9]* stops start-up (ADR-0040).
     @ParameterizedTest
-    @ValueSource(strings = {"apiversions.versions.v01", "apiversions.versions.v0", "apiversions.versions.V2", "apiversions.versions.v2beta"})
+    @ValueSource(strings = {"apiversions.versions.v01", "apiversions.versions.v0", "apiversions.versions.V2", "apiversions.versions.v2beta",
+        "x.Versions.v1", "x.VERSIONS.v1", "x.versions.vx1", "x.versions.v_1", "x.versions.version1",
+        "x.versions.ver1", "x.versions.v\u0661"})
     void badVersionPackageNameThrowsNamingThePackage(String packageName) {
         assertThatIllegalStateException()
                 .isThrownBy(() -> VersionedHandlerMapping.versionOf(packageName))

@@ -94,14 +94,17 @@ class LiveServerTest {
         }
     }
 
-    // Covers REQ-001 AC-2 over TCP: Tomcat hands Spring the raw path, and the headers follow its second segment.
+    // Covers REQ-001 AC-2 over TCP: the headers follow the segments Spring routes on, a decoded /api included.
     @ParameterizedTest
     @CsvSource({
         "/api/v%31/users/1, false",
         "/api/v1/../v2/users/1, true",
         "/api/v2/../v1/users/1, false",
         "/api/v1;x=1/users/1, false",
-        "/api/v-1/users/1, true"
+        "/api/v-1/users/1, true",
+        "/%61pi/v1/users/1, true",
+        "/api;x/v1/users/1, true",
+        "/api;jsessionid=1/v1/users/1, true"
     })
     void retirementHeadersFollowTheRoutedPath(String target, boolean retiring) throws Exception {
         var response = exchange(target);

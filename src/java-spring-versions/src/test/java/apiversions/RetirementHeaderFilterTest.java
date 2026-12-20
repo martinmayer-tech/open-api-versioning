@@ -13,6 +13,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.server.PathContainer;
 import org.springframework.web.accept.ApiVersionStrategy;
 
 @SpringBootTest
@@ -54,6 +55,24 @@ class RetirementHeaderFilterTest {
     void aSegmentThatDoesNotParseNamesNoVersion(String path) {
         var filter = new RetirementHeaderFilter(List.of(new V1Retirement()), strategy);
 
-        assertThat(filter.retirementFor(path)).isEmpty();
+        assertThat(filter.retirementFor(PathContainer.parsePath(path))).isEmpty();
+    }
+
+    // Covers REQ-001 AC-2: only a path of the form /api/v{segment}/ can name a version.
+    @ParameterizedTest
+    @ValueSource(strings = {"", "/api/v1", "api/v1/users/1", "//api/v1/users/1", "/apix/v1/users/1", "/api//v1/users/1", "/api/x1/users/1"})
+    void aPathOutsideTheVersionShapeNamesNoVersion(String path) {
+        var filter = new RetirementHeaderFilter(List.of(new V1Retirement()), strategy);
+
+        assertThat(filter.retirementFor(PathContainer.parsePath(path))).isEmpty();
+    }
+
+    // Covers REQ-001 AC-2: Spring matches the first segment decoded and without parameters.
+    @ParameterizedTest
+    @ValueSource(strings = {"/api/v1/users/1", "/%61pi/v1/users/1", "/api;x/v1/users/1", "/api/v1.0/users/1"})
+    void anApiSegmentAsSpringMatchesItNamesTheVersion(String path) {
+        var filter = new RetirementHeaderFilter(List.of(new V1Retirement()), strategy);
+
+        assertThat(filter.retirementFor(PathContainer.parsePath(path))).isPresent();
     }
 }

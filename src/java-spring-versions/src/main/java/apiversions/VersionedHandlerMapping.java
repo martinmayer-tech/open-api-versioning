@@ -13,8 +13,12 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
  */
 public class VersionedHandlerMapping extends RequestMappingHandlerMapping {
 
-    /** A last segment under {@code versions} that starts like a version: v and a digit, in any case. */
-    private static final Pattern VERSION_LIKE = Pattern.compile("\\.versions\\.([vV][0-9].*)$");
+    /**
+     * A last segment that starts with v in any case and holds any digit, under a {@code versions}
+     * segment in any case. A top-level {@code versions} package counts too.
+     */
+    private static final Pattern VERSION_LIKE =
+            Pattern.compile("(?:^|\\.)((?i:versions))\\.([vV][^.]*\\p{Nd}[^.]*)$");
 
     private static final Pattern VERSION_NAME = Pattern.compile("v([1-9][0-9]*)");
 
@@ -32,8 +36,8 @@ public class VersionedHandlerMapping extends RequestMappingHandlerMapping {
         if (!candidate.find()) {
             return Optional.empty();
         }
-        var name = VERSION_NAME.matcher(candidate.group(1));
-        if (!name.matches()) {
+        var name = VERSION_NAME.matcher(candidate.group(2));
+        if (!candidate.group(1).equals("versions") || !name.matches()) {
             throw new IllegalStateException("Package " + packageName
                     + " looks like a version package but is not v, then 1 to 9, then digits");
         }
