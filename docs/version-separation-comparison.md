@@ -1,6 +1,6 @@
 # Version Separation Comparison
 
-The FastAPI prototype separates major API versions most cleanly and costs the least of the seven to maintain and govern. It has the lowest rank sum, 10. Laravel, NestJS, and ASP.NET Core share second place on 14, and the tie-break orders them. Go comes last with 23.
+FastAPI and ASP.NET Core separate major API versions most cleanly and cost the least of the seven to maintain and govern. They share the lowest rank sum, 9. NestJS follows on 12, and Go comes last with 23.
 
 `version-separation-metrics` measures each prototype from its code and from the cited facts in `src/version-separation-metrics/evidence.json` (ADR-0037). CI runs `node src/version-separation-metrics/cli.mjs --check`. The check fails the build when the table below differs from the code.
 
@@ -11,13 +11,13 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 <!-- metrics:start -->
 | Place | Prototype | Central refs | Wiring lines | v2 module lines | Retirement outside v1 | Add-a-version steps | Missing guards | Rank sum |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `python-fastapi-versions` | 0 (1) | 40 (1) | 20 (4) | 0 (1) | 0 (1) | 1 (2) | 10 |
-| 2 | `php-laravel-versions` | 0 (1) | 107 (3) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 14 |
-| 3 | `typescript-nestjs-versions` | 0 (1) | 128 (4) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 14 |
-| 4 | `dotnet-aspnet-versions` | 0 (1) | 104 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
-| 5 | `rust-axum-versions` | 0 (1) | 168 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
-| 6 | `java-spring-versions` | 0 (1) | 146 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
-| 7 | `go-versions` | 2 (7) | 191 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
+| 1 | `dotnet-aspnet-versions` | 0 (1) | 129 (4) | 16 (1) | 0 (1) | 0 (1) | 0 (1) | 9 |
+| 2 | `python-fastapi-versions` | 0 (1) | 59 (1) | 20 (4) | 0 (1) | 0 (1) | 0 (1) | 9 |
+| 3 | `typescript-nestjs-versions` | 0 (1) | 109 (3) | 26 (5) | 0 (1) | 0 (1) | 0 (1) | 12 |
+| 4 | `php-laravel-versions` | 0 (1) | 107 (2) | 19 (3) | 0 (1) | 0 (1) | 2 (7) | 15 |
+| 5 | `java-spring-versions` | 0 (1) | 146 (5) | 27 (6) | 0 (1) | 1 (5) | 0 (1) | 19 |
+| 6 | `rust-axum-versions` | 0 (1) | 171 (6) | 28 (7) | 0 (1) | 1 (5) | 0 (1) | 21 |
+| 7 | `go-versions` | 2 (7) | 207 (7) | 17 (2) | 0 (1) | 1 (5) | 0 (1) | 23 |
 <!-- metrics:end -->
 
 ## Criteria
@@ -33,11 +33,11 @@ This criterion counts code lines outside the version folders that name a version
 
 This criterion counts code lines outside the version folders that find, register, or mount versions, or that add the retirement headers. `evidence.json` cites each file. Where a file also holds other code, it adds the exact line ranges. Less wiring means less custom code to own.
 
-- FastAPI shows 40 lines: `discover_versions` in `app/main.py` and the `Retirement` type.
-- NestJS shows 128 lines, and ASP.NET Core shows 104.
-- Go shows 191 lines. It adds a registry, a generator, and a command that runs the generator.
-- axum needs 168 lines. Rust has no run-time reflection, so a build script writes the module list.
-- These five figures and the Spring Boot figure of 146 are provisional. ADR-0040 to ADR-0045 moved wiring lines, and row 31 is due to re-cite the ranges.
+- FastAPI has the least, 59 lines: `discover_versions` in `app/main.py`, the header code in `app/security.py`, and the `Retirement` type.
+- Laravel shows 107 lines, NestJS 109, ASP.NET Core 129, and Spring Boot 146.
+- axum needs 171 lines. Rust has no run-time reflection, so a build script writes the module list.
+- Go needs the most, 207 lines. It adds a registry, a generator, and a command that runs the generator.
+- A cited range counts wiring statements only, not imports (ADR-0046). Host rules and `nosniff` do not count.
 
 ### Version module size
 
@@ -54,9 +54,9 @@ This criterion checks whether the v1 folder itself declares the v1 deprecation a
 
 This criterion counts the edits outside the added folder that a third version needs, plus any extra command. `evidence.json` cites a file for each step.
 
-- FastAPI, NestJS, and Laravel need none.
+- FastAPI, NestJS, Laravel, and ASP.NET Core need none. ADR-0043 dropped the fixed controller count from the ASP.NET Core convention test.
 - Go needs `go generate`, as its README states.
-- Spring Boot and axum each need one test edit. A convention test asserts the exact count or list of versions: `ConventionTest.java` and `tests/convention.rs`. ASP.NET Core needed one in `ConventionTests.cs` until ADR-0043, and row 31 is due to recount it.
+- Spring Boot and axum each need one test edit. A convention test asserts the exact count or list of versions: `ConventionTest.java` and `tests/convention.rs`.
 - Every prototype also needs edits to its OpenAPI spec and its per-version tests. Those steps are the same for all seven, so the count leaves them out.
 
 ### Guard rails
@@ -67,28 +67,25 @@ This criterion counts the guard kinds that no cited test proves. It checks three
 2. Version modules do not import each other.
 3. A badly named version raises an error instead of passing in silence.
 
-axum proves all three. FastAPI and NestJS prove the first two. Go proves the first and third. ASP.NET Core, Spring Boot, and Laravel prove only the first.
+Six prototypes prove all three after rows 24 to 30. Laravel proves only the first.
 
 | Prototype | Joins with no edit | Versions stay apart | Bad name fails |
 |-----------|--------------------|---------------------|----------------|
-| axum | `tests/convention.rs` | `tests/convention.rs` | `tests/discovery_safety.rs` |
-| FastAPI | `tests/api/test_discovery.py` | `tests/api/test_discovery.py` | none |
-| NestJS | `test/api/loading.spec.ts` | `test/api/loading.spec.ts` | none |
-| Go | `internal/genversions/genversions_test.go` | none | `internal/versions/registry_test.go` |
-| ASP.NET Core | `Api.Tests/ConventionTests.cs` | none | none |
-| Spring Boot | `src/test/java/apiversions/ConventionTest.java` | none | none |
+| FastAPI | `tests/api/test_discovery.py` | `tests/api/test_isolation.py` | `tests/api/test_discovery.py` |
+| NestJS | `test/api/loading.spec.ts` | `test/api/loading.spec.ts` | `test/unit/load-version-modules.spec.ts` |
+| ASP.NET Core | `Api.Tests/ConventionTests.cs` | `Api.Tests/IsolationTests.cs` | `Api.Tests/StartupCheckTests.cs` |
+| Spring Boot | `src/test/java/apiversions/ConventionTest.java` | `src/test/java/apiversions/IsolationTest.java` | `src/test/java/apiversions/ApplicationTest.java` |
+| axum | `tests/convention.rs` | `tests/isolation.rs` | `tests/discovery_safety.rs` |
+| Go | `internal/genversions/genversions_test.go` | `internal/versions/isolation_test.go` | `internal/versions/registry_test.go` |
 | Laravel | `tests/Feature/VersionLoadingTest.php` | none | none |
 
 ## Recommendation
 
-Use the FastAPI pattern as the reference design: one package per version, found by name at start-up, with its retirement dates in the package. It needs no edit outside the added folder, and it has the least wiring code. ADR-0040 closes the two gaps this review found:
+FastAPI and ASP.NET Core share first place on the rank sum. The table lists ASP.NET Core first only by name order, so the choice depends on the stack (ADR-0046).
 
-- `discover_versions` raises `VersionPackageError` at start-up for a folder such as `v2x` or a package with no `router`.
-- `tests/api/test_isolation.py` imports each version in a fresh process and checks which version modules load.
+On a dynamic stack, use the FastAPI pattern as the reference design. Each version is one package, found by name at start-up, with its retirement dates in the package. It has the least wiring code and needs no edit outside the added folder. Start-up stops on a misnamed package, and a test proves that versions stay apart (ADR-0040).
 
-The guard table reads `evidence.json`, which cites the tests that existed at review time. Row 31 is due to add these two tests to it. ADR-0041 gives the NestJS loader the same start-up failure. Row 31 is due to add its tests too. ADR-0042 adds a Go isolation test, which row 31 is due to cite as well. ADR-0044 adds a Spring Boot start-up name check and isolation test.
-
-On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. ADR-0043 drops the fixed controller count from its convention test, so an added version needs no test edit. It also adds an isolation test and a start-up name check, which row 31 is due to cite.
+On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. An added version needs no test edit. Start-up stops on a bad namespace, and a test proves that versions stay apart (ADR-0043).
 
 Avoid the Go pattern if a team adds versions often. The generated import list and its extra command make it the costliest to govern.
 

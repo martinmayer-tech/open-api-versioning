@@ -17,7 +17,7 @@ The figures come from the sweep. The status column shows which entries a feature
 | `dotnet-aspnet-versions` | 100% | 86 | 0 | 0 | 7 | 2 | `plan/_archive/0000040-dotnet-aspnet-improvement-2026-12-20/feature-brief.md` | closed by ADR-0043 |
 | `java-spring-versions` | 95.1% | 107 | 0 | 1 | 3 | 5 | `plan/_archive/0000041-java-spring-improvement-2026-12-20/feature-brief.md` | closed by ADR-0044 |
 | `rust-axum-versions` | 94.55% | 48 | 0 | 0 | 4 | 4 | `plan/_archive/0000042-rust-axum-improvement-2026-12-20/feature-brief.md` | closed by ADR-0045 |
-| `version-separation-metrics` | 100% | 59 | 0 | 3 | 7 | 2 | `plan/backlog/0000051-version-separation-metrics-review/` | open |
+| `version-separation-metrics` | 100% | 59 | 0 | 3 | 7 | 2 | `plan/_archive/0000043-metrics-tool-improvement-2026-12-20/feature-brief.md` | closed by ADR-0046 |
 
 ## Cross-cutting findings
 
