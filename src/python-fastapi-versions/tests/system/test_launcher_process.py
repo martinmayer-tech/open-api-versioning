@@ -1,10 +1,10 @@
 """REQ-002 system tests: python -m app as a real process."""
 
 import os
-import socket
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import httpx2
@@ -13,20 +13,14 @@ import pytest
 COMPONENT_DIR = Path(__file__).resolve().parents[2]
 
 
-def _free_port() -> int:
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        return sock.getsockname()[1]
-
-
 def _env(**values: str) -> dict[str, str]:
     env = {key: value for key, value in os.environ.items() if key not in ("HOST", "PORT")}
     env.update(values)
     return env
 
 
-def test_req_002_ac_1_launcher_serves_on_loopback() -> None:
-    port = _free_port()
+def test_req_002_ac_1_launcher_serves_on_loopback(free_port: Callable[[], int]) -> None:
+    port = free_port()
     process = subprocess.Popen([sys.executable, "-m", "app"], cwd=COMPONENT_DIR, env=_env(PORT=str(port)))
     try:
         deadline = time.monotonic() + 10.0
@@ -45,11 +39,11 @@ def test_req_002_ac_1_launcher_serves_on_loopback() -> None:
         process.wait(timeout=5)
 
 
-def test_req_002_ac_2_launcher_refuses_a_non_loopback_host() -> None:
+def test_req_002_ac_2_launcher_refuses_a_non_loopback_host(free_port: Callable[[], int]) -> None:
     result = subprocess.run(
         [sys.executable, "-m", "app"],
         cwd=COMPONENT_DIR,
-        env=_env(HOST="0.0.0.0", PORT=str(_free_port())),
+        env=_env(HOST="0.0.0.0", PORT=str(free_port())),
         capture_output=True,
         text=True,
         timeout=10,

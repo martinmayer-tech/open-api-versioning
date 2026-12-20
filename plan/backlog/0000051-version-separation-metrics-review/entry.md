@@ -59,6 +59,11 @@ All probes ran against fixtures in the scratchpad (`/tmp/claude-0/s/572534827729
 - README and docs/interface-contract.md match the CLI flags and exit codes, apart from VSM-03. docs/test-coverage.md (59 tests, 100% lines) matches the measured run.
 - `npm audit` and similar: not applicable (no dependencies).
 
+### Follow-up from row 24
+
+- Row 24 (ADR-0040) makes FastAPI start-up fail on a misnamed version package. Refresh the FastAPI guard evidence in `evidence.json`, so the comparison counts the loud-failure guard.
+- Re-cite the FastAPI `wiringFiles` ranges. ADR-0040 moved code in `app/main.py` and put the header wiring in `app/security.py`. Point the isolation guard at `tests/api/test_isolation.py`.
+
 ## Suggested Action
 
 Roadmap row 31 (`0000043-metrics-tool-improvement`) picks up this entry. Check each finding again on `main`. Fix it test-first, or accept it in the row ADR under ADR-0038.

@@ -3,17 +3,21 @@
 from collections.abc import Iterator
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.core.users import InMemoryUserRepository, User, UserService
 from app.deps import get_user_service
 from app.main import create_app
 
+# The host rule refuses the TestClient default name `testserver`.
+BASE_URL = "http://localhost"
+
 
 @pytest.fixture
 def client() -> Iterator[TestClient]:
     app = create_app()
-    with TestClient(app) as test_client:
+    with TestClient(app, base_url=BASE_URL) as test_client:
         yield test_client
     app.dependency_overrides.clear()
 
@@ -38,6 +42,7 @@ def test_req_001_non_integer_id_is_rejected(client: TestClient) -> None:
 
 def test_req_001_reads_through_user_service_dependency(client: TestClient) -> None:
     service = UserService(InMemoryUserRepository({5: User(5, "Grace", "Hopper")}))
+    assert isinstance(client.app, FastAPI)
     client.app.dependency_overrides[get_user_service] = lambda: service
     response = client.get("/api/v1/users/5")
     assert response.status_code == 200

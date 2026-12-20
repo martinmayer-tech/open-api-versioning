@@ -24,4 +24,3 @@ class Retirement:
             "Deprecation": f"@{int(self.deprecated_at.timestamp())}",
             "Sunset": format_datetime(self.sunset_at.astimezone(UTC), usegmt=True),
         }
-
