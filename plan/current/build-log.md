@@ -104,3 +104,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Rework: REQ-001 (U1): P3 review, an absolute-form target dropped the retirement headers and skipped the host rule (2026-12-20T20:24:22Z)
 - Rework: REQ-002 (U2): P3 review, the loader skipped symlinks and empty folders in silence (2026-12-20T20:24:22Z)
+- Tests run: clean clone of HEAD: NestJS audit 0, tsc clean, 164 tests at 100% lines and branches, metrics 59 passed, 0 failed (2026-12-20T20:24:43Z)
