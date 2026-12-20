@@ -37,10 +37,10 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 21 | 0000030-rust-axum-security | Rust axum security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000023) | shipped | [#24](https://github.com/martinmayer-tech/open-api-versioning/pull/24) |
 | 22 | 0000031-version-separation-comparison | Version separation comparison | A ranked, evidence-based comparison of how the seven prototypes separate versions, with a recommendation for the easiest to maintain and govern | shipped | [#26](https://github.com/martinmayer-tech/open-api-versioning/pull/26) |
 | 23 | 0000035-code-review-sweep | Code review sweep | Eight parallel reviews of engineering quality, unit coverage, and security file one backlog entry per component, under a shared improvement baseline ADR | active | - |
+| 27 | 0000039-php-laravel-improvement | PHP Laravel code improvement | Each finding in the Laravel backlog entry ends fixed or accepted in an ADR | planned | - |
 | 24 | 0000036-python-fastapi-improvement | Python FastAPI code improvement | Each finding in the FastAPI backlog entry ends fixed or accepted in an ADR, the two comparison gaps included | planned | - |
 | 25 | 0000037-typescript-nestjs-improvement | TypeScript NestJS code improvement | Each finding in the NestJS backlog entry ends fixed or accepted in an ADR | planned | - |
 | 26 | 0000038-go-improvement | Go code improvement | Each finding in the Go backlog entry ends fixed or accepted in an ADR | planned | - |
-| 27 | 0000039-php-laravel-improvement | PHP Laravel code improvement | Each finding in the Laravel backlog entry ends fixed or accepted in an ADR | planned | - |
 | 28 | 0000040-dotnet-aspnet-improvement | ASP.NET Core code improvement | Each finding in the ASP.NET Core backlog entry ends fixed or accepted in an ADR | planned | - |
 | 29 | 0000041-java-spring-improvement | Java Spring Boot code improvement | Each finding in the Spring Boot backlog entry ends fixed or accepted in an ADR | planned | - |
 | 30 | 0000042-rust-axum-improvement | Rust axum code improvement | Each finding in the axum backlog entry ends fixed or accepted in an ADR | planned | - |
@@ -101,3 +101,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-12T02:09:05Z: 0000031-version-separation-comparison set to shipped (PR 26 squashed into main).
 - 2026-12-20T19:00:05Z: added rows 23 to 31 (the human set a fourth goal: a code improvement exercise with unit coverage and security).
 - 2026-12-20T19:00:54Z: 0000035-code-review-sweep set to active (first planned row).
+- 2026-12-20T19:09:28Z: moved row 27 ahead of row 24 (its entry holds the only high finding, ADR-0038).

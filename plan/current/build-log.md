@@ -88,3 +88,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-20T19:09:16Z)
 - Done: U1 (content, inline, none, 2026-12-20T19:09:17Z)
 - Tests run: REQ-001: prose-check on eight entries, backlog-index (2026-12-20T19:09:17Z) (2026-12-20T19:09:17Z)
+- Deviation: ADR-0038 gains the host rule, the main-only trigger, and the Laravel-first order from the review results (2026-12-20T19:09:28Z) (2026-12-20T19:09:28Z)
