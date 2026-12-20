@@ -41,7 +41,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 24 | 0000036-python-fastapi-improvement | Python FastAPI code improvement | Each finding in the FastAPI backlog entry ends fixed or accepted in an ADR, the two comparison gaps included | shipped | [#30](https://github.com/martinmayer-tech/open-api-versioning/pull/30) |
 | 25 | 0000037-typescript-nestjs-improvement | TypeScript NestJS code improvement | Each finding in the NestJS backlog entry ends fixed or accepted in an ADR | shipped | [#31](https://github.com/martinmayer-tech/open-api-versioning/pull/31) |
 | 26 | 0000038-go-improvement | Go code improvement | Each finding in the Go backlog entry ends fixed or accepted in an ADR | shipped | [#32](https://github.com/martinmayer-tech/open-api-versioning/pull/32) |
-| 28 | 0000040-dotnet-aspnet-improvement | ASP.NET Core code improvement | Each finding in the ASP.NET Core backlog entry ends fixed or accepted in an ADR | active | - |
+| 28 | 0000040-dotnet-aspnet-improvement | ASP.NET Core code improvement | Each finding in the ASP.NET Core backlog entry ends fixed or accepted in an ADR | shipped | [#33](https://github.com/martinmayer-tech/open-api-versioning/pull/33) |
 | 29 | 0000041-java-spring-improvement | Java Spring Boot code improvement | Each finding in the Spring Boot backlog entry ends fixed or accepted in an ADR | planned | - |
 | 30 | 0000042-rust-axum-improvement | Rust axum code improvement | Each finding in the axum backlog entry ends fixed or accepted in an ADR | planned | - |
 | 31 | 0000043-metrics-tool-improvement | Metrics tool code improvement | Each finding in the metrics tool backlog entry ends fixed or accepted in an ADR, and the comparison stays current | planned | - |
@@ -112,3 +112,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-20T20:27:14Z: 0000038-go-improvement set to active (first planned row).
 - 2026-12-20T20:45:54Z: 0000038-go-improvement set to shipped (PR 32 squashed into main).
 - 2026-12-20T20:46:04Z: 0000040-dotnet-aspnet-improvement set to active (first planned row).
+- 2026-12-20T21:11:07Z: 0000040-dotnet-aspnet-improvement set to shipped (PR 33 squashed into main).
