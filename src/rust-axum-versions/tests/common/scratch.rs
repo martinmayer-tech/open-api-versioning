@@ -22,8 +22,8 @@ impl Scratch {
             "rust-axum-scratch-{name}-{}-{n}",
             std::process::id()
         ));
-        let _ = fs::remove_dir_all(&dir);
-        fs::create_dir_all(&dir).expect("the temp folder is writable");
+        // `create_dir` fails on an existing path, so a planted symlink cannot redirect the writes.
+        fs::create_dir(&dir).expect("a new folder in the temp folder");
         Scratch { dir }
     }
 

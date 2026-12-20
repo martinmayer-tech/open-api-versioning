@@ -70,7 +70,11 @@ pub fn check(dir: &Path) -> io::Result<Vec<u32>> {
         "{} holds misnamed version files: {}. A version file is named v, then 1 to 9, \
          then digits, then .rs in lower case",
         dir.display(),
-        names.join(", ")
+        names
+            .iter()
+            .map(|name| format!("{name:?}"))
+            .collect::<Vec<_>>()
+            .join(", ")
     )))
 }
 

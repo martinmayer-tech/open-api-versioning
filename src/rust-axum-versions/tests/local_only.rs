@@ -7,7 +7,8 @@ use std::{
 };
 
 use rust_axum_versions::{
-    AppState, MAX_CONNECTIONS, check_addr, is_local_host, serve, serve_with, users::SeedUserService,
+    AppState, CONNECTION_LIFETIME, MAX_CONNECTIONS, check_addr, is_local_host, serve, serve_with,
+    users::SeedUserService,
 };
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -146,6 +147,7 @@ async fn slow_clients_lose_the_connection() {
         AppState::new(SeedUserService),
         Duration::from_millis(500),
         MAX_CONNECTIONS,
+        CONNECTION_LIFETIME,
     ));
     let partial = time_to_close(addr, "GET /api/v1/users/1 HTTP/1.1\r\nHost: 127.0").await;
     let silent = time_to_close(addr, "").await;

@@ -81,6 +81,15 @@ fn check_fails_and_names_a_misnamed_file() {
 }
 
 #[test]
+fn check_quotes_each_name_so_it_cannot_forge_a_log_line() {
+    // Covers REQ-002 AC-1: a newline in a planted name stays escaped in the message.
+    let dir = Scratch::with_files("check-newline", &["v1.rs", "v2\nwarning: forged.rs"]);
+    let message = discover::check(dir.path()).unwrap_err().to_string();
+    assert!(!message.contains('\n'), "{message}");
+    assert!(message.contains("\"v2\\nwarning: forged.rs\""), "{message}");
+}
+
+#[test]
 fn check_names_every_misnamed_file() {
     // Covers REQ-002 AC-1.
     let dir = Scratch::with_files("check-many", &["v1.rs", "V2.rs", "v\u{661}.rs", "v1.0.rs"]);

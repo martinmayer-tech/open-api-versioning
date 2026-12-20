@@ -200,18 +200,29 @@ pub const HEADER_READ_TIMEOUT: Duration = Duration::from_secs(10);
 /// The most connections `serve` holds open at once (ADR-0036).
 pub const MAX_CONNECTIONS: usize = 256;
 
+/// The longest a connection stays open, so a client that never reads cannot hold a slot (ADR-0045).
+pub const CONNECTION_LIFETIME: Duration = Duration::from_secs(60);
+
 /// Serves the app on `listener` until the process stops.
 pub async fn serve(listener: TcpListener, state: AppState) -> io::Result<()> {
-    serve_with(listener, state, HEADER_READ_TIMEOUT, MAX_CONNECTIONS).await
+    serve_with(
+        listener,
+        state,
+        HEADER_READ_TIMEOUT,
+        MAX_CONNECTIONS,
+        CONNECTION_LIFETIME,
+    )
+    .await
 }
 
-/// Serves the app with the host layer, a header read timeout, and a cap of `max_connections`.
-/// A new connection waits in the listen queue while the cap is full.
+/// Serves the app with the host layer, a header read timeout, a cap of `max_connections`,
+/// and a total `connection_lifetime`. A new connection waits in the listen queue while the cap is full.
 pub async fn serve_with(
     listener: TcpListener,
     state: AppState,
     header_read_timeout: Duration,
     max_connections: usize,
+    connection_lifetime: Duration,
 ) -> io::Result<()> {
     eprintln!("rust-axum-versions listening on {}", listener.local_addr()?);
     let router = with_nosniff(local_only(app(state)));
@@ -231,11 +242,11 @@ pub async fn serve_with(
         };
         let service = TowerToHyperService::new(router.clone());
         tokio::spawn(async move {
-            let _ = http1::Builder::new()
+            let connection = http1::Builder::new()
                 .timer(TokioTimer::new())
                 .header_read_timeout(header_read_timeout)
-                .serve_connection(TokioIo::new(stream), service)
-                .await;
+                .serve_connection(TokioIo::new(stream), service);
+            let _ = tokio::time::timeout(connection_lifetime, connection).await;
             drop(permit);
         });
     }

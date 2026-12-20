@@ -3,13 +3,23 @@
 use std::{net::SocketAddr, process::Command, time::Duration};
 
 use rust_axum_versions::{
-    AppState, HEADER_READ_TIMEOUT, serve, serve_with, users::SeedUserService,
+    AppState, CONNECTION_LIFETIME, HEADER_READ_TIMEOUT, serve, serve_with, users::SeedUserService,
 };
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
     time::timeout,
 };
+
+/// Stops the child process on drop, so a failed assertion leaves no server running.
+struct ChildGuard(std::process::Child);
+
+impl Drop for ChildGuard {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
 
 /// The longest any step may wait, so no test can hang.
 const BOUND: Duration = Duration::from_secs(5);
@@ -46,6 +56,7 @@ async fn a_full_cap_holds_the_next_connection() {
         AppState::new(SeedUserService),
         HEADER_READ_TIMEOUT,
         2,
+        CONNECTION_LIFETIME,
     ));
     let first = send(addr, "GET /api/v1/users/1 HTTP/1.1\r\nHost: loc").await;
     let _second = send(addr, "GET /api/v1/users/1 HTTP/1.1\r\nHost: loc").await;
@@ -96,25 +107,52 @@ async fn the_binary_serves_on_a_free_loopback_port() {
         .unwrap()
         .local_addr()
         .unwrap();
-    let mut child = Command::new(env!("CARGO_BIN_EXE_rust-axum-versions"))
-        .env("ADDR", addr.to_string())
-        .stderr(std::process::Stdio::null())
-        .spawn()
-        .expect("the binary starts");
+    let _child = ChildGuard(
+        Command::new(env!("CARGO_BIN_EXE_rust-axum-versions"))
+            .env("ADDR", addr.to_string())
+            .stderr(std::process::Stdio::null())
+            .spawn()
+            .expect("the binary starts"),
+    );
     let mut reply = None;
     for _ in 0..50 {
         if let Ok(Ok(mut stream)) = timeout(BOUND, TcpStream::connect(addr)).await {
-            stream.write_all(REQUEST.as_bytes()).await.unwrap();
-            reply = first_reply(&mut stream, BOUND).await;
+            if stream.write_all(REQUEST.as_bytes()).await.is_ok() {
+                reply = first_reply(&mut stream, BOUND).await;
+            }
             break;
         }
         tokio::time::sleep(Duration::from_millis(100)).await;
     }
-    child.kill().unwrap();
-    child.wait().unwrap();
     assert!(
         reply
             .expect("the binary answers")
             .starts_with("HTTP/1.1 200")
     );
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_held_connection_closes_at_its_lifetime() {
+    // Covers REQ-003 AC-1: a connection that never ends frees its slot at the lifetime limit.
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let addr = listener.local_addr().unwrap();
+    let server = tokio::spawn(serve_with(
+        listener,
+        AppState::new(SeedUserService),
+        HEADER_READ_TIMEOUT,
+        1,
+        Duration::from_secs(1),
+    ));
+    let mut holder = send(
+        addr,
+        "GET /api/v1/users/1 HTTP/1.1\r\nHost: localhost\r\n\r\n",
+    )
+    .await;
+    assert!(first_reply(&mut holder, BOUND).await.is_some());
+    let mut next = send(addr, REQUEST).await;
+    let reply = first_reply(&mut next, BOUND)
+        .await
+        .expect("a reply once the held connection ends");
+    assert!(reply.starts_with("HTTP/1.1 200"), "{reply:?}");
+    server.abort();
 }
