@@ -35,3 +35,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog pickup: 0000045 pulled in. 0000046 and 0000048 to 0000051 left for later rows. (2026-12-20T20:09:12Z)
+- P0 exchange (discovery): Q: skip or fail on a vN folder with no version.module? / A: fail at start-up and name the folder. Source: ADR-0040 and the ADR-0037 guard kinds. (2026-12-20T20:09:12Z)
+- P0 exchange (security): Q: trust req.headers.host? / A: no. Node keeps two Host headers, so the rule counts rawHeaders. Source: discovery probe. (2026-12-20T20:09:13Z)
+- Design confirmed: agent (2026-12-20T20:09:17Z)

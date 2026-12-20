@@ -16,8 +16,8 @@ The NestJS prototype ranks second for version separation. The review found no Ho
 
 | Feature | User Stories | Priority | Wave |
 |---------|-------------|----------|------|
-| Host allowlist | As a maintainer, I see the app refuse a foreign or doubled `Host` with a JSON 400 that keeps its headers, so that a rebinding page cannot read the API | must-have | 1 |
-| Loud version loading | As a maintainer, I see start-up fail and name a misnamed or broken version folder, so that no version vanishes or crashes without a clear cause | must-have | 1 |
+| Host allowlist | As a maintainer, I see a foreign or doubled `Host` get a JSON 400, so that no rebinding page reads the API | must-have | 1 |
+| Loud version loading | As a maintainer, I see start-up fail and name a broken version folder, so that no version vanishes without a clear cause | must-have | 1 |
 | Checked start-up | As a maintainer, I see a bad `PORT` stop start-up with a clear message, so that the app never binds a random port | must-have | 1 |
 | Toolchain and hygiene | As a maintainer, I see one Node major, `main`-only CI, stricter compiler checks, and distinct controller names, so that the code stays clean | should-have | 1 |
 
