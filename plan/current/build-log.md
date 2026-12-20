@@ -35,3 +35,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog pickup: 0000046 pulled in. 0000048 to 0000051 left for later rows. (2026-12-20T20:28:41Z)
+- P0 exchange (contract): Q: keep the id 400 text for +1 and 001? / A: no. One message names the range 1 to 2147483647, as FastAPI and NestJS accept. Source: GO-02 and ADR-0038. (2026-12-20T20:28:41Z)
+- P0 exchange (scope): Q: add an isolation test the entry does not list? / A: yes. The comparison names it as the Go gap, and ADR-0037 counts it. Source: north star. (2026-12-20T20:28:41Z)
+- Design confirmed: agent (2026-12-20T20:28:41Z)
