@@ -2,13 +2,13 @@ name: rust-axum-versions
 
 on:
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
     types: [ opened, synchronize, reopened ]
     paths:
       - 'src/rust-axum-versions/**'
       - '.github/workflows/rust-axum-versions.yml'
   push:
-    branches: [ main, master ]
+    branches: [ main ]
     paths:
       - 'src/rust-axum-versions/**'
       - '.github/workflows/rust-axum-versions.yml'

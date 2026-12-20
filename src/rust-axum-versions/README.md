@@ -8,7 +8,7 @@ An axum 0.8 prototype on Rust 1.100 that serves two major API versions of one us
 
 ```text
 build.rs                 runs the discovery rule and writes versions.rs to OUT_DIR
-build/discover.rs        the file convention, shared by build.rs and the convention tests
+build/discover.rs        the file convention, shared by build.rs and three test files
 src/
   lib.rs                 exports the modules and the app builder
   main.rs                binds 127.0.0.1:8080, or the loopback address in ADDR. It exits 2 on any other address
@@ -21,22 +21,26 @@ src/
   versions/v2.rs         Version and UserV2 for /api/v2
 tests/
   common/mod.rs          calls the app in process
+  common/scratch.rs      a temp folder that removes itself when the test ends
   v1.rs, v2.rs           per-version contract
   convention.rs          discovery rule, unknown versions, and one service swap
+  isolation.rs           no version file names another
   retirement.rs          Retirement header formats
   retirement_headers.rs  retirement headers on each response
   live_server.rs         real HTTP calls and the p95 latency check
   hardening.rs           nosniff and the echo cap
-  local_only.rs          the address rule, the host layer, and the slow client limits
-  discovery_safety.rs    symlinks, folders, and misnamed version files
+  local_only.rs          the address rule, the JSON host 400, and the slow client limits
+  server.rs              the connection cap, the bind failure, the connection lifetime, the default wrapper, and a live binary
+  manifest.rs            serde_json stays a test dependency
+  discovery_safety.rs    symlinks, folders, and the misnamed-file build failure
   workflow.rs            the pinned, scheduled workflow
 docs/                    component docs and openapi-spec.yaml
-Cargo.toml               axum, hyper, hyper-util, httpdate, tokio, serde, and serde_json on edition 2024
+Cargo.toml               axum, hyper, hyper-util, httpdate, tokio, and serde on edition 2024, with serde_json for tests
 ```
 
 ## How versioning works
 
-Rust has no runtime reflection, so the build script does the discovery (ADR-0018). `build.rs` lists each file in `src/versions/` whose name matches `v[1-9][0-9]*.rs`. It skips `v01.rs`, `V3.rs`, `mod.rs`, and every other name. It prints a `cargo::warning` for each skipped name that starts with `v` or `V` and ends in `.rs`. A symlink or folder with a version name fails the build (ADR-0036).
+Rust has no runtime reflection, so the build script does the discovery (ADR-0018). `build.rs` lists each file in `src/versions/` whose name matches `v[1-9][0-9]*.rs`. It skips `mod.rs` and other helper files. A `.rs` name that starts with `v` or `V` and holds a digit but breaks the rule fails the build. Examples are `v01.rs` and `V3.rs` (ADR-0045). A symlink or folder with a version name fails the build (ADR-0036).
 
 For each match, `build.rs` writes a `#[path]` module declaration to `OUT_DIR/versions.rs`. It also writes `versions::all()`, a list of version number and router in version order. `versions/mod.rs` includes that file.
 
@@ -62,7 +66,7 @@ cargo run
 
 Run the command from the component folder. The app binds `127.0.0.1:8080`. To bind another address, set `ADDR`, as in `ADDR=127.0.0.1:9000 cargo run`. To read a user, call `http://127.0.0.1:8080/api/v1/users/1`.
 
-The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It also answers 400 to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]`. It closes a connection that takes over 10 seconds to send its headers. It holds at most 256 connections (ADR-0036).
+The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It answers 400 with a JSON `HOST_NOT_ALLOWED` body to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]` (ADR-0045). A port in `Host` is optional and runs from 1 to 65535. It closes a connection that takes over 10 seconds to send its headers. It holds at most 256 connections and closes each one after 60 seconds (ADR-0036, ADR-0045).
 
 ## Test
 

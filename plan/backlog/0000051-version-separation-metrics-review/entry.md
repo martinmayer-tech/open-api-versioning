@@ -85,6 +85,12 @@ All probes ran against fixtures in the scratchpad (`/tmp/claude-0/s/572534827729
 - Row 29 (ADR-0044) adds `src/test/java/apiversions/IsolationTest.java` and a bad-name check in Spring Boot. Point both guards at their tests.
 - Re-cite the Spring Boot filter ranges. The safe-path and host changes moved the wiring lines.
 
+### Follow-up from row 30
+
+- Row 30 (ADR-0045) moves the axum isolation test to `tests/isolation.rs`. Point the axum isolation guard at it.
+- Point the axum `badName` guard at the `check` tests in `tests/discovery_safety.rs`. `build.rs` now fails the build on a misnamed file.
+- Re-cite the axum `src/app.rs` and `build/discover.rs` ranges. The host rule and the build check moved the wiring lines.
+
 ## Suggested Action
 
 Roadmap row 31 (`0000043-metrics-tool-improvement`) picks up this entry. Check each finding again on `main`. Fix it test-first, or accept it in the row ADR under ADR-0038.

@@ -6,7 +6,10 @@ use std::{
     time::{Duration, Instant},
 };
 
-use rust_axum_versions::{AppState, check_addr, serve, serve_with, users::SeedUserService};
+use rust_axum_versions::{
+    AppState, CONNECTION_LIFETIME, MAX_CONNECTIONS, check_addr, is_local_host, serve, serve_with,
+    users::SeedUserService,
+};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::{TcpListener, TcpStream},
@@ -143,11 +146,115 @@ async fn slow_clients_lose_the_connection() {
         listener,
         AppState::new(SeedUserService),
         Duration::from_millis(500),
+        MAX_CONNECTIONS,
+        CONNECTION_LIFETIME,
     ));
     let partial = time_to_close(addr, "GET /api/v1/users/1 HTTP/1.1\r\nHost: 127.0").await;
     let silent = time_to_close(addr, "").await;
     for waited in [partial, silent] {
         assert!(waited >= Duration::from_millis(300), "{waited:?}");
         assert!(waited < Duration::from_secs(5), "{waited:?}");
+    }
+}
+
+/// The exact refusal body that every prototype sends for a foreign host.
+const REFUSAL: &str =
+    r#"{"error":{"code":"HOST_NOT_ALLOWED","message":"The Host header is not a loopback name."}}"#;
+
+/// Asserts the reply is the JSON 400 refusal with `nosniff`.
+fn assert_refusal(request: &str, reply: &str) {
+    assert!(
+        reply.starts_with("HTTP/1.1 400"),
+        "{request:?} got {reply:?}"
+    );
+    let lower = reply.to_lowercase();
+    assert!(
+        lower.contains("content-type: application/json"),
+        "{request:?} got {reply:?}"
+    );
+    assert!(
+        lower.contains("x-content-type-options: nosniff"),
+        "{request:?}"
+    );
+    let body = reply.split_once("\r\n\r\n").map(|(_, body)| body);
+    assert_eq!(body, Some(REFUSAL), "{request:?}");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_refusal_carries_the_json_body() {
+    // Covers REQ-001 AC-1 and AC-2.
+    let addr = start().await;
+    for host in [
+        "evil.example",
+        "localhost:99999",
+        "localhost:0",
+        "localhost:080",
+        "localhost:",
+    ] {
+        let request = get_with_host(host);
+        let reply = exchange(addr, &request).await;
+        assert_refusal(&request, &reply);
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_port_bounds_get_through() {
+    // Covers REQ-001 AC-2.
+    let addr = start().await;
+    for host in ["localhost:65535", "[::1]:8080", "localhost:1"] {
+        let reply = exchange(addr, &get_with_host(host)).await;
+        assert!(reply.starts_with("HTTP/1.1 200"), "{host} got {reply:?}");
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn options_star_from_a_foreign_host_is_refused() {
+    // Covers REQ-001 AC-3.
+    let addr = start().await;
+    let request = "OPTIONS * HTTP/1.1\r\nHost: evil.example\r\nConnection: close\r\n\r\n";
+    let reply = exchange(addr, request).await;
+    assert_refusal(request, &reply);
+}
+
+#[test]
+fn host_rule_edge_cases() {
+    // Covers REQ-001 AC-2.
+    for value in [
+        "localhost",
+        "LOCALHOST",
+        "127.0.0.1",
+        "[::1]",
+        "localhost:1",
+        "localhost:65535",
+        "127.0.0.1:8080",
+        "[::1]:8080",
+    ] {
+        assert!(is_local_host(value), "{value}");
+    }
+    for value in [
+        "",
+        ":",
+        ":80",
+        "localhost:",
+        "localhost:0",
+        "localhost:00",
+        "localhost:080",
+        "localhost:65536",
+        "localhost:99999",
+        "localhost:123456",
+        "localhost:+80",
+        "localhost:8a",
+        "localhost:80:80",
+        "[::1",
+        "[::1]:",
+        "[::1]80",
+        "::1",
+        "[::2]",
+        "localhost\u{e9}",
+        "localhost:\u{0663}",
+        "\u{e9}:80",
+        "evil.example",
+    ] {
+        assert!(!is_local_host(value), "{value}");
     }
 }

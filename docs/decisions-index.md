@@ -48,6 +48,7 @@
 | [ADR-0042](adr/0042-go-improvement-findings.md) | Go improvement findings | accepted |
 | [ADR-0043](adr/0043-aspnet-improvement-findings.md) | ASP.NET Core improvement findings | accepted |
 | [ADR-0044](adr/0044-spring-improvement-findings.md) | Spring Boot improvement findings | accepted |
+| [ADR-0045](adr/0045-axum-improvement-findings.md) | axum improvement findings | accepted |
 
 ## Status key
 

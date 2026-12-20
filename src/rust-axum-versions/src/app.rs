@@ -3,7 +3,7 @@
 use std::{io, net::SocketAddr, sync::Arc, time::Duration};
 
 use axum::{
-    Router,
+    Json, Router,
     extract::Request,
     http::{HeaderValue, StatusCode, header::HOST},
     middleware::{self, Next},
@@ -14,6 +14,7 @@ use hyper_util::{
     rt::{TokioIo, TokioTimer},
     service::TowerToHyperService,
 };
+use serde::Serialize;
 use tokio::{net::TcpListener, sync::Semaphore};
 
 use crate::{Retirement, users::UserService};
@@ -131,19 +132,47 @@ pub fn check_addr(addr: &str) -> Result<SocketAddr, String> {
 }
 
 /// Whether a `Host` value names `localhost`, `127.0.0.1`, or `[::1]`, with an optional port.
+/// A port runs from 1 to 65535 in ASCII digits with no leading zero.
 pub fn is_local_host(value: &str) -> bool {
-    let value = value.to_ascii_lowercase();
-    let (host, port) = match value.rfind(':') {
-        Some(at) if !value[at..].contains(']') => (&value[..at], Some(&value[at + 1..])),
-        _ => (value.as_str(), None),
+    let (host, port) = match value.rsplit_once(':') {
+        Some((host, port)) if !port.contains(']') => (host, Some(port)),
+        _ => (value, None),
     };
-    let port_ok =
-        port.is_none_or(|p| (1..=5).contains(&p.len()) && p.bytes().all(|b| b.is_ascii_digit()));
-    port_ok && matches!(host, "localhost" | "127.0.0.1" | "[::1]")
+    let local = ["localhost", "127.0.0.1", "[::1]"]
+        .iter()
+        .any(|name| host.eq_ignore_ascii_case(name));
+    local && port.is_none_or(is_port)
 }
 
-/// Answers 400 with no body unless the request holds one local `Host` header, and any
-/// absolute-form target names a local host too. That stops a DNS rebinding page (ADR-0036).
+/// Whether `port` is a decimal port from 1 to 65535 with no leading zero.
+fn is_port(port: &str) -> bool {
+    port.bytes().all(|b| b.is_ascii_digit())
+        && !port.starts_with('0')
+        && port.parse::<u16>().is_ok_and(|n| n > 0)
+}
+
+/// The JSON body of the host refusal. It never echoes request data.
+#[derive(Serialize)]
+struct HostRefusal {
+    error: HostRefusalDetail,
+}
+
+#[derive(Serialize)]
+struct HostRefusalDetail {
+    code: &'static str,
+    message: &'static str,
+}
+
+const HOST_REFUSAL: HostRefusal = HostRefusal {
+    error: HostRefusalDetail {
+        code: "HOST_NOT_ALLOWED",
+        message: "The Host header is not a loopback name.",
+    },
+};
+
+/// Answers 400 with the `HOST_NOT_ALLOWED` JSON body unless the request holds one local `Host`
+/// header, and any absolute-form target names a local host too. That stops a DNS rebinding
+/// page (ADR-0036, ADR-0045).
 pub fn local_only(router: Router) -> Router {
     router.layer(middleware::from_fn(
         |request: Request, next: Next| async move {
@@ -159,7 +188,7 @@ pub fn local_only(router: Router) -> Router {
             if header_ok && target_ok {
                 next.run(request).await
             } else {
-                StatusCode::BAD_REQUEST.into_response()
+                (StatusCode::BAD_REQUEST, Json(HOST_REFUSAL)).into_response()
             }
         },
     ))
@@ -171,20 +200,33 @@ pub const HEADER_READ_TIMEOUT: Duration = Duration::from_secs(10);
 /// The most connections `serve` holds open at once (ADR-0036).
 pub const MAX_CONNECTIONS: usize = 256;
 
+/// The longest a connection stays open, so a client that never reads cannot hold a slot (ADR-0045).
+pub const CONNECTION_LIFETIME: Duration = Duration::from_secs(60);
+
 /// Serves the app on `listener` until the process stops.
 pub async fn serve(listener: TcpListener, state: AppState) -> io::Result<()> {
-    serve_with(listener, state, HEADER_READ_TIMEOUT).await
+    serve_with(
+        listener,
+        state,
+        HEADER_READ_TIMEOUT,
+        MAX_CONNECTIONS,
+        CONNECTION_LIFETIME,
+    )
+    .await
 }
 
-/// Serves the app with the host layer, a header read timeout, and a connection cap.
+/// Serves the app with the host layer, a header read timeout, a cap of `max_connections`,
+/// and a total `connection_lifetime`. A new connection waits in the listen queue while the cap is full.
 pub async fn serve_with(
     listener: TcpListener,
     state: AppState,
     header_read_timeout: Duration,
+    max_connections: usize,
+    connection_lifetime: Duration,
 ) -> io::Result<()> {
     eprintln!("rust-axum-versions listening on {}", listener.local_addr()?);
     let router = with_nosniff(local_only(app(state)));
-    let permits = Arc::new(Semaphore::new(MAX_CONNECTIONS));
+    let permits = Arc::new(Semaphore::new(max_connections));
     loop {
         let permit = Arc::clone(&permits)
             .acquire_owned()
@@ -200,11 +242,11 @@ pub async fn serve_with(
         };
         let service = TowerToHyperService::new(router.clone());
         tokio::spawn(async move {
-            let _ = http1::Builder::new()
+            let connection = http1::Builder::new()
                 .timer(TokioTimer::new())
                 .header_read_timeout(header_read_timeout)
-                .serve_connection(TokioIo::new(stream), service)
-                .await;
+                .serve_connection(TokioIo::new(stream), service);
+            let _ = tokio::time::timeout(connection_lifetime, connection).await;
             drop(permit);
         });
     }

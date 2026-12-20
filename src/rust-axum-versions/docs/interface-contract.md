@@ -55,7 +55,13 @@ The `with_retirements` middleware wraps the whole router and adds the headers af
 ## Security headers and hosts
 
 Every response carries `X-Content-Type-Options: nosniff` (ADR-0029, ADR-0036).
-The server accepts one `Host` header naming `localhost`, `127.0.0.1`, or `[::1]` with any port. A request with any other `Host`, no `Host`, two `Host` headers, or a foreign absolute-form target gets a 400 with no body.
+The server accepts one `Host` header naming `localhost`, `127.0.0.1`, or `[::1]`, with an optional port from 1 to 65535 and no leading zero. Any other request gets a 400 with this body (ADR-0045):
+
+```json
+{"error":{"code":"HOST_NOT_ALLOWED","message":"The Host header is not a loopback name."}}
+```
+
+The refusal covers a foreign `Host`, no `Host`, two `Host` headers, and a foreign absolute-form target. `OPTIONS *` with a foreign `Host` gets it too.
 
 ## Version aliases
 

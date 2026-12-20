@@ -1,5 +1,9 @@
 //! Calls the app in process and returns the status and the JSON body.
 
+// Some test binaries use only part of this helper.
+#[allow(dead_code)]
+pub mod scratch;
+
 use axum::{Router, body::Body, http::Request};
 use http_body_util::BodyExt;
 use rust_axum_versions::{AppState, app, users::SeedUserService};

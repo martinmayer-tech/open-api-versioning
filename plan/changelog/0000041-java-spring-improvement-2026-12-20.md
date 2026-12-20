@@ -2,7 +2,7 @@
 
 **Feature:** Spring Boot code improvement
 **Version:** 0.29.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#34](https://github.com/martinmayer-tech/open-api-versioning/pull/34). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
