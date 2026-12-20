@@ -28,7 +28,9 @@ export function configureApp(
     if (match) {
       for (const [name, value] of Object.entries(match.headers)) res.setHeader(name, value);
     }
-    if (countHostHeaders(req.rawHeaders) !== 1 || !isAllowedHost(req.headers.host)) {
+    // An absolute-form target such as http://host/path carries its own authority, so only origin-form passes.
+    const originForm = req.url === undefined || req.url.startsWith('/');
+    if (!originForm || countHostHeaders(req.rawHeaders) !== 1 || !isAllowedHost(req.headers.host)) {
       res.statusCode = 400;
       res.setHeader('Content-Type', 'application/json');
       res.end(HOST_NOT_ALLOWED);

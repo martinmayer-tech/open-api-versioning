@@ -76,4 +76,12 @@ describe('configureApp middleware', () => {
     expect(next).toHaveBeenCalledTimes(1);
     expect(headers['deprecation']).toBeDefined();
   });
+
+  it('0000037 P3 an absolute-form target gets the JSON 400, whatever its authority', () => {
+    for (const url of ['http://evil.example/api/v1/users/1', 'http://localhost/api/v1/users/1', '*']) {
+      const { next, res } = run({ url, rawHeaders: ['Host', 'localhost'], headers: { host: 'localhost' } });
+      expect(next).not.toHaveBeenCalled();
+      expect(res.statusCode).toBe(400);
+    }
+  });
 });
