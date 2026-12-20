@@ -176,3 +176,21 @@ func TestNewWithPanicsOnUnregisteredRetirement(t *testing.T) {
 	}()
 	NewWith(versions.Registry{}, ret, fakeService{})
 }
+
+// 0000038 security review: the retirement headers follow the cleaned path, so a
+// dot segment cannot carry v1 headers onto a redirect to v2.
+func TestRetirementHeadersFollowCleanedPath(t *testing.T) {
+	h := New(users.NewSeedStore())
+	cases := map[string]bool{
+		"/api/v1/../v2/users/1": false,
+		"/api/v2/../v1/users/1": true,
+		"/api/v1/./users/1":     true,
+		"/api/v2/../v1/":        true,
+	}
+	for path, want := range cases {
+		_, hdr := headers(t, h, http.MethodGet, path)
+		if got := hdr.Get("Deprecation") != ""; got != want {
+			t.Errorf("GET %s carries Deprecation = %v; want %v", path, got, want)
+		}
+	}
+}

@@ -1,6 +1,9 @@
 package app
 
 import (
+	"bufio"
+	"io"
+	"net"
 	"net/http"
 	"testing"
 	"time"
@@ -27,5 +30,30 @@ func TestNewServerSetsLimits(t *testing.T) {
 	}
 	if srv.MaxHeaderBytes != 64<<10 {
 		t.Errorf("MaxHeaderBytes = %d; want %d", srv.MaxHeaderBytes, 64<<10)
+	}
+}
+
+// 0000038 security review: OPTIONS * reaches the handler, so the host rule applies to it.
+func TestNewServerSendsOptionsStarToHandler(t *testing.T) {
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := NewServer(l.Addr().String(), allowHost(http.NotFoundHandler()))
+	go func() { _ = srv.Serve(l) }()
+	t.Cleanup(func() { _ = srv.Close() })
+	conn, err := net.Dial("tcp", l.Addr().String())
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	_, _ = io.WriteString(conn, "OPTIONS * HTTP/1.1\r\nHost: evil.example\r\nConnection: close\r\n\r\n")
+	resp, err := http.ReadResponse(bufio.NewReader(conn), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusBadRequest {
+		t.Errorf("OPTIONS * with a foreign host = %d; want 400", resp.StatusCode)
 	}
 }

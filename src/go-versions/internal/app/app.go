@@ -4,6 +4,7 @@ package app
 import (
 	"fmt"
 	"net/http"
+	"path"
 	"strings"
 
 	"goversions/internal/users"
@@ -58,8 +59,9 @@ func retiring(ret versions.Retirements, next http.Handler) http.Handler {
 		byPrefix["/api/"+name+"/"] = pair{d, s}
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+		clean := cleanPath(req.URL.Path)
 		for prefix, p := range byPrefix {
-			if strings.HasPrefix(req.URL.Path, prefix) {
+			if strings.HasPrefix(clean, prefix) {
 				w.Header().Set("Deprecation", p.deprecation)
 				w.Header().Set("Sunset", p.sunset)
 				break
@@ -67,4 +69,14 @@ func retiring(ret versions.Retirements, next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(w, req)
 	})
+}
+
+// cleanPath resolves dot segments the way the mux does before it redirects, and keeps
+// a trailing slash. The retirement headers then follow the path the client lands on.
+func cleanPath(p string) string {
+	c := path.Clean("/" + p)
+	if strings.HasSuffix(p, "/") && c != "/" {
+		c += "/"
+	}
+	return c
 }

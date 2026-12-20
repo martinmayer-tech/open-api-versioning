@@ -101,3 +101,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Notes | `none` |
 - Rework: REQ-003 (U2): the genversions error repeated its command prefix (2026-12-20T20:38:11Z)
 - Docs edit pass: 6 files changed in 3 cycles, one wrong timeout claim fixed, prose-check exit 0 (bb8ee77) (2026-12-20T20:38:55Z)
+- Rework: REQ-001 (U1): OPTIONS * skipped the host rule, and a dot segment carried v1 headers onto a v2 redirect (2026-12-20T20:41:53Z)
+- Rework: REQ-003 (U2): the Retire panic named the old v[0-9]+ rule (2026-12-20T20:41:53Z)
