@@ -1,6 +1,6 @@
 # Test Coverage - python-fastapi-versions
 
-**Line coverage of `app/`:** 98.5% (125 tests, P3 run). The subprocess tests run `app/__main__.py`, which in-process coverage does not count.
+**Line coverage of `app/`:** 98.6% (130 tests, P3 run). The subprocess tests run `app/__main__.py`, which in-process coverage does not count.
 
 ## Test files
 

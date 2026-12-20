@@ -30,6 +30,7 @@ docs/             component docs and OpenAPI spec
 Start-up stops with `VersionPackageError` if a module under `app.api` isn't a valid version package. The error names the module. These cases raise it (ADR-0040):
 
 - a plain module, or a package with a name such as `v01` or `beta`
+- a folder with no `__init__.py`, which Python would load as a namespace package
 - a package with no `APIRouter` named `router`
 - a `RETIREMENT` that isn't a `Retirement`
 
@@ -59,7 +60,7 @@ Call `http://127.0.0.1:8000/api/v1/users/1` to read a user. To run the tests, us
 
 ## How the host rule works
 
-`app/security.py` holds an ASGI layer that wraps the whole app, outside the error handler. It refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]`, with an optional port. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body. The layer adds `nosniff` to every response, a 500 included. It adds the retirement headers to each response under a retiring version's path (ADR-0040).
+`app/security.py` holds an ASGI layer that wraps the whole app, outside the error handler. It refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]`, with an optional port. A request with two `Host` headers gets the same refusal. A WebSocket handshake from a foreign host gets 403. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body. The layer adds `nosniff` to every response, a 500 included. It adds the retirement headers to each response under a retiring version's path (ADR-0040).
 
 The launcher accepts any 127.0.0.0/8 address, but the host rule names only `127.0.0.1`. A launch on `HOST=127.0.0.2` answers 400 to each request that sends that host.
 
