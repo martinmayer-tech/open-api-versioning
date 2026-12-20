@@ -62,3 +62,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: clean clone run exit 0, all eight suites pass (2026-12-20T19:03:52Z) (2026-12-20T19:03:52Z)
