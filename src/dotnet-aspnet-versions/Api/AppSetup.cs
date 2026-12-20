@@ -3,6 +3,8 @@ using Api.Versions;
 using Asp.Versioning;
 using Asp.Versioning.Conventions;
 using Microsoft.AspNetCore.HostFiltering;
+using Microsoft.AspNetCore.Mvc.ApplicationParts;
+using Microsoft.AspNetCore.Mvc.Controllers;
 
 namespace Api;
 
@@ -25,6 +27,9 @@ public static class AppSetup
         AddServices(builder.Services);
 
         var app = builder.Build();
+        CheckVersionNamespaces(ControllersOf(app.Services.GetRequiredService<ApplicationPartManager>()));
+        // Resolving once now makes a bad retirement stop the start (ADR-0043).
+        app.Services.GetRequiredService<RetiringVersions>();
         app.UseMiddleware<RetirementHeaders>();
         app.MapControllers();
         return app;
@@ -39,5 +44,25 @@ public static class AppSetup
         services
             .AddApiVersioning(options => options.ApiVersionReader = new UrlSegmentApiVersionReader())
             .AddMvc(options => options.Conventions.Add(new VersionByNamespaceConvention()));
+    }
+
+    /// <summary>Throws when a controller namespace under <c>Api.Versions</c> is not <c>V</c>, then 1 to 9, then digits (ADR-0040).</summary>
+    public static void CheckVersionNamespaces(IEnumerable<Type> controllers)
+    {
+        foreach (var type in controllers)
+        {
+            var ns = type.Namespace ?? string.Empty;
+            if (ns.StartsWith("Api.Versions.", StringComparison.Ordinal) && RetiringVersions.VersionOf(ns) is null)
+            {
+                throw new InvalidOperationException($"The controller namespace {ns} must be Api.Versions.V, then 1 to 9, then digits (ADR-0040).");
+            }
+        }
+    }
+
+    private static IEnumerable<Type> ControllersOf(ApplicationPartManager parts)
+    {
+        var feature = new ControllerFeature();
+        parts.PopulateFeature(feature);
+        return feature.Controllers.Select(type => type.AsType());
     }
 }
