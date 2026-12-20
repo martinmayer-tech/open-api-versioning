@@ -34,19 +34,44 @@ pub fn discover(dir: &Path) -> io::Result<Vec<u32>> {
     Ok(versions)
 }
 
-/// Lists each name in `dir` that looks like a version file but fails the `vN.rs` rule,
-/// such as `v01.rs`, `V2.rs`, or a number past `u32` (ADR-0036).
+/// True when a name tries to be a version file: it starts with `v` or `V`, ends in `.rs` in any
+/// case, and its stem holds a digit of any script. So `validate.rs` is a helper, not an attempt.
+fn is_version_attempt(name: &str) -> bool {
+    let lower = name.to_ascii_lowercase();
+    let Some(stem) = lower.strip_suffix(".rs") else {
+        return false;
+    };
+    stem.starts_with('v') && stem.chars().any(char::is_numeric)
+}
+
+/// Lists each name in `dir` that tries to be a version file but fails the `vN.rs` rule,
+/// such as a leading zero, a capital, or a number past `u32` (ADR-0036).
 pub fn misnamed(dir: &Path) -> io::Result<Vec<String>> {
     let mut names = Vec::new();
     for entry in fs::read_dir(dir)? {
         let name = entry?.file_name().to_string_lossy().into_owned();
-        let looks_like_version =
-            name.starts_with(['v', 'V']) && name.to_ascii_lowercase().ends_with(".rs");
-        if looks_like_version && version_of(&name).is_none() {
+        if is_version_attempt(&name) && version_of(&name).is_none() {
             names.push(name);
         }
     }
+    names.sort();
     Ok(names)
+}
+
+/// Discovers the versions in `dir` and fails, naming each file, when any name is misnamed.
+/// A misnamed file would otherwise serve nothing and pass in silence (ADR-0040).
+pub fn check(dir: &Path) -> io::Result<Vec<u32>> {
+    let versions = discover(dir)?;
+    let names = misnamed(dir)?;
+    if names.is_empty() {
+        return Ok(versions);
+    }
+    Err(io::Error::other(format!(
+        "{} holds misnamed version files: {}. A version file is named v, then 1 to 9, \
+         then digits, then .rs in lower case",
+        dir.display(),
+        names.join(", ")
+    )))
 }
 
 /// Writes the module declarations and `all()` for the versions in `dir`.
