@@ -74,3 +74,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-20T21:20:58Z)
 - Done: U1 (code, primary, medium, 2026-12-20T21:21:42Z)
 - Done: U2 (code, primary, medium, 2026-12-20T21:23:13Z)
+- RED: U3 (2026-12-20T21:24:02Z)
+- Rework: REQ-003 (U2): the bad-name message named v1 and v12, which the metrics counted as a central reference (2026-12-20T21:25:08Z)

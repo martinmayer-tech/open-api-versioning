@@ -35,7 +35,7 @@ public class VersionedHandlerMapping extends RequestMappingHandlerMapping {
         var name = VERSION_NAME.matcher(candidate.group(1));
         if (!name.matches()) {
             throw new IllegalStateException("Package " + packageName
-                    + " looks like a version package but does not match v[1-9][0-9]*, such as v1 or v12");
+                    + " looks like a version package but is not v, then 1 to 9, then digits");
         }
         return Optional.of(name.group(1));
     }
