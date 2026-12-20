@@ -18,7 +18,7 @@ class LoopbackAddressTest {
     // Covers REQ-002 AC-2.
     @ParameterizedTest
     @NullAndEmptySource
-    @ValueSource(strings = {"0.0.0.0", "::", "[::]", "192.168.1.10", "10.0.0.1", "example.com", "localhost.example.com"})
+    @ValueSource(strings = {"0.0.0.0", "::", "[::]", "192.168.1.10", "10.0.0.1", "example.com", "localhost.example.com", "[::1"})
     void refusesEverythingElse(String address) {
         assertThat(LoopbackAddress.refusal(address)).isPresent();
     }
