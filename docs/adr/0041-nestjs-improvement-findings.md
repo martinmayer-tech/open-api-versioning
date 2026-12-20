@@ -23,7 +23,7 @@ The code review sweep filed 10 findings for the NestJS prototype in backlog entr
 - TS-04: `engines.node` reads `>=24 <25`. The repo sets no `engine-strict`, so a local Node 22 run warns and still installs.
 - TS-05: the workflow triggers on `main` only.
 - TS-06, TS-07, TS-10: the pipe drops its dead check, a unit test covers each middleware branch, and the controllers get version names.
-- TS-09: an npm `overrides` entry lifts the dev-only minimatch if every test stays green. Otherwise this ADR accepts it, because CI audits runtime packages only.
+- TS-09: an npm `overrides` entry pins `glob` 15.0.9 and `minimatch` 11.0.19. The full `npm audit` reports 0 advisories, and every test passes with coverage.
 - `tsconfig.json` adds `noUnusedLocals`, `noUnusedParameters`, and `noImplicitReturns` to the `tsc --noEmit` static check.
 - The decisions index manifest raises its word limit from 250 to 400. The index gains a row per ADR, and ADR-0041 took it to 251. A shorter title format was the other option, but it only defers the breach.
 - Row 31 refreshes the NestJS guard evidence in `evidence.json`, because the metrics component owns that file.
@@ -48,6 +48,7 @@ The code review sweep filed 10 findings for the NestJS prototype in backlog entr
 
 **Risks:**
 - `evidence.json` lists the NestJS loud-failure guard as missing until row 31.
+- The loud loader adds 27 wiring lines, so NestJS drops to a three-way tie for second place on 14. Row 31 counts the guard, which takes NestJS to 13. Until then, its wiring figure also counts stale `configure-app.ts` ranges.
 
 ## Related ADRs
 
