@@ -4,6 +4,7 @@ import importlib
 import pkgutil
 import re
 from collections.abc import Iterator, Mapping
+from importlib import metadata
 from typing import Any
 
 from fastapi import APIRouter, FastAPI, Request
@@ -16,6 +17,15 @@ from app.core.users import UserNotFound
 from app.security import SecurityLayer
 
 VERSION_PACKAGE = re.compile(r"v[1-9][0-9]*")
+DISTRIBUTION = "python-fastapi-versions"
+
+
+def package_version() -> str:
+    """Return the installed package version, or a marked placeholder when no metadata exists."""
+    try:
+        return metadata.version(DISTRIBUTION)
+    except metadata.PackageNotFoundError:
+        return "0.0.0+unknown"
 
 
 class VersionPackageError(Exception):
@@ -74,7 +84,7 @@ def create_app() -> FastAPI:
     app = VersionedFastAPI(
         retiring=retiring,
         title="Users API (FastAPI versions prototype)",
-        version="0.3.0",
+        version=package_version(),
         docs_url=None,
         redoc_url=None,
         openapi_url=None,
