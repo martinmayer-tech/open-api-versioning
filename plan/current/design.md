@@ -32,7 +32,7 @@
 - Data ownership: java-spring-versions owns its in-memory seed users.
 - Deployment: local process on loopback.
 - API versioning: URI versioning, unchanged.
-- Dependency order: Maven writes one `target/` folder, so the code units run in sequence. The docs unit follows.
+- Dependency order: the code units run in parallel, each with Maven in a private copy. The docs unit follows.
 
 ## Component Paths
 - src/java-spring-versions/

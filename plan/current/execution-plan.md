@@ -92,9 +92,9 @@ Units: U1 (REQ-001, REQ-002), U2 (REQ-003, REQ-004 code and CI), U3 (component a
 
 | Unit | Depends on | Writes | Batch | Sequential reason | Shared resources |
 |------|-----------|--------|-------|-------------------|------------------|
-| U1 | none | filters, `WebConfig.java`, a new advice class, filter and host tests | 1 | Maven writes one `target/` folder | `target/` |
-| U2 | U1 | `VersionedHandlerMapping.java`, `Application.java`, `ErrorBody.java`, convention, address, build, and isolation tests, workflow | 2 | Maven writes one `target/` folder | `target/` |
-| U3 | U1, U2 | README, component docs, `component.yml`, `docs/` indexes | 3 | Documents the final state | none |
+| U1 | none | filters, `WebConfig.java`, a new advice class, filter and host tests | 1 | - | `spring-u1/` private copy |
+| U2 | none | `VersionedHandlerMapping.java`, `Application.java`, `ErrorBody.java`, convention, address, build, and isolation tests, workflow | 1 | - | `spring-u2/` private copy |
+| U3 | U1, U2 | README, component docs, `component.yml`, `docs/` indexes | 2 | Documents the final state | none |
 
 ## Assumptions
 
