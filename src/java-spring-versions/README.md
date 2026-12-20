@@ -14,7 +14,8 @@ src/main/java/apiversions/
   LoopbackGuard.java           applies the rule before Tomcat binds
   RetirementHeaderFilter.java  adds the retirement headers to a retiring version
   VersionedHandlerMapping.java reads vN from the controller package
-  WebConfig.java               installs the mapping and maps an unknown version to 404
+  UnknownVersionAdvice.java    maps an unknown version to 404
+  WebConfig.java               installs the mapping
   users/                       User, UserService, SeedUserService, UserId, UserResponder, ErrorBody
   versions/
     Retirement.java            deprecation and sunset times
@@ -27,9 +28,12 @@ src/test/java/
   apiversions/users/           id parser, seed, error bodies, container
   apiversions/versions/        per-version contract
   apiversions/system/          live server tests
-  apiversions/ConventionTest.java  version per controller, one bean swap
+  apiversions/ConventionTest.java  version per controller, bad names, one bean swap
+  apiversions/IsolationTest.java   no version package names another
+  apiversions/ApplicationTest.java start paths and the bad-name start failure
   apiversions/                 hardening, Host, address, and build checks
   probe/versions/v3/           probe controller and V3Retirement for the probe tests
+  badname/, isolation/         planted types for the bad-name and isolation tests
 docs/                          component docs and openapi-spec.yaml
 .mvn/wrapper/                  Maven 3.10.2 with a pinned SHA-256
 mvnw, mvnw.cmd                 Maven Wrapper scripts
@@ -64,7 +68,7 @@ The Maven Wrapper downloads Maven 3.10.2 on first use. It checks the download ag
 
 Run the command from the component folder. The app binds `127.0.0.1:8080`, as `server.address` in `application.properties` sets. To read a user, call `http://127.0.0.1:8080/api/v1/users/1`.
 
-The app exits with status 2 on an address that is not loopback, such as `--server.address=0.0.0.0`. It also answers 400 to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]` (ADR-0035).
+The app exits with status 2 on an address that is not loopback, such as `--server.address=0.0.0.0`. It also answers a JSON 400 to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]` (ADR-0035, ADR-0044).
 
 ## Test
 
