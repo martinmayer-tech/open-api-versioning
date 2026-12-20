@@ -2,13 +2,13 @@ name: php-laravel-versions
 
 on:
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
     types: [ opened, synchronize, reopened ]
     paths:
       - 'src/php-laravel-versions/**'
       - '.github/workflows/php-laravel-versions.yml'
   push:
-    branches: [ main, master ]
+    branches: [ main ]
     paths:
       - 'src/php-laravel-versions/**'
       - '.github/workflows/php-laravel-versions.yml'
