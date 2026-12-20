@@ -80,3 +80,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-002 (U2): retirement.spec.ts expected a bad RETIREMENT to pass in silence (2026-12-20T20:14:10Z)
 - RED: U3 (2026-12-20T20:15:26Z)
 - GREEN: U3 (2026-12-20T20:16:09Z)
+- Done: U3 (code, primary, medium, 2026-12-20T20:16:21Z)
