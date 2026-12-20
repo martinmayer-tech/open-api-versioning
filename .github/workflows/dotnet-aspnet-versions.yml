@@ -2,13 +2,13 @@ name: dotnet-aspnet-versions
 
 on:
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
     types: [ opened, synchronize, reopened ]
     paths:
       - 'src/dotnet-aspnet-versions/**'
       - '.github/workflows/dotnet-aspnet-versions.yml'
   push:
-    branches: [ main, master ]
+    branches: [ main ]
     paths:
       - 'src/dotnet-aspnet-versions/**'
       - '.github/workflows/dotnet-aspnet-versions.yml'
