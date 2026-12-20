@@ -40,4 +40,15 @@ final class WorkflowTest extends TestCase
             $this->assertMatchesRegularExpression('/@[0-9a-f]{40} # v?\d+\.\d+\.\d+$/', $line);
         }
     }
+
+    // Covers 0000039 REQ-004 AC-2: the workflow triggers on main only.
+    public function test_triggers_name_main_only(): void
+    {
+        $branches = preg_grep('/^\s*branches:/', explode("\n", self::workflow()));
+        $this->assertCount(2, $branches);
+        foreach ($branches as $line) {
+            $this->assertSame('branches: [ main ]', trim($line));
+        }
+        $this->assertStringNotContainsString('master', self::workflow());
+    }
 }

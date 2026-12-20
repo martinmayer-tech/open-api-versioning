@@ -42,6 +42,7 @@
 | [ADR-0036](adr/0036-axum-security-findings.md) | axum security findings | accepted |
 | [ADR-0037](adr/0037-version-separation-measured-and-ranked.md) | Version separation measured and ranked | accepted |
 | [ADR-0038](adr/0038-code-improvement-baseline.md) | Code improvement baseline | accepted |
+| [ADR-0039](adr/0039-laravel-improvement-findings.md) | Laravel improvement findings | accepted |
 
 ## Status key
 

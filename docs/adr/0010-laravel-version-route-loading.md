@@ -55,3 +55,7 @@ The north star asks for parallel major versions joined by injection and conventi
 
 - ADR-0006 - related-to
 - ADR-0008 - related-to
+
+## Revision
+
+- Superseded in part by ADR-0039. The app sends no CORS allow header, so the CORS point above does not hold.

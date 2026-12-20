@@ -11,8 +11,13 @@ app/
   Providers/
     AppServiceProvider.php       binds UserService to SeedUserService
     VersionServiceProvider.php   loads each Versions/VN/routes.php and retirement.php
+  Console/
+    ServeCommand.php             serve command that refuses a host that is not loopback
+    LoopbackHost.php             the loopback rule behind the serve command
   Http/
     AddRetirementHeaders.php     global middleware for the retirement headers
+    SecurityHeaders.php          sets nosniff and drops X-Powered-By on every response
+    TrustedHost.php              answers 400 to a Host header outside the loopback names
   Users/                         User, UserService, SeedUserService, UserId and the error classes
   Versions/
     Retirement.php               deprecation and sunset times
@@ -26,9 +31,9 @@ public/
   index.php                      front controller
 storage/                         Laravel runtime folders
 tests/
-  Unit/                          id parser, seed, error bodies, folder rule
-  Feature/                       per-version contract, container, version loading
-  System/                        live server tests
+  Unit/                          id parser, seed, errors, folders, retirement, both host rules, CI
+  Feature/                       contracts, container, routes, retirement, headers, host, serve
+  System/                        live server and serve in a child process
 docs/                            component docs and openapi-spec.yaml
 artisan
 composer.json
