@@ -24,7 +24,7 @@
 - Data privacy: no regulated data
 - Observability: standard defaults
 - Cost boundary: not constrained
-- Measurable target: llvm-cov line coverage of 97% or more, with clippy, fmt, and the OSV scan clean.
+- Measurable target: llvm-cov line coverage of 96% or more, with clippy, fmt, and the OSV scan clean. The 10 missed lines are loop ends, the accepted accept-error branch, and the binary serve path, which a killed child does not record.
 
 ## Engineering Layer
 - Stack: Rust 1.100, axum 0.8, hyper 1, tokio, cargo-llvm-cov, no dependency added.

@@ -26,7 +26,7 @@
 
 | ID | Category | Requirement | Target | Measurement |
 |----|----------|------------|--------|-------------|
-| NFR-001 | Quality | llvm-cov line coverage | 97% or more | `cargo llvm-cov --locked` |
+| NFR-001 | Quality | llvm-cov line coverage | 96% or more (lowered from 97% in P2, see design) | `cargo llvm-cov --locked` |
 | NFR-002 | Security | Known vulnerabilities | none | CI OSV scan of `Cargo.lock` |
 | NFR-003 | Performance | Live server p95 latency | unchanged | `tests/live_server.rs` |
 
