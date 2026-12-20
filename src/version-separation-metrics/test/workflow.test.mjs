@@ -49,20 +49,23 @@ function triggerBody(text, event) {
   return blocksUnder(onBlock, new RegExp(`^\\s*${event}:`))[0] ?? '';
 }
 
-// True when a trigger body lists main as a branch, in block or inline form.
-function branchesIncludeMain(trigger) {
+// Lists the branch names of a trigger body, in block or inline form.
+function branchesOf(trigger) {
   const inline = trigger.match(/^\s*branches:(.*)$/m)?.[1] ?? '';
   const children = blocksUnder(trigger, /^\s*branches:/).join('\n');
-  return /\bmain\b/.test(`${inline}\n${children}`);
+  return `${inline}\n${children}`
+    .split(/[\s,[\]-]+/)
+    .map((name) => name.replace(/^['"]|['"]$/g, ''))
+    .filter((name) => name !== '');
 }
 
-test('req-003 AC-3: the workflow triggers on pull_request and push with main in branches', () => {
+test('req-004 AC-1: the workflow triggers on pull_request and push with main as the only branch', () => {
   const text = readWorkflow();
 
-  assert.ok(triggerBody(text, 'pull_request') !== '', 'missing pull_request trigger');
-  assert.ok(branchesIncludeMain(triggerBody(text, 'pull_request')), 'pull_request branches do not include main');
-  assert.ok(triggerBody(text, 'push') !== '', 'missing push trigger');
-  assert.ok(branchesIncludeMain(triggerBody(text, 'push')), 'push branches do not include main');
+  for (const event of ['pull_request', 'push']) {
+    assert.ok(triggerBody(text, event) !== '', `missing ${event} trigger`);
+    assert.deepEqual(branchesOf(triggerBody(text, event)), ['main'], `${event} branches are not main only`);
+  }
 });
 
 test('req-003 AC-3: the pull_request and push triggers cover src/**, the document, and the workflow file', () => {
@@ -139,10 +142,11 @@ test('req-003 AC-3: a step runs the CLI with --check', () => {
   );
 });
 
-test('req-003 AC-3: a step checks the Node major version is at least 22', () => {
+test('req-004 AC-1: a step fails unless the Node major version is exactly 24', () => {
   const joined = joinContinuations(readWorkflow());
   const probes = /process\.versions\.node|process\.version\b|\bnode\s+(?:--version|-v|-p)\b/;
 
   assert.ok(probes.test(joined), 'no step probes the Node version');
-  assert.match(joined, /(?:>=|-ge)\s*['"]?22\b/, 'no step compares the Node major version with 22');
+  assert.match(joined, /(?:!==|-eq|-ne|==?)\s*['"]?24\b/, 'no step compares the Node major version with exactly 24');
+  assert.doesNotMatch(joined, /(?:>=|-ge|>|-gt)\s*['"]?\d+\b/, 'a step accepts a Node major version range');
 });
