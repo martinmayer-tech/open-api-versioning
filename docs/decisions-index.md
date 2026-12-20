@@ -45,7 +45,7 @@
 | [ADR-0039](adr/0039-laravel-improvement-findings.md) | Laravel improvement findings | accepted |
 | [ADR-0040](adr/0040-fastapi-improvement-findings.md) | FastAPI improvement findings | accepted |
 | [ADR-0041](adr/0041-nestjs-improvement-findings.md) | NestJS improvement findings | accepted |
-| [ADR-0042](adr/0042-go-improvement-findings.md) | Go improvement findings | proposed |
+| [ADR-0042](adr/0042-go-improvement-findings.md) | Go improvement findings | accepted |
 
 ## Status key
 

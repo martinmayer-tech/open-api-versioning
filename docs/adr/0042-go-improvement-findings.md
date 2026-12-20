@@ -1,7 +1,7 @@
 ---
 title: "ADR 0042: Go review findings closed"
 summary: "Row 26 resolves all 9 findings of backlog entry 0000046. It adds a host rule and a test that proves the versions stay apart."
-status: "proposed"
+status: "accepted"
 component: "go-versions"
 version: "0.27.0"
 ---
