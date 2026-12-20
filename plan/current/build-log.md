@@ -60,14 +60,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T21:47:36Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T21:58:19Z` |
+| Wall clock | `10` |
+| Wall clock (s) | `643` |
 | Model tier | primary |
 | Skills loaded | ravintio-plan |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U1 (2026-12-20T21:50:29Z)
 - RED: U2 (2026-12-20T21:51:02Z)
@@ -80,3 +80,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-20T21:56:45Z)
 - Done: U3 (content, inline, none, 2026-12-20T21:56:45Z)
 - Rework: REQ-004 (U3): the ship check found the registry and dependency graph not updated. (2026-12-20T21:57:20Z)
+- Tests run: full suite: all passed, axum 69, metrics 59, 0 failed. (2026-12-20T21:58:19Z)
+- Complete: P2 (2026-12-20T21:58:19Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T21:58:19Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
