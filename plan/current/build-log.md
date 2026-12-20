@@ -76,3 +76,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, primary, medium, 2026-12-20T21:52:07Z)
 - Done: U1 (code, primary, medium, 2026-12-20T21:52:18Z)
 - Deviation: the coverage target moves from 97% to 96%. The missed lines are unreachable or accepted. (2026-12-20T21:53:32Z)
+- RED: U3 (2026-12-20T21:53:38Z)
+- GREEN: U3 (2026-12-20T21:56:45Z)
+- Done: U3 (content, inline, none, 2026-12-20T21:56:45Z)
