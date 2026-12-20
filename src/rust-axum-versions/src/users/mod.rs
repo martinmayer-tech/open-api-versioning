@@ -110,6 +110,7 @@ pub fn respond<T: Serialize>(
     path: Result<Path<String>, PathRejection>,
     shape: impl Fn(&User) -> T,
 ) -> Response {
+    // Each route has one path segment, so a failed UTF-8 decode is the only reachable rejection.
     let Ok(Path(raw_id)) = path else {
         return (StatusCode::BAD_REQUEST, Json(ErrorBody::unreadable_id())).into_response();
     };
