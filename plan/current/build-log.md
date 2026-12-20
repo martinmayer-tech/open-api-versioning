@@ -100,13 +100,29 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T19:10:56Z` |
+| End | `2026-12-20T19:15:25Z` |
+| Wall clock | `4` |
+| Wall clock (s) | `269` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `2` |
+| MCP calls | `0` |
+| Parallel task batches | `1` |
+| Notes | `none` |
+- Docs edit pass: 2 cycles over three docs. It fixed a false claim about coverage gates, the Go coverage claim, and the Go audit tool. prose-check exit 0 (2026-12-20T19:13:35Z) (2026-12-20T19:13:35Z)
+- Complete: P3 (2026-12-20T19:15:25Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T19:15:25Z` |
 | End | `pending` |
 | Wall clock | `pending` |
 | Wall clock (s) | `pending` |
 | Model tier | primary |
-| Skills loaded | ravintio-validate-and-accept |
+| Skills loaded | ravintio-ship |
 | Agents spawned | `0` |
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
-- Docs edit pass: 2 cycles over three docs. It fixed a false claim about coverage gates, the Go coverage claim, and the Go audit tool. prose-check exit 0 (2026-12-20T19:13:35Z) (2026-12-20T19:13:35Z)
