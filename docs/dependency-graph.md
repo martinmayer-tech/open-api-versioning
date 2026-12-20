@@ -28,7 +28,7 @@ flowchart LR
 - Library dependencies are in `src/python-fastapi-versions/docs/dependencies.md`, `src/typescript-nestjs-versions/docs/dependencies.md`, `src/go-versions/docs/dependencies.md`, `src/php-laravel-versions/docs/dependencies.md`, `src/dotnet-aspnet-versions/docs/dependencies.md`, `src/java-spring-versions/docs/dependencies.md`, and `src/rust-axum-versions/docs/dependencies.md`.
 - The FastAPI, NestJS, Go, Laravel, ASP.NET Core, and Spring Boot retirement headers use only built-in date formatting and add no dependency.
 - The axum retirement headers use `httpdate`, which `Cargo.lock` already held through `hyper`.
-- The NestJS `.npmrc` turns off package install scripts (ADR-0031).
+- The NestJS `.npmrc` turns off package install scripts (ADR-0031). An `overrides` entry pins the dev-only `glob` and `minimatch` to releases without a known advisory (ADR-0041).
 - The Go component pins its exact Go release in CI and runs `govulncheck` (ADR-0032).
 - The Laravel component pins its PHP minor and Composer release in CI and runs `composer audit` (ADR-0033). Its lock file carries no published advisory (ADR-0039).
 - The ASP.NET component pins its SDK band in CI, so each run gets the newest servicing runtime (ADR-0034).

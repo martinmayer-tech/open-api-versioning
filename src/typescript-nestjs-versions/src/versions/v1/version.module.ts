@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { UsersCoreModule } from '../../users/users-core.module';
 import { Retirement } from '../retirement';
-import { UsersController } from './users.controller';
+import { UsersV1Controller } from './users.controller';
 
 @Module({
   imports: [UsersCoreModule],
-  controllers: [UsersController],
+  controllers: [UsersV1Controller],
 })
 export class VersionModule {}
 

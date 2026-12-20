@@ -1,9 +1,9 @@
 {
   "name": "typescript-nestjs-versions",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=24 <25"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
@@ -29,5 +29,9 @@
     "jest": "30.5.2",
     "supertest": "7.3.2",
     "typescript": "7.0.2"
+  },
+  "overrides": {
+    "glob": "15.0.9",
+    "minimatch": "11.0.19"
   }
 }

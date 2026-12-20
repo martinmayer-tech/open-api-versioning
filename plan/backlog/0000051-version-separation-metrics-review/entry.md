@@ -64,6 +64,11 @@ All probes ran against fixtures in the scratchpad (`/tmp/claude-0/s/572534827729
 - Row 24 (ADR-0040) makes FastAPI start-up fail on a misnamed version package. Refresh the FastAPI guard evidence in `evidence.json`, so the comparison counts the loud-failure guard.
 - Re-cite the FastAPI `wiringFiles` ranges. ADR-0040 moved code in `app/main.py` and put the header wiring in `app/security.py`. Point the isolation guard at `tests/api/test_isolation.py`.
 
+### Follow-up from row 25
+
+- Row 25 (ADR-0041) makes the NestJS loader fail on a misnamed or broken version folder. Point the NestJS `badName` guard at `test/unit/load-version-modules.spec.ts`.
+- Re-cite the NestJS `configure-app.ts` ranges. The host rule moved the header lines, and `src/host-rule.ts` holds no version wiring.
+
 ## Suggested Action
 
 Roadmap row 31 (`0000043-metrics-tool-improvement`) picks up this entry. Check each finding again on `main`. Fix it test-first, or accept it in the row ADR under ADR-0038.

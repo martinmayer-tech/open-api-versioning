@@ -1,6 +1,6 @@
 # Version Separation Comparison
 
-The FastAPI prototype separates major API versions most cleanly and costs the least of the seven to maintain and govern. It has the lowest rank sum, 10. NestJS follows with 13 and ASP.NET Core with 14. Go comes last with 23.
+The FastAPI prototype separates major API versions most cleanly and costs the least of the seven to maintain and govern. It has the lowest rank sum, 10. Laravel, NestJS, and ASP.NET Core share second place on 14, and the tie-break orders them. Go comes last with 23.
 
 `version-separation-metrics` measures each prototype from its code and from the cited facts in `src/version-separation-metrics/evidence.json` (ADR-0037). CI runs `node src/version-separation-metrics/cli.mjs --check`. The check fails the build when the table below differs from the code.
 
@@ -12,9 +12,9 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 | Place | Prototype | Central refs | Wiring lines | v2 module lines | Retirement outside v1 | Add-a-version steps | Missing guards | Rank sum |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `python-fastapi-versions` | 0 (1) | 40 (1) | 20 (4) | 0 (1) | 0 (1) | 1 (2) | 10 |
-| 2 | `typescript-nestjs-versions` | 0 (1) | 92 (3) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 13 |
-| 3 | `dotnet-aspnet-versions` | 0 (1) | 88 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
-| 4 | `php-laravel-versions` | 0 (1) | 107 (4) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 15 |
+| 2 | `php-laravel-versions` | 0 (1) | 107 (3) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 14 |
+| 3 | `typescript-nestjs-versions` | 0 (1) | 128 (4) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 14 |
+| 4 | `dotnet-aspnet-versions` | 0 (1) | 88 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
 | 5 | `rust-axum-versions` | 0 (1) | 150 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
 | 6 | `java-spring-versions` | 0 (1) | 140 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
 | 7 | `go-versions` | 2 (7) | 174 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
@@ -34,6 +34,7 @@ This criterion counts code lines outside the version folders that name a version
 This criterion counts code lines outside the version folders that find, register, or mount versions, or that add the retirement headers. `evidence.json` cites each file. Where a file also holds other code, it adds the exact line ranges. Less wiring means less custom code to own.
 
 - FastAPI shows 40 lines: `discover_versions` in `app/main.py` and the `Retirement` type. The figure is provisional. ADR-0040 moved code in `app/main.py` and added `app/security.py`, and roadmap row 31 is due to re-cite the line ranges.
+- NestJS shows 128 lines. The figure is provisional. ADR-0041 added the start-up loader checks and the host rule. Roadmap row 31 is due to re-cite the `configure-app.ts` ranges.
 - Go needs 174 lines. It adds a registry, a generator, and a command that runs the generator.
 - axum needs 150 lines. Rust has no run-time reflection, so a build script writes the module list.
 
@@ -84,7 +85,7 @@ Use the FastAPI pattern as the reference design: one package per version, found 
 - `discover_versions` raises `VersionPackageError` at start-up for a folder such as `v2x` or a package with no `router`.
 - `tests/api/test_isolation.py` imports each version in a fresh process and checks which version modules load.
 
-The guard table reads `evidence.json`, which cites the tests that existed at review time. Roadmap row 31 is due to add these two tests to it.
+The guard table reads `evidence.json`, which cites the tests that existed at review time. Roadmap row 31 is due to add these two tests to it. ADR-0041 gives the NestJS loader the same start-up failure. Row 31 is due to add its tests too.
 
 On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. Drop the fixed controller count from its convention test, so that an added version needs no test edit.
 

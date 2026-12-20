@@ -4,7 +4,7 @@ import { UserService } from '../../users/user.service';
 import { UserV2 } from './user-v2';
 
 @Controller({ path: 'users', version: '2' })
-export class UsersController {
+export class UsersV2Controller {
   constructor(private readonly users: UserService) {}
 
   @Get(':id')

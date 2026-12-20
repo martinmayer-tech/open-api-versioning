@@ -8,7 +8,10 @@ import { AppModule } from '../../src/app.module';
 import { configureApp } from '../../src/configure-app';
 import { InMemoryUserRepository } from '../../src/users/user.repository';
 import { UserService } from '../../src/users/user.service';
-import { loadVersionModules } from '../../src/versions/load-version-modules';
+import {
+  VersionFolderError,
+  loadVersionModules,
+} from '../../src/versions/load-version-modules';
 
 const COMMON = require.resolve('@nestjs/common');
 
@@ -45,7 +48,6 @@ describe('version module loading', () => {
   beforeAll(() => {
     tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'versions-'));
     writeVersion(tmp, 'v3', pingModuleSource(3));
-    writeVersion(tmp, 'beta', pingModuleSource(4));
   });
   afterAll(() => {
     fs.rmSync(tmp, { recursive: true, force: true });
@@ -65,13 +67,15 @@ describe('version module loading', () => {
     }
   });
 
-  it('req-003 AC-1 a non-matching folder name is not mounted', async () => {
-    const app = await buildApp([...loadVersionModules(), ...loadVersionModules(tmp)]);
+  it('0000037 req-002 AC-1 a non-matching folder name stops loading', () => {
+    const bad = fs.mkdtempSync(path.join(os.tmpdir(), 'versions-'));
     try {
-      await request(app.getHttpServer()).get('/api/beta/ping').expect(404);
-      await request(app.getHttpServer()).get('/api/v4/ping').expect(404);
+      writeVersion(bad, 'v3', pingModuleSource(3));
+      writeVersion(bad, 'beta', pingModuleSource(4));
+      expect(() => loadVersionModules(bad)).toThrow(VersionFolderError);
+      expect(() => loadVersionModules(bad)).toThrow('"beta"');
     } finally {
-      await app.close();
+      fs.rmSync(bad, { recursive: true, force: true });
     }
   });
 });
