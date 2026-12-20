@@ -21,7 +21,7 @@
 
 Id rules: FastAPI, NestJS, and Go take an id from 1 to 2147483647. In Go, Laravel, ASP.NET, Spring Boot, and axum, a 400 quotes at most 64 bytes of a bad id.
 
-Host rule: every prototype refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]` (ADR-0038).
+Host rule: every prototype refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]` (ADR-0038). Four send JSON `HOST_NOT_ALLOWED`.
 
 ## Versioning Strategy
 
