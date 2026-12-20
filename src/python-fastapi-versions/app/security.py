@@ -23,6 +23,12 @@ def is_allowed_host(host: str | None) -> bool:
     return port is None or int(port) <= 65535
 
 
+def _single_allowed_host(scope: Scope) -> bool:
+    """Return True when the request carries exactly one `Host` header and it is a loopback name."""
+    hosts = Headers(scope=scope).getlist("host")
+    return len(hosts) == 1 and is_allowed_host(hosts[0])
+
+
 class SecurityLayer:
     """Refuse a foreign host and add `nosniff` and any retirement headers to each response."""
 
@@ -31,6 +37,10 @@ class SecurityLayer:
         self.retiring = retiring
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] == "websocket" and not _single_allowed_host(scope):
+            # Closing before accept makes the server answer the handshake with 403.
+            await send({"type": "websocket.close", "code": 1008})
+            return
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
@@ -44,7 +54,7 @@ class SecurityLayer:
                 MutableHeaders(scope=message).update(extra)
             await send(message)
 
-        if is_allowed_host(Headers(scope=scope).get("host")):
+        if _single_allowed_host(scope):
             await self.app(scope, receive, send_with_headers)
             return
         refusal = JSONResponse(

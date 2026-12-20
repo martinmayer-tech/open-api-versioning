@@ -127,3 +127,30 @@ def test_req_001_ac_3_server_error_carries_headers() -> None:
     assert response.headers["X-Content-Type-Options"] == "nosniff"
     for name, value in RETIREMENT_HEADERS.items():
         assert response.headers[name] == value
+
+
+def _call(scope: Scope) -> list[Message]:
+    """Run one ASGI call against a fresh app and return the messages it sent."""
+    messages: list[Message] = []
+    inbound: list[Message] = [{"type": "websocket.connect"}, {"type": "http.request", "body": b"", "more_body": False}]
+
+    async def receive() -> Message:
+        return inbound.pop(0) if scope["type"] == "websocket" else inbound[1]
+
+    async def send(message: Message) -> None:
+        messages.append(message)
+
+    asyncio.run(create_app()(scope, receive, send))
+    return messages
+
+
+@pytest.mark.parametrize("hosts", [[b"localhost", b"attacker.example"], [b"attacker.example", b"localhost"]])
+def test_req_001_ac_1_duplicate_host_answers_400(hosts: list[bytes]) -> None:
+    headers = [(b"host", host) for host in hosts]
+    scope: Scope = {"type": "http", "method": "GET", "path": "/api/v2/users/1", "headers": headers}
+    assert _call(scope)[0]["status"] == 400
+
+
+def test_req_001_ac_1_foreign_host_websocket_is_closed() -> None:
+    scope: Scope = {"type": "websocket", "path": "/api/v2/users/1", "headers": [(b"host", b"attacker.example")]}
+    assert _call(scope) == [{"type": "websocket.close", "code": 1008}]
