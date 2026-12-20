@@ -11,7 +11,7 @@
 | Criterion | Method | Outcome | Evidence |
 |-----------|--------|---------|----------|
 | REQ-001 AC-1 Overflowing version | HTTP API | verified | `/api/v99999999999999999999/users/1` got 404 with `Content-Length: 0` and no retirement header |
-| REQ-001 AC-2 Encoded and dot-segment paths | HTTP API, raw TCP | verified | `/api/v%31/users/1` and `/api/v2/../v1/users/1` got 404 with no v1 header. `/api/v1.0/users/1` got 200 with `Deprecation` |
+| REQ-001 AC-2 Encoded and dot-segment paths | HTTP API, raw TCP | verified | `/api/v%31/users/1` and `/api/v2/../v1/users/1` got 404 with no v1 header. `/api/v1.0/users/1` got 200 with `Deprecation`. After the F1 fix, `/%61pi/v1/users/1` and `/api;x/v1/users/1` got 200 with both v1 headers |
 | REQ-002 AC-1 Foreign host | HTTP API | verified | `Host: evil.example` got 400, `application/json`, `nosniff`, and the `HOST_NOT_ALLOWED` body. The three loopback names got 200 |
 | REQ-002 AC-2 Port range | HTTP API | verified | `Host: localhost:99999` got 400 |
 | REQ-002 AC-3 OPTIONS star | raw TCP | failed, accepted | `OPTIONS *` with `Host: evil.example` got 200 with only an `Allow` header and `Content-Length: 0`. Tomcat answers it before any filter, and ADR-0044 accepts it |
