@@ -36,7 +36,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 20 | 0000029-java-spring-security | Java Spring Boot security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000022) | shipped | [#23](https://github.com/martinmayer-tech/open-api-versioning/pull/23) |
 | 21 | 0000030-rust-axum-security | Rust axum security hardening | Each open finding from the prototype's security review ends fixed or accepted in an ADR, under the ADR-0029 baseline (backlog 0000023) | shipped | [#24](https://github.com/martinmayer-tech/open-api-versioning/pull/24) |
 | 22 | 0000031-version-separation-comparison | Version separation comparison | A ranked, evidence-based comparison of how the seven prototypes separate versions, with a recommendation for the easiest to maintain and govern | shipped | [#26](https://github.com/martinmayer-tech/open-api-versioning/pull/26) |
-| 23 | 0000035-code-review-sweep | Code review sweep | Eight parallel reviews of engineering quality, unit coverage, and security file one backlog entry per component, under a shared improvement baseline ADR | planned | - |
+| 23 | 0000035-code-review-sweep | Code review sweep | Eight parallel reviews of engineering quality, unit coverage, and security file one backlog entry per component, under a shared improvement baseline ADR | active | - |
 | 24 | 0000036-python-fastapi-improvement | Python FastAPI code improvement | Each finding in the FastAPI backlog entry ends fixed or accepted in an ADR, the two comparison gaps included | planned | - |
 | 25 | 0000037-typescript-nestjs-improvement | TypeScript NestJS code improvement | Each finding in the NestJS backlog entry ends fixed or accepted in an ADR | planned | - |
 | 26 | 0000038-go-improvement | Go code improvement | Each finding in the Go backlog entry ends fixed or accepted in an ADR | planned | - |
@@ -100,3 +100,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-12T01:37:04Z: 0000031-version-separation-comparison set to active (first planned row).
 - 2026-12-12T02:09:05Z: 0000031-version-separation-comparison set to shipped (PR 26 squashed into main).
 - 2026-12-20T19:00:05Z: added rows 23 to 31 (the human set a fourth goal: a code improvement exercise with unit coverage and security).
+- 2026-12-20T19:00:54Z: 0000035-code-review-sweep set to active (first planned row).
