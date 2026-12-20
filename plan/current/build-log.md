@@ -80,3 +80,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - RED: U1 (2026-12-20T19:05:18Z)
+- RED: U2 (2026-12-20T19:07:52Z)
+- GREEN: U2 (2026-12-20T19:07:54Z)
+- Done: U2 (content, inline, none, 2026-12-20T19:07:54Z)
+- Tests run: REQ-002: grep of docs/decisions-index.md and ADR-0038 (2026-12-20T19:07:54Z) (2026-12-20T19:07:54Z)
