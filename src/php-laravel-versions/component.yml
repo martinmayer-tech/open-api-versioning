@@ -62,7 +62,7 @@ scope:
     - "Two read endpoints, folder-convention route loading, and one container-bound service interface"
     - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
     - "nosniff, a 64-byte id echo, a strict id pattern, and a loopback-only serve command (ADR-0033)"
-    - "A loopback-only Host allowlist, patched symfony and guzzle, and retirement headers on every v1 error (ADR-0039)"
+    - "A loopback-only Host allowlist, no CORS headers, patched symfony and guzzle, and retirement headers on every v1 error (ADR-0039)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, header versioning, OpenAPI UI, the full Laravel skeleton"
   deferred: []
