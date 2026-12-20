@@ -75,7 +75,7 @@ quality:
   techDebt: []
   quirks:
     - "The comment filter works per line"
-    - "The tool skips symlinks and rejects cited paths outside the repo root"
+    - "The tool skips symlinks in a walk and rejects cited paths that resolve outside the repo root"
 
 pipeline:
   templateVersion: "1.0.0"

@@ -76,6 +76,8 @@ export function sourceFiles(root) {
   return found.sort();
 }
 
+const SAFE_ID = /^[A-Za-z0-9._-]+$/;
+
 function isInside(file, folder) {
   return file === folder || file.startsWith(folder + path.sep);
 }
@@ -94,12 +96,18 @@ function citedPaths(entry) {
   ];
 }
 
-/** Fails unless each cited path stays inside the repo root and exists. */
+/**
+ * Fails unless each cited path exists and stays inside the repo root, both as written and once
+ * every symlink on the path resolves, so a link can't pull an outside file into a count.
+ */
 function validateCitedPaths(entry, repoRoot, repoPath) {
+  const realRoot = fs.realpathSync(repoRoot);
   for (const [field, cited] of citedPaths(entry)) {
     const full = repoPath(cited);
-    if (!isInside(full, repoRoot)) throw new Error(`${field}: ${cited} is outside the repo root`);
+    const outside = new Error(`${field}: ${cited} is outside the repo root`);
+    if (!isInside(full, repoRoot)) throw outside;
     if (!fs.existsSync(full)) throw new Error(`${field}: cited path does not exist: ${cited}`);
+    if (!isInside(fs.realpathSync(full), realRoot)) throw outside;
   }
 }
 
@@ -130,6 +138,8 @@ function shapeProblems(entry) {
   const problems = [];
   const need = (ok, field, problem) => { if (!ok) problems.push([field, problem]); };
   need(isText(entry.id), 'id', 'must be a non-empty string');
+  // The id goes into a Markdown table, so it may hold no pipe, backtick, angle bracket, or newline.
+  need(!isText(entry.id) || SAFE_ID.test(entry.id), 'id', 'must hold only letters, digits, dots, hyphens, or underscores');
   need(isText(entry.root), 'root', 'must be a non-empty string');
   const roots = entry.sourceRoots;
   need(Array.isArray(roots) && roots.length > 0 && roots.every(isText),

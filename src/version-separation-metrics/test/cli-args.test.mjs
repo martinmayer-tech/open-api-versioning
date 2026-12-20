@@ -108,3 +108,15 @@ test('req-002: running the CLI through a symlink prints the block', (t) => {
   assert.equal(run.status, 0, run.stderr);
   assert.match(run.stdout, /^\| Place \| Prototype \|/);
 });
+
+test('req-002: --write refuses a document that is a symlink and leaves its target unchanged', (t) => {
+  const { file } = currentDoc(t, '\n');
+  const stale = fs.readFileSync(file, 'utf8').replace('| 1 |', '| 9 |');
+  fs.writeFileSync(file, stale);
+  const link = path.join(path.dirname(file), 'link.md');
+  fs.symlinkSync(file, link);
+  const result = runMain(['--write', '--doc', link]);
+  assert.equal(result.code, 1);
+  assert.match(result.stderr, /is a symlink/);
+  assert.equal(fs.readFileSync(file, 'utf8'), stale);
+});

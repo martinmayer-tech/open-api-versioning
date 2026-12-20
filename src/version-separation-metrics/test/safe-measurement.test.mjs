@@ -199,3 +199,35 @@ test('req-001 AC-3: a file with no final newline has as many lines as rows', (t)
   entry.wiringFiles[0].lines = [[3, 3]];
   assert.throws(() => measurePrototype(entry, repo), /2 lines/);
 });
+
+test('req-001 AC-2: a cited wiring file that links outside the repo fails', (t) => {
+  const { base, repo, entry } = fixture(t);
+  fs.symlinkSync(path.join(base, 'outside', 'secret.ts'), path.join(repo, 'p', 'link.ts'));
+  const linked = structuredClone(entry);
+  linked.wiringFiles = [{ path: 'p/link.ts', lines: [[1, 99]] }];
+  assert.throws(() => measurePrototype(linked, repo), /wiringFiles\[0\]\.path: p\/link\.ts is outside the repo root/);
+});
+
+test('req-001 AC-2: a cited path under a folder that links outside the repo fails', (t) => {
+  const { base, repo, entry } = fixture(t);
+  writeFiles(base, { 'outside/api/v2/a.ts': 'export const a = 1;\n' });
+  fs.symlinkSync(path.join(base, 'outside', 'api'), path.join(repo, 'p', 'linkdir'));
+  const linked = structuredClone(entry);
+  linked.versionFolders = { v1: 'p/v1', v2: 'p/linkdir/v2' };
+  assert.throws(() => measurePrototype(linked, repo), /versionFolders\.v2: p\/linkdir\/v2 is outside the repo root/);
+});
+
+test('req-001 AC-2: a cited path that links inside the repo still measures', (t) => {
+  const { repo, entry } = fixture(t);
+  fs.symlinkSync(path.join(repo, 'p', 'wire.ts'), path.join(repo, 'p', 'alias.ts'));
+  const linked = structuredClone(entry);
+  linked.wiringFiles = [{ path: 'p/alias.ts', lines: [[1, 2]] }];
+  assert.equal(measurePrototype(linked, repo).wiringLines, 2);
+});
+
+test('req-001 AC-3: an id with Markdown or table characters fails validation', () => {
+  for (const id of ['a|b', 'a`b', 'a\nb', '<b>']) {
+    const entry = { ...loadEvidence(evidenceFile)[0], id };
+    assert.throws(() => validateEntry(entry), /id must hold only letters, digits, dots, hyphens, or underscores/);
+  }
+});

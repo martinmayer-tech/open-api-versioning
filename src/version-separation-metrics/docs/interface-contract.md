@@ -17,4 +17,4 @@ The command exits 1 with one line and a usage line on standard error in these ca
 - an evidence entry with a missing field, overlapping source roots, or a line range outside its file
 - a cited path that does not exist or resolves outside the repo root
 
-Each error about the evidence names the entry id and the field. The walk skips every symlink. The block markers match with LF or CRLF line endings.
+Each error about the evidence names the entry id and the field. The walk skips every symlink. A cited path fails when its real path lies outside the repo root. `--write` exits 1 when the document is a symlink. The block markers match with LF or CRLF line endings.

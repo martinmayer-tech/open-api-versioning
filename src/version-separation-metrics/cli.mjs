@@ -81,6 +81,11 @@ function syncDocument(values, fresh, stderr) {
   // The fresh block takes the document's line ending, so a CRLF checkout stays CRLF.
   const freshInDoc = fresh.replace(/\n/g, eol);
   if (values.write) {
+    // Writing through a link could overwrite a file outside the repo, so --write refuses one.
+    if (fs.lstatSync(docFile).isSymbolicLink()) {
+      stderr(`${shown} is a symlink, so --write refuses to write through it\n`);
+      return 1;
+    }
     fs.writeFileSync(docFile, `${text.slice(0, blockAt)}${freshInDoc}${text.slice(endAt)}`);
     return 0;
   }

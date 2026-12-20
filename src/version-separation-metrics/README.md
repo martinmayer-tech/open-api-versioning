@@ -19,7 +19,10 @@ The CLI takes at most one flag. An unknown flag, or `--check` with `--write`, pr
 
 - `measure.mjs` checks each entry in `evidence.json` before it measures and names the first bad field.
 - It resolves every cited path and rejects a path outside the repo root.
-- It skips symlinks, so a link can't pull outside files into a count.
+- It rejects a cited path whose symlinks resolve outside the repo root.
+- The walk skips symlinks, so a link can't pull outside files into a count.
+- `--write` refuses a document that is a symlink.
+- Each prototype id may hold only letters, digits, dots, hyphens, and underscores.
 
 ## Files
 
