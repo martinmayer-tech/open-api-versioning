@@ -2,6 +2,7 @@
 
 namespace App\Console;
 
+use Closure;
 use Illuminate\Foundation\Console\ServeCommand as FrameworkServeCommand;
 use Symfony\Component\Console\Attribute\AsCommand;
 
@@ -9,6 +10,12 @@ use Symfony\Component\Console\Attribute\AsCommand;
 #[AsCommand(name: 'serve')]
 final class ServeCommand extends FrameworkServeCommand
 {
+    /** A test passes a stand-in for the server, so the loopback branch runs in process. */
+    public function __construct(private readonly ?Closure $serve = null)
+    {
+        parent::__construct();
+    }
+
     public function handle()
     {
         $host = (string) $this->host();
@@ -18,6 +25,6 @@ final class ServeCommand extends FrameworkServeCommand
             return 2;
         }
 
-        return parent::handle();
+        return $this->serve === null ? parent::handle() : ($this->serve)($this);
     }
 }
