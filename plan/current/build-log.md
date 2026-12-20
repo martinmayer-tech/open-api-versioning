@@ -89,3 +89,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-20T19:26:03Z)
 - Done: U3 (code, primary, medium, 2026-12-20T19:26:20Z)
 - Done: U2 (code, primary, medium, 2026-12-20T19:27:06Z)
+- RED: U4 (2026-12-20T19:27:54Z)
+- GREEN: U4 (2026-12-20T19:28:37Z)
+- Done: U4 (content, inline, none, 2026-12-20T19:28:37Z)
+- Tests run: REQ-004: PHPUnit with PCOV 97 passed, 100% of 88 lines, docs-check ok (2026-12-20T19:28:37Z) (2026-12-20T19:28:37Z)

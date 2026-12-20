@@ -6,18 +6,18 @@ Each component has one backlog entry. The entry lists each finding with its evid
 
 ## Baseline by component
 
-Coverage is line coverage, except Go, which reports statement coverage.
+The table keeps the figures from the sweep. The status column records each close. Coverage is line coverage, except Go, which reports statement coverage.
 
-| Component | Line coverage | Tests | High | Medium | Low | Info | Entry |
-|---|---|---|---|---|---|---|---|
-| `python-fastapi-versions` | 98.1% | 87 | 0 | 4 | 5 | 2 | `plan/backlog/0000044-python-fastapi-review/` |
-| `typescript-nestjs-versions` | 100% | 65 | 0 | 1 | 5 | 4 | `plan/backlog/0000045-typescript-nestjs-review/` |
-| `go-versions` | 100% of `internal/`, 86.2% overall | 40 | 0 | 0 | 4 | 5 | `plan/backlog/0000046-go-review/` |
-| `php-laravel-versions` | 93.9% | 59 | 1 | 0 | 5 | 3 | `plan/backlog/0000047-php-laravel-review/` |
-| `dotnet-aspnet-versions` | 100% | 86 | 0 | 0 | 7 | 2 | `plan/backlog/0000048-dotnet-aspnet-review/` |
-| `java-spring-versions` | 95.1% | 107 | 0 | 1 | 3 | 5 | `plan/backlog/0000049-java-spring-review/` |
-| `rust-axum-versions` | 94.55% | 48 | 0 | 0 | 4 | 4 | `plan/backlog/0000050-rust-axum-review/` |
-| `version-separation-metrics` | 100% | 59 | 0 | 3 | 7 | 2 | `plan/backlog/0000051-version-separation-metrics-review/` |
+| Component | Line coverage | Tests | High | Medium | Low | Info | Entry | Status |
+|---|---|---|---|---|---|---|---|---|
+| `python-fastapi-versions` | 98.1% | 87 | 0 | 4 | 5 | 2 | `plan/backlog/0000044-python-fastapi-review/` | open |
+| `typescript-nestjs-versions` | 100% | 65 | 0 | 1 | 5 | 4 | `plan/backlog/0000045-typescript-nestjs-review/` | open |
+| `go-versions` | 100% of `internal/`, 86.2% overall | 40 | 0 | 0 | 4 | 5 | `plan/backlog/0000046-go-review/` | open |
+| `php-laravel-versions` | 93.9% | 59 | 1 | 0 | 5 | 3 | `plan/_archive/0000039-php-laravel-improvement-2026-12-20/feature-brief.md` | closed by ADR-0039: 100% of 88 lines, 97 tests |
+| `dotnet-aspnet-versions` | 100% | 86 | 0 | 0 | 7 | 2 | `plan/backlog/0000048-dotnet-aspnet-review/` | open |
+| `java-spring-versions` | 95.1% | 107 | 0 | 1 | 3 | 5 | `plan/backlog/0000049-java-spring-review/` | open |
+| `rust-axum-versions` | 94.55% | 48 | 0 | 0 | 4 | 4 | `plan/backlog/0000050-rust-axum-review/` | open |
+| `version-separation-metrics` | 100% | 59 | 0 | 3 | 7 | 2 | `plan/backlog/0000051-version-separation-metrics-review/` | open |
 
 ## Cross-cutting findings
 
