@@ -76,3 +76,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U2 (code, primary, medium, 2026-12-20T21:23:13Z)
 - RED: U3 (2026-12-20T21:24:02Z)
 - Rework: REQ-003 (U2): the bad-name message named v1 and v12, which the metrics counted as a central reference (2026-12-20T21:25:08Z)
+- GREEN: U3 (2026-12-20T21:25:22Z)
+- Done: U3 (content, inline, none, 2026-12-20T21:25:22Z)
+- Tests run: REQ-001, REQ-002: RetirementHeaderFilterTest, RetirementHeaderTest, LocalHostTest, LiveServerTest (U1) (2026-12-20T21:25:22Z)
+- Tests run: REQ-003, REQ-004: ConventionTest, IsolationTest, ApplicationTest, LoopbackAddressTest, BuildTest (U2) (2026-12-20T21:25:22Z)
