@@ -47,7 +47,7 @@
 | [ADR-0041](adr/0041-nestjs-improvement-findings.md) | NestJS improvement findings | accepted |
 | [ADR-0042](adr/0042-go-improvement-findings.md) | Go improvement findings | accepted |
 | [ADR-0043](adr/0043-aspnet-improvement-findings.md) | ASP.NET Core improvement findings | accepted |
-| [ADR-0044](adr/0044-spring-improvement-findings.md) | Spring Boot improvement findings | proposed |
+| [ADR-0044](adr/0044-spring-improvement-findings.md) | Spring Boot improvement findings | accepted |
 
 ## Status key
 

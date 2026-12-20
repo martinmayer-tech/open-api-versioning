@@ -1,7 +1,7 @@
 ---
 title: "ADR 0044: Spring Boot review findings closed"
 summary: "Row 29 resolves all 9 findings of backlog entry 0000049 and two gaps from discovery. Version paths stay safe, and a test proves the versions stay apart."
-status: "proposed"
+status: "accepted"
 component: "java-spring-versions"
 version: "0.29.0"
 ---
