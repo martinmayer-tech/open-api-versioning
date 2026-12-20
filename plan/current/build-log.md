@@ -82,3 +82,6 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U3 (2026-12-20T20:16:09Z)
 - Done: U3 (code, primary, medium, 2026-12-20T20:16:21Z)
 - RED: U4 (2026-12-20T20:17:48Z)
+- GREEN: U4 (2026-12-20T20:17:55Z)
+- Done: U4 (content, inline, none, 2026-12-20T20:17:55Z)
+- Rework: REQ-002 (U2): the loader message named v1 and v2, which the metrics counted as a central version reference (2026-12-20T20:17:55Z)
