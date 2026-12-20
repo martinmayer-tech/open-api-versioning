@@ -75,3 +75,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U2 (2026-12-20T22:19:34Z)
 - Done: U2 (code, primary, medium, 2026-12-20T22:19:38Z)
 - Done: U1 (code, primary, medium, 2026-12-20T22:20:31Z)
+- RED: U3 (2026-12-20T22:20:58Z)
+- GREEN: U3 (2026-12-20T22:23:23Z)
+- Done: U3 (content, inline, none, 2026-12-20T22:23:23Z)
+- Tests run: REQ-003: src/version-separation-metrics/test/*.test.mjs, 152 passed (2026-12-20T22:23:23Z)
