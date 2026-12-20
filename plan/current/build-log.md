@@ -92,3 +92,7 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3 (2026-12-20T19:51:24Z)
 - GREEN: U3 (2026-12-20T19:51:52Z)
 - Done: U3 (code, primary, medium, 2026-12-20T19:52:01Z)
+- RED: U4 (2026-12-20T19:52:22Z)
+- GREEN: U4 (2026-12-20T19:53:35Z)
+- Done: U4 (content, inline, none, 2026-12-20T19:53:35Z)
+- Rework: REQ-002 (U4): the refactor left stale FastAPI ranges in evidence.json, so the block shows a provisional figure (2026-12-20T19:53:35Z)
