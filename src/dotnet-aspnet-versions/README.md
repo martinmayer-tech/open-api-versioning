@@ -8,13 +8,16 @@ An ASP.NET Core 10 prototype that serves two major API versions of one users con
 
 ```text
 Api/
-  AppSetup.cs                  registers IUserService, the versioning convention, and the retirement headers
+  AppSetup.cs                  registers IUserService, the versioning convention, and the retirement headers, then checks each version at start
+  LoopbackHostRule.cs          answers a foreign Host with the JSON 400
+  LoopbackUrls.cs              the host allowlist and the loopback-only start check
+  SecurityHeaders.cs           nosniff on every response, ahead of the host rule
   Program.cs                   entry point
   Users/                       User, IUserService, SeedUserService, UserId, UserResponder, ErrorBody
   Versions/
     Retirement.cs              deprecation and sunset times
     IVersionRetirement.cs      marks a version namespace as retiring
-    RetiringVersions.cs        finds each retiring version
+    RetiringVersions.cs        finds each retiring version at start
     RetirementHeaders.cs       middleware for the retirement headers
     V1/                        UsersController, UserV1, and VersionRetirement for /api/v1
     V2/                        UsersController and UserV2 for /api/v2
@@ -22,13 +25,22 @@ Api/
 Api.Tests/
   Users/                       id parser, seed, error bodies, container
   Versions/                    per-version contract
-  System/                      live server tests
+  Fixtures/                    the V3 probe and planted start-up types
+  System/                      live server and start check tests
   ConventionTests.cs           version per controller, one container swap
+  EmptyIdTests.cs              the empty-id 404
+  HardeningTests.cs            nosniff, no Server header, the echo cap
+  HostRuleTests.cs             the JSON host 400 and the allowlist
+  IsolationTests.cs            no version namespace names another
+  LoopbackUrlsTests.cs         the server address rule
+  StartupCheckTests.cs         start-up stops on a bad retirement or name
+  WorkflowTests.cs             the CI pins and the NuGet source
   Api.Tests.csproj             test runner and coverage gate
 docs/                          component docs and openapi-spec.yaml
 Directory.Build.props          net10.0 and the build rules for both projects
 DotnetAspnetVersions.slnx
 global.json                    SDK line and Microsoft.Testing.Platform
+nuget.config                   one package source, nuget.org
 ```
 
 ## How versioning works
@@ -39,7 +51,7 @@ The version parser also reads `v1.0`, `v01`, and `V1` as version 1 (ADR-0012).
 
 ## How version retirement works
 
-To retire a version, add a class that implements `IVersionRetirement` to its `Api.Versions.VN` namespace. Its `Retirement` property holds the deprecation and sunset times. `RetiringVersions` finds each such class in the application parts by its namespace. The `RetirementHeaders` middleware parses the version segment of each `/api/` path. For a retiring version, the middleware sets `Deprecation` and `Sunset` before the endpoint runs. Error responses keep them. The app keeps serving the version after the sunset. `Api/Versions/V1/VersionRetirement.cs` declares v1's dates (ADR-0021, ADR-0026).
+To retire a version, add a class that implements `IVersionRetirement` to its `Api.Versions.VN` namespace. Its `Retirement` property holds the deprecation and sunset times. `RetiringVersions` finds each such class in the application parts by its namespace. The `RetirementHeaders` middleware parses the version segment of each `/api/` path. For a retiring version, the middleware sets `Deprecation` and `Sunset` before the endpoint runs. Error responses keep them. The app keeps serving the version after the sunset. `Api/Versions/V1/VersionRetirement.cs` declares v1's dates (ADR-0021, ADR-0026). Start-up stops on two retirements for one version, and on a version namespace such as `V01` (ADR-0043).
 
 ## Install
 
