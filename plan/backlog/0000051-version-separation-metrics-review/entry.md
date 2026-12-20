@@ -75,6 +75,11 @@ All probes ran against fixtures in the scratchpad (`/tmp/claude-0/s/572534827729
 - Point the Go `badName` guard at the name table in `internal/versions/registry_test.go`.
 - Re-cite the Go `internal/app/app.go` ranges. The host rule moved the wiring lines.
 
+### Follow-up from row 28
+
+- Row 28 (ADR-0043) adds `Api.Tests/IsolationTests.cs` and a start-up bad-name check in ASP.NET Core. Point both guards at their tests.
+- Re-cite the `Api/AppSetup.cs` ranges. The start-up checks and the host rule moved the wiring lines.
+
 ## Suggested Action
 
 Roadmap row 31 (`0000043-metrics-tool-improvement`) picks up this entry. Check each finding again on `main`. Fix it test-first, or accept it in the row ADR under ADR-0038.
