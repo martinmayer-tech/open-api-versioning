@@ -21,6 +21,8 @@
 
 Id rules: FastAPI and NestJS take an id from 1 to 2147483647. In Go, Laravel, ASP.NET, Spring Boot, and axum, a 400 quotes at most 64 bytes of a bad id.
 
+Host rule: Laravel, ASP.NET Core, Spring Boot, and axum answer 400 to a non-loopback `Host` (ADR-0038).
+
 ## Versioning Strategy
 
 URI versioning. Each app maps one version unit to each `/api/vN/` path. FastAPI, Go, and Spring Boot use a package. NestJS and Laravel use a folder. ASP.NET Core uses a namespace, and axum uses a file. Every response of a deprecated version carries `Deprecation` and `Sunset` headers (ADR-0021). `docs/version-separation-comparison.md` ranks the seven approaches.

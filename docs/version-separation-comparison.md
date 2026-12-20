@@ -14,7 +14,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 | 1 | `python-fastapi-versions` | 0 (1) | 47 (1) | 20 (4) | 0 (1) | 0 (1) | 1 (2) | 10 |
 | 2 | `typescript-nestjs-versions` | 0 (1) | 92 (3) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 13 |
 | 3 | `dotnet-aspnet-versions` | 0 (1) | 88 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
-| 4 | `php-laravel-versions` | 0 (1) | 108 (4) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 15 |
+| 4 | `php-laravel-versions` | 0 (1) | 107 (4) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 15 |
 | 5 | `rust-axum-versions` | 0 (1) | 150 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
 | 6 | `java-spring-versions` | 0 (1) | 140 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
 | 7 | `go-versions` | 2 (7) | 174 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |

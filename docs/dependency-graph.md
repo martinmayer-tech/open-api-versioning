@@ -30,7 +30,7 @@ flowchart LR
 - The axum retirement headers use `httpdate`, which `Cargo.lock` already held through `hyper`.
 - The NestJS `.npmrc` turns off package install scripts (ADR-0031).
 - The Go component pins its exact Go release in CI and runs `govulncheck` (ADR-0032).
-- The Laravel component pins its PHP minor and Composer release in CI and runs `composer audit` (ADR-0033).
+- The Laravel component pins its PHP minor and Composer release in CI and runs `composer audit` (ADR-0033). Its lock file carries no published advisory (ADR-0039).
 - The ASP.NET component pins its SDK band in CI, so each run gets the newest servicing runtime (ADR-0034).
 - The Spring Boot component pins a newer Tomcat patch than Spring Boot manages, and CI rescans it every week (ADR-0035).
 - The axum component serves through `hyper` and `hyper-util` directly for its connection limits. CI rescans it every week (ADR-0036).
