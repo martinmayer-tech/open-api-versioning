@@ -82,3 +82,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U1 (2026-12-20T19:21:24Z)
 - Done: U1 (content, inline, none, 2026-12-20T19:21:24Z)
 - Tests run: REQ-001: composer audit --locked exit 0, PHPUnit 59 passed (2026-12-20T19:21:24Z) (2026-12-20T19:21:24Z)
+- RED: U2 (2026-12-20T19:22:17Z)

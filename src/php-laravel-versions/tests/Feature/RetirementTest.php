@@ -59,6 +59,20 @@ final class RetirementTest extends TestCase
             ->assertHeader('Sunset', self::SUNSET);
     }
 
+    // Covers 0000039 REQ-002 AC-1: the framework's malformed-URL 400 keeps both headers.
+    public function test_malformed_v1_url_carries_both_headers(): void
+    {
+        $this->get('/api/v1/users/%FF')->assertStatus(400)
+            ->assertHeader('Deprecation', self::DEPRECATION)
+            ->assertHeader('Sunset', self::SUNSET);
+    }
+
+    // Covers 0000039 REQ-002 AC-2.
+    public function test_malformed_v2_url_carries_no_sunset(): void
+    {
+        $this->get('/api/v2/users/%FF')->assertStatus(400)->assertHeaderMissing('Sunset');
+    }
+
     public function test_other_versions_and_near_prefixes_carry_no_header(): void
     {
         foreach (['/api/v2/users/1', '/api/v2/users/999', '/api/v9/users/1', '/api/v10/users/1', '/api/v1x/users/1', '/api/v1'] as $path) {

@@ -10,9 +10,9 @@ use Illuminate\Foundation\Configuration\Middleware;
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting()
     ->withMiddleware(function (Middleware $middleware): void {
-        // Outermost, so the framework's own early 400s also carry nosniff (ADR-0033).
-        $middleware->prepend(SecurityHeaders::class);
-        $middleware->append(AddRetirementHeaders::class);
+        // SecurityHeaders is outermost, so every early 400 carries nosniff (ADR-0033).
+        // AddRetirementHeaders wraps the framework's malformed-URL 400 too (ADR-0039).
+        $middleware->prepend([SecurityHeaders::class, AddRetirementHeaders::class]);
     })
     // The app serve command replaces the framework one and refuses a host that is not loopback (ADR-0033).
     ->withCommands([ServeCommand::class])
