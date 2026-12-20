@@ -1,6 +1,7 @@
 package apiversions;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalStateException;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -9,6 +10,9 @@ import apiversions.users.User;
 import apiversions.users.UserService;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -84,5 +88,26 @@ class ConventionTest {
     @Test
     void classOutsideAVersionPackageHasNoVersion() {
         assertThat(VersionedHandlerMapping.versionOf(Application.class)).isEmpty();
+    }
+
+    @ParameterizedTest
+    @CsvSource({"apiversions.versions.v1, 1", "apiversions.versions.v2, 2", "probe.versions.v12, 12"})
+    void validVersionPackageGivesItsNumber(String packageName, String version) {
+        assertThat(VersionedHandlerMapping.versionOf(packageName)).contains(version);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"apiversions", "apiversions.versions", "apiversions.versions.vendor", "apiversions.v01", "v01"})
+    void packageOutsideAVersionPackageHasNoVersion(String packageName) {
+        assertThat(VersionedHandlerMapping.versionOf(packageName)).isEmpty();
+    }
+
+    // Covers REQ-003 AC-2 of 0000041: a name that looks like a version but breaks v[1-9][0-9]* stops start-up (ADR-0040).
+    @ParameterizedTest
+    @ValueSource(strings = {"apiversions.versions.v01", "apiversions.versions.v0", "apiversions.versions.V2", "apiversions.versions.v2beta"})
+    void badVersionPackageNameThrowsNamingThePackage(String packageName) {
+        assertThatIllegalStateException()
+                .isThrownBy(() -> VersionedHandlerMapping.versionOf(packageName))
+                .withMessageContaining(packageName);
     }
 }
