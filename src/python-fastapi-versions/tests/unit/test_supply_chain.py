@@ -1,6 +1,7 @@
 """REQ-003: hashed, split locks and a hardened workflow."""
 
 import re
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -77,3 +78,13 @@ def test_req_004_ac_1_dev_lock_pins_ruff_and_mypy_with_hashes() -> None:
     assert dev.get("ruff")
     assert dev.get("mypy")
     assert set(_packages("requirements.lock")).isdisjoint({"ruff", "mypy"})
+
+
+def test_req_004_ac_2_package_version_matches_the_manifest() -> None:
+    """pyproject.toml, component.yml and the OpenAPI spec carry one version."""
+    pyproject = tomllib.loads((COMPONENT_DIR / "pyproject.toml").read_text())["project"]["version"]
+    manifest = re.search(r'^version: "([^"]+)"', (COMPONENT_DIR / "component.yml").read_text(), re.MULTILINE)
+    spec = re.search(r"^  version: (\S+)$", (COMPONENT_DIR / "docs" / "openapi-spec.yaml").read_text(), re.MULTILINE)
+    assert manifest is not None
+    assert spec is not None
+    assert pyproject == manifest.group(1) == spec.group(1)

@@ -113,3 +113,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Rework: REQ-004 (U2): pyproject.toml kept 0.3.0 while component.yml and the spec moved to 0.4.0 (2026-12-20T19:56:05Z)
