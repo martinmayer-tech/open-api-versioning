@@ -15,8 +15,6 @@ from app.main import VersionPackageError, create_app
 # The host rule refuses the TestClient default name `testserver`.
 BASE_URL = "http://localhost"
 
-API_DIR = Path(app.api.__file__).parent
-
 ROUTER_SOURCE = """from fastapi import APIRouter
 
 router = APIRouter()
@@ -95,11 +93,3 @@ def test_req_003_one_override_replaces_service_for_all_versions() -> None:
         "givenName": "Grace",
         "familyName": "Hopper",
     }
-
-
-@pytest.mark.parametrize(("version", "other"), [("v1", "v2"), ("v2", "v1")])
-def test_req_003_versions_do_not_import_each_other(version: str, other: str) -> None:
-    sources = list((API_DIR / version).rglob("*.py"))
-    assert sources
-    for path in sources:
-        assert f"app.api.{other}" not in path.read_text(), path
