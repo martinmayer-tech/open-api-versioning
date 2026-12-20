@@ -1,7 +1,7 @@
 ---
 title: "ADR 0046: metrics tool review findings closed"
 summary: "Row 31 resolves all 12 findings of backlog entry 0000051 and refreshes the evidence that rows 24 to 30 left stale. The comparison now measures current code."
-status: "proposed"
+status: "accepted"
 component: "version-separation-metrics"
 version: "0.31.0"
 ---
