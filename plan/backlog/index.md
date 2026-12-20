@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "6 backlog entries across 1 themes."
+summary: "5 backlog entries across 1 themes."
 ---
 # Backlog index
 
@@ -10,7 +10,6 @@ summary: "6 backlog entries across 1 themes."
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000045 | TypeScript NestJS review findings | medium | open | 2026-12-20 |
 | 0000049 | Java Spring Boot review findings | medium | open | 2026-12-20 |
 | 0000051 | Version separation metrics review findings | medium | open | 2026-12-20 |
 | 0000046 | Go review findings | low | open | 2026-12-20 |
