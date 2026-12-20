@@ -24,6 +24,8 @@ The code review sweep filed 12 findings for the metrics tool in backlog entry 00
 - VSM-10: the workflow requires Node major 24 and triggers on `main` only.
 - VSM-11, VSM-12: one test covers each fix, and the timing check moves to its own test with headroom.
 - The evidence cites today's wiring ranges and every guard test that rows 24 to 30 added. A test checks that each cited file exists.
+- A line range covers only wiring statements. It leaves out import and package lines, unless the import itself links the versions, such as the Go blank import. Whole files still count in full. The old evidence counted imports for Go and NestJS only.
+- FastAPI and ASP.NET Core now tie on the rank sum. The tool breaks the tie by name order, which says nothing about maintenance. The comparison reports a joint first place. It recommends FastAPI on a dynamic stack, for the least wiring, and ASP.NET Core on a compiled stack.
 
 ## Alternatives Considered
 
@@ -31,6 +33,7 @@ The code review sweep filed 12 findings for the metrics tool in backlog entry 00
 |-------------|------|------|-------------|
 | Resolve symlinks and require the real path inside the root | Counts linked code | Two rules to explain and test | No prototype uses a symlink, so skipping all is plain and safe |
 | Keep the provisional figures | No evidence work | The recommendation rests on stale numbers | The north star asks for a current comparison |
+| Recommend the tool's first place alone | Follows the table | The tie-break is name order, not evidence | The north star asks for an evidence-based choice |
 | De-duplicate overlapping roots in silence | Lenient | Hides a manifest mistake | A loud failure matches ADR-0040 |
 
 ## Consequences
