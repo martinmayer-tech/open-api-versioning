@@ -61,7 +61,7 @@ The app accepts the `Host` values `localhost`, `127.0.0.1`, and `[::1]`, with an
 {"error":{"code":"HOST_NOT_ALLOWED","message":"The Host header is not a loopback name."}}
 ```
 
-Tomcat answers 400 to two `Host` headers and to an absolute-form target that disagrees with `Host`. It also refuses some malformed `Host` values with its own HTML 400. Tomcat answers `OPTIONS *` itself with 200 and an `Allow` header, before the host rule runs (ADR-0044).
+Tomcat answers 400 to two `Host` headers and to an absolute-form target that disagrees with `Host`. It also answers 400 itself to a `Host` it cannot parse, such as `[::1`. Tomcat answers `OPTIONS *` with 200 and an `Allow` header, so the host rule never runs for it (ADR-0044).
 
 ## Version aliases
 
