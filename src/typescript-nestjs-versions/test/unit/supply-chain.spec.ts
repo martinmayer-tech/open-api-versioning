@@ -28,3 +28,54 @@ describe('scriptless, pinned build', () => {
     for (const line of uses) expect(line).toMatch(/@[0-9a-f]{40} # v\d+\.\d+\.\d+$/);
   });
 });
+
+// 0000037 REQ-004: one Node major, main-only CI, strict flags, patched dev tools, named controllers.
+const readJson = (file: string) => JSON.parse(readFileSync(join(componentDir, file), 'utf8'));
+
+const triggerBranches = (event: string): string[] => {
+  const block = workflow.split(/\n(?=\S)/).find((b) => b.startsWith('on:')) ?? '';
+  const match = block.match(new RegExp(`\\n  ${event}:\\n(?:    .*\\n)*?    branches: \\[([^\\]]*)\\]`));
+  return match ? match[1].split(',').map((b) => b.trim()) : [];
+};
+
+const versionParts = (version: string) => version.split('.').map(Number);
+const atLeast = (version: string, floor: string) => {
+  const [a, b] = [versionParts(version), versionParts(floor)];
+  for (let i = 0; i < 3; i += 1) if (a[i] !== b[i]) return a[i] > b[i];
+  return true;
+};
+
+describe('toolchain and hygiene', () => {
+  it('req-004 AC-2 engines.node names one major, the one CI checks', () => {
+    expect(readJson('package.json').engines.node).toBe('>=24 <25');
+  });
+
+  it('req-004 AC-3 the workflow triggers on main only', () => {
+    expect(triggerBranches('pull_request')).toEqual(['main']);
+    expect(triggerBranches('push')).toEqual(['main']);
+    expect(workflow).not.toContain('master');
+  });
+
+  it('req-004 AC-1 tsconfig turns on the stricter flags', () => {
+    const options = readJson('tsconfig.json').compilerOptions;
+    expect(options).toMatchObject({ noUnusedLocals: true, noUnusedParameters: true, noImplicitReturns: true });
+  });
+
+  it('req-004 the lock holds no glob below 14.0.6 and no minimatch below 11.0.8', () => {
+    const packages: Record<string, { version: string }> = readJson('package-lock.json').packages;
+    const floors: Record<string, string> = { glob: '14.0.6', minimatch: '11.0.8' };
+    const found = Object.entries(packages)
+      .map(([path, entry]) => ({ name: path.split('node_modules/').pop() ?? '', version: entry.version }))
+      .filter(({ name }) => name in floors);
+    expect(found.length).toBeGreaterThan(0);
+    for (const { name, version } of found) expect({ name, patched: atLeast(version, floors[name]) }).toEqual({ name, patched: true });
+  });
+
+  it('req-004 the controllers carry their version in the class name', () => {
+    const { VersionModule: V1 } = require('../../src/versions/v1/version.module');
+    const { VersionModule: V2 } = require('../../src/versions/v2/version.module');
+    const names = (mod: object) => Reflect.getMetadata('controllers', mod).map((c: { name: string }) => c.name);
+    expect(names(V1)).toEqual(['UsersV1Controller']);
+    expect(names(V2)).toEqual(['UsersV2Controller']);
+  });
+});
