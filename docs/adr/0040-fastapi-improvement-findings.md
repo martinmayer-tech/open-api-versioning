@@ -1,7 +1,7 @@
 ---
 title: "ADR 0040: FastAPI review findings closed"
 summary: "Row 24 fixes all 11 findings of backlog entry 0000044. Discovery fails loudly, a subprocess test proves isolation, and a host rule guards the app."
-status: "proposed"
+status: "accepted"
 component: "python-fastapi-versions"
 version: "0.25.0"
 ---

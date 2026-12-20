@@ -1,6 +1,6 @@
 # Security Report - FastAPI improvement
 
-**Skill:** [validate-and-accept](../../.claude/skills/ravintio-validate-and-accept/SKILL.md)
+**Skill:** `ravintio-validate-and-accept`
 **Feature:** 0000036-python-fastapi-improvement
 **Version:** 0.25.0
 
