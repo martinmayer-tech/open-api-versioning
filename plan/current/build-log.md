@@ -74,3 +74,8 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U1 (2026-12-20T20:55:59Z)
 - GREEN: U1 (2026-12-20T20:58:04Z)
 - Done: U1 (code, primary, medium, 2026-12-20T20:59:00Z)
+- RED: U3 (2026-12-20T20:59:55Z)
+- GREEN: U3 (2026-12-20T21:00:19Z)
+- Done: U3 (content, inline, none, 2026-12-20T21:00:19Z)
+- Tests run: REQ-001, REQ-002: StartupCheckTests, HostRuleTests, LiveServerTests, RetirementHeaderTests (U1) (2026-12-20T21:00:19Z)
+- Tests run: REQ-003, REQ-004: IsolationTests, ConventionTests, LoopbackUrlsTests, EmptyIdTests, WorkflowTests (U2) (2026-12-20T21:00:19Z)
