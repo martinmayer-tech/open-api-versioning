@@ -62,14 +62,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T20:11:05Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T20:19:03Z` |
+| Wall clock | `7` |
+| Wall clock (s) | `478` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `3` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U2 (2026-12-20T20:12:21Z)
 - RED: U1 (2026-12-20T20:12:38Z)
@@ -85,3 +85,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4 (2026-12-20T20:17:55Z)
 - Done: U4 (content, inline, none, 2026-12-20T20:17:55Z)
 - Rework: REQ-002 (U2): the loader message named v1 and v2, which the metrics counted as a central version reference (2026-12-20T20:17:55Z)
+- Tests run: full suite: all eight suites passed, NestJS 160, 0 failed (2026-12-20T20:19:03Z)
+- Complete: P2 (2026-12-20T20:19:03Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T20:19:03Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
