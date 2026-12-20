@@ -80,6 +80,11 @@ All probes ran against fixtures in the scratchpad (`/tmp/claude-0/s/572534827729
 - Row 28 (ADR-0043) adds `Api.Tests/IsolationTests.cs` and a start-up bad-name check in ASP.NET Core. Point both guards at their tests.
 - Re-cite the `Api/AppSetup.cs` ranges. The start-up checks and the host rule moved the wiring lines.
 
+### Follow-up from row 29
+
+- Row 29 (ADR-0044) adds `src/test/java/apiversions/IsolationTest.java` and a bad-name check in Spring Boot. Point both guards at their tests.
+- Re-cite the Spring Boot filter ranges. The safe-path and host changes moved the wiring lines.
+
 ## Suggested Action
 
 Roadmap row 31 (`0000043-metrics-tool-improvement`) picks up this entry. Check each finding again on `main`. Fix it test-first, or accept it in the row ADR under ADR-0038.
