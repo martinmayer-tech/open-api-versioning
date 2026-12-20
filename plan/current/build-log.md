@@ -97,3 +97,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 3 files changed in 2 cycles, two overstated claims fixed, prose-check exit 0 (6cc1caf) (2026-12-20T21:28:43Z)
