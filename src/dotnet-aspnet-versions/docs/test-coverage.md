@@ -2,7 +2,7 @@
 
 **Line coverage of the `Api` assembly:** 100%, with 100% branch coverage (target 90% or more)
 
-**Test count:** 163 test cases, counting each `InlineData` row
+**Test count:** 166 test cases, counting each `InlineData` row
 
 ## Test files
 

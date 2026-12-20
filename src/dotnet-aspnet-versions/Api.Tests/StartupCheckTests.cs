@@ -118,6 +118,9 @@ public sealed class StartupCheckTests
     [InlineData("Api.Versions.V1.Admin.UsersController", "Api.Versions.V1.Admin")]
     [InlineData("Api.Versions.Shared.UsersController", "Api.Versions.Shared")]
     [InlineData("Api.Versions.v2.UsersController", "Api.Versions.v2")]
+    [InlineData("Api.Versions.UsersController", "Api.Versions")]
+    [InlineData("Api.Other.V3.UsersController", "Api.Other.V3")]
+    [InlineData("Api.Other.v4.UsersController", "Api.Other.v4")]
     public void BadControllerNamespaceFailsWithItsName(string fullName, string ns)
     {
         var type = PlantedTypes.Make(fullName, typeof(ControllerBase));
@@ -130,8 +133,8 @@ public sealed class StartupCheckTests
     [Theory]
     [InlineData("Api.Versions.V1.UsersController")]
     [InlineData("Api.Versions.V10.UsersController")]
-    [InlineData("Api.Versions.UsersController")]
     [InlineData("Api.Other.UsersController")]
+    [InlineData("Api.Other.Vault.UsersController")]
     [InlineData("UsersController")]
     public void GoodControllerNamespacePasses(string fullName)
     {

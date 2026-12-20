@@ -47,13 +47,19 @@ public static class AppSetup
             .AddMvc(options => options.Conventions.Add(new VersionByNamespaceConvention()));
     }
 
-    /// <summary>Throws when a controller namespace under <c>Api.Versions</c> is not <c>V</c>, then 1 to 9, then digits (ADR-0040).</summary>
+    /// <summary>
+    /// Throws when a controller sits in <c>Api.Versions</c>, below it, or in any namespace with a version-like segment,
+    /// and its namespace is not <c>Api.Versions.V</c>, then 1 to 9, then digits (ADR-0040, ADR-0043).
+    /// </summary>
     public static void CheckVersionNamespaces(IEnumerable<Type> controllers)
     {
         foreach (var type in controllers)
         {
             var ns = type.Namespace ?? string.Empty;
-            if (ns.StartsWith("Api.Versions.", StringComparison.Ordinal) && RetiringVersions.VersionOf(ns) is null)
+            var claimsVersion = ns == "Api.Versions"
+                || ns.StartsWith("Api.Versions.", StringComparison.Ordinal)
+                || ns.Split('.').Any(segment => segment.Length > 1 && (segment[0] == 'V' || segment[0] == 'v') && char.IsAsciiDigit(segment[1]));
+            if (claimsVersion && RetiringVersions.VersionOf(ns) is null)
             {
                 throw new InvalidOperationException($"The controller namespace {ns} must be Api.Versions.V, then 1 to 9, then digits (ADR-0040).");
             }

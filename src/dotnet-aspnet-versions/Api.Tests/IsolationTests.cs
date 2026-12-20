@@ -47,9 +47,13 @@ namespace Api.Tests
             {
                 ("src/Api/Versions/V2/Leaky.cs", "namespace Api.Versions.V2;\nusing Api.Versions.V1;\n"),
                 ("src/Api/Versions/V2/Clean.cs", "namespace Api.Versions.V2;\nusing Api.Versions;\n"),
+                ("src/Api/Versions/V2/Relative.cs", "namespace Api.Versions.V2;\nclass S { object M() => new V1.UserV1(1, \"x\"); }\n"),
+                ("src/Api/Versions/V2/Own.cs", "namespace Api.Versions.V2;\nclass T { object M() => new V2.UserV2(1, \"x\", \"y\"); }\n"),
             };
 
-            Assert.Equal(["src/Api/Versions/V2/Leaky.cs names Versions.V1"], Violations([], sources));
+            Assert.Equal(
+                ["src/Api/Versions/V2/Leaky.cs names Versions.V1", "src/Api/Versions/V2/Relative.cs names Versions.V1"],
+                Violations([], sources));
         }
 
         /// <summary>Lists each signature or source file in one version that names another version.</summary>
@@ -68,7 +72,7 @@ namespace Api.Tests
             foreach (var (path, text) in sources)
             {
                 var own = FileVersion(path);
-                found.AddRange(VersionReference().Matches(text)
+                found.AddRange(VersionReference().Matches(text).Concat(RelativeVersionReference().Matches(text))
                     .Select(match => match.Groups[1].Value)
                     .Where(other => own is not null && other != own)
                     .Distinct()
@@ -146,6 +150,10 @@ namespace Api.Tests
 
         [GeneratedRegex(@"\bVersions\.V([0-9]+)\b")]
         private static partial Regex VersionReference();
+
+        // A qualifier such as V1.UserV1 resolves through the enclosing Api.Versions namespace.
+        [GeneratedRegex(@"(?<![\w.])V([0-9]+)\.[A-Za-z_]")]
+        private static partial Regex RelativeVersionReference();
     }
 }
 

@@ -18,7 +18,7 @@ The code review sweep filed 9 findings for the ASP.NET Core prototype in backlog
 ## Decision
 
 - NET-01: `AppSetup.Build` resolves the retirements once, before the app serves a request. A duplicate names both types.
-- Start-up also stops on a controller namespace under `Api.Versions` that is not `V`, then 1 to 9, then digits (ADR-0040).
+- Start-up also checks each controller in `Api.Versions`, below it, or in a namespace with a version-like segment. Its namespace must be `Api.Versions.V`, then 1 to 9, then digits (ADR-0040).
 - NET-02: the allowlist is an `IReadOnlyList<string>`, and the host filter gets a copy.
 - NET-03: an outer middleware answers a foreign host with the JSON `HOST_NOT_ALLOWED` 400 that FastAPI, NestJS, and Go send. The framework host filter stays behind it, with no HTML page.
 - NET-04: accepted. An empty id keeps the routing 404, as the unknown-version path does. `component.yml` lists it as a quirk and a test pins it.

@@ -98,3 +98,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 4 files changed in 2 cycles, one wrong OPTIONS claim in ADR-0043 fixed, prose-check exit 0 on changed docs (36f373c) (2026-12-20T21:04:39Z)
+- Rework: REQ-003 (U2): the isolation scan missed a relative V1. qualifier inside a method body (2026-12-20T21:07:14Z)
+- Rework: REQ-001 (U1): the namespace check skipped bare Api.Versions and versioned namespaces outside it (2026-12-20T21:07:14Z)
