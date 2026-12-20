@@ -2,13 +2,13 @@ name: java-spring-versions
 
 on:
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
     types: [ opened, synchronize, reopened ]
     paths:
       - 'src/java-spring-versions/**'
       - '.github/workflows/java-spring-versions.yml'
   push:
-    branches: [ main, master ]
+    branches: [ main ]
     paths:
       - 'src/java-spring-versions/**'
       - '.github/workflows/java-spring-versions.yml'

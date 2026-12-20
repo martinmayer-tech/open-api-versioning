@@ -2,9 +2,11 @@ package apiversions.versions;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.net.URI;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -34,7 +36,8 @@ class RetirementHeaderTest {
         "/api/v1/users/abc, 400",
         "/api/v1/nothing, 404",
         "/api/v1.0/users/2, 200",
-        "/api/v01/users/2, 200"
+        "/api/v01/users/2, 200",
+        "/api/v-1/users/2, 200"
     })
     void everyV1ResponseCarriesBothHeaders(String path, int status) throws Exception {
         mvc.perform(get(path))
@@ -71,5 +74,43 @@ class RetirementHeaderTest {
                 .andExpect(status().isOk())
                 .andExpect(header().string("Deprecation", "@1893456000"))
                 .andExpect(header().string("Sunset", "Wed, 01 Jan 2031 00:00:00 GMT"));
+    }
+
+    // Covers REQ-001 AC-1: a version too large for an int is no version, so the contract 404 holds.
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "/api/v99999999999999999999/users/1", "/api/v2147483648/users/1", "/api/v1.2147483648/users/1"
+    })
+    void anOverflowingVersionGets404WithAnEmptyBody(String path) throws Exception {
+        mvc.perform(get(path))
+                .andExpect(status().isNotFound())
+                .andExpect(content().string(""))
+                .andExpect(header().doesNotExist("Deprecation"));
+    }
+
+    // Covers REQ-001 AC-2: Spring routes on the raw path, so an encoded digit names no version.
+    @Test
+    void anEncodedVersionCarriesNeitherHeader() throws Exception {
+        mvc.perform(get(URI.create("/api/v%31/users/1")))
+                .andExpect(status().isNotFound())
+                .andExpect(content().string(""))
+                .andExpect(header().doesNotExist("Deprecation"))
+                .andExpect(header().doesNotExist("Sunset"));
+    }
+
+    // Covers REQ-001 AC-2: Spring reads the version from the raw second segment and leaves dot segments in place.
+    @ParameterizedTest
+    @CsvSource({
+        "/api/v1/../v2/users/1, true",
+        "/api/v2/../v1/users/1, false",
+        "/api/./v1/users/1, false"
+    })
+    void aDotSegmentPathFollowsTheRawSecondSegment(String path, boolean retiring) throws Exception {
+        var result = mvc.perform(get(URI.create(path))).andExpect(status().isNotFound());
+        if (retiring) {
+            result.andExpect(header().string("Deprecation", DEPRECATION));
+        } else {
+            result.andExpect(header().doesNotExist("Deprecation"));
+        }
     }
 }

@@ -26,18 +26,16 @@ public record ErrorBody(Detail error) {
         if (raw.getBytes(StandardCharsets.UTF_8).length <= ECHO_CAP) {
             return raw;
         }
-        var kept = new StringBuilder();
-        var bytes = 0;
-        for (var i = 0; i < raw.length(); ) {
-            var codePoint = raw.codePointAt(i);
-            var size = new String(Character.toChars(codePoint)).getBytes(StandardCharsets.UTF_8).length;
-            if (bytes + size > ECHO_CAP) {
-                break;
-            }
-            kept.appendCodePoint(codePoint);
-            bytes += size;
-            i += Character.charCount(codePoint);
+        // The whole id exceeds the cap, so the loop always stops before the end of the id.
+        var end = 0;
+        for (var bytes = utf8Size(raw, end); bytes <= ECHO_CAP; bytes += utf8Size(raw, end)) {
+            end = raw.offsetByCodePoints(end, 1);
         }
-        return kept + "...";
+        return raw.substring(0, end) + "...";
+    }
+
+    /** The UTF-8 size of the character that starts at {@code index}. */
+    private static int utf8Size(String raw, int index) {
+        return raw.substring(index, raw.offsetByCodePoints(index, 1)).getBytes(StandardCharsets.UTF_8).length;
     }
 }

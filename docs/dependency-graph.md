@@ -32,6 +32,6 @@ flowchart LR
 - The Go component pins its exact Go release in CI and runs `govulncheck` (ADR-0032). A test fails if one Go version package imports another (ADR-0042).
 - The Laravel component pins its PHP minor and Composer release in CI and runs `composer audit` (ADR-0033). Its lock file carries no published advisory (ADR-0039).
 - The ASP.NET component pins its SDK band in CI, so each run gets the newest servicing runtime (ADR-0034). Its `nuget.config` maps every package to nuget.org (ADR-0043).
-- The Spring Boot component pins a newer Tomcat patch than Spring Boot manages, and CI rescans it every week (ADR-0035).
+- The Spring Boot component pins a newer Tomcat patch than Spring Boot manages, and CI rescans it every week (ADR-0035). A test fails if one Spring Boot version package uses another (ADR-0044).
 - The axum component serves through `hyper` and `hyper-util` directly for its connection limits. CI rescans it every week (ADR-0036).
 - The FastAPI component installs hashed locks, and CI scans them with OSV-Scanner (ADR-0030). Its dev lock adds ruff and mypy, which CI runs (ADR-0040).

@@ -2,7 +2,7 @@
 id: "java-spring-versions"
 name: "Spring Boot Versions Prototype"
 feature: "0000006-java-spring-versions"
-version: "0.8.0"
+version: "0.9.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
@@ -62,6 +62,7 @@ scope:
     - "Two read endpoints, package-convention versioning, and one Spring-managed service interface"
     - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
     - "nosniff, a 64-byte id echo, a local Host filter, a loopback-only start, and Tomcat 11.0.30 (ADR-0035)"
+    - "A JSON host 400, safe version paths, a bad-name check, and an isolation test (ADR-0044)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, header or media-type versioning, OpenAPI UI, Actuator"
   deferred: []
@@ -71,13 +72,13 @@ risk:
   items:
     - "VersionedHandlerMapping overrides a protected Spring method that a minor release may change"
     - "Spring drops any non-digit prefix after v, so v1.0, v01, and vX1 reach version 1 (ADR-0035)"
-    - "A controller outside a versions.vN package gets no prefix and no version"
+    - "A controller outside a versions.vN package gets no prefix and no version. A package such as versions.v01 stops start-up (ADR-0044)"
 
 quality:
   testCoverage:
-    unit: 96
-    integration: 96
-    e2e: 96
+    unit: 100
+    integration: 100
+    e2e: 100
   techDebt: []
   quirks:
     - "Spring answers an unknown version with 400, so an exception handler maps InvalidApiVersionException to 404 with an empty body"

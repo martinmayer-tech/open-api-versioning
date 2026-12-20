@@ -1,6 +1,6 @@
 ---
 title: "Backlog index"
-summary: "3 backlog entries across 1 themes."
+summary: "2 backlog entries across 1 themes."
 ---
 # Backlog index
 
@@ -10,6 +10,5 @@ summary: "3 backlog entries across 1 themes."
 
 | Id | Entry | Priority | Status | Filed |
 |----|-------|----------|--------|-------|
-| 0000049 | Java Spring Boot review findings | medium | open | 2026-12-20 |
 | 0000051 | Version separation metrics review findings | medium | open | 2026-12-20 |
 | 0000050 | Rust axum review findings | low | open | 2026-12-20 |

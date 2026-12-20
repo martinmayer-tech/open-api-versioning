@@ -39,7 +39,7 @@ An invalid id returns 400 on both versions with this body:
 
 Jackson writes each quote in the message as `\"`. The message quotes at most the first 64 bytes of the id. It adds `...` when the id is longer (ADR-0035).
 
-An unknown version such as `/api/v9/users/1` returns 404 with an empty body. Spring throws `InvalidApiVersionException`, and an `@ExceptionHandler` in `WebConfig` maps it to 404.
+An unknown version such as `/api/v9/users/1` returns 404 with an empty body. Spring throws `InvalidApiVersionException`, and `UnknownVersionAdvice` maps it to 404. A version number too large to parse, such as `/api/v99999999999999999999/users/1`, also returns 404 (ADR-0044).
 
 ## Retirement headers
 
@@ -55,7 +55,13 @@ Version 1 is retiring. Every response under a v1 path carries two headers, error
 ## Security headers and hosts
 
 Every response from the app carries `X-Content-Type-Options: nosniff` (ADR-0029, ADR-0035).
-The app accepts the `Host` values `localhost`, `127.0.0.1`, and `[::1]` with any port. Any other `Host`, or none, gets a 400 with no body.
+The app accepts the `Host` values `localhost`, `127.0.0.1`, and `[::1]`, with an optional port from 1 to 65535. Any other `Host`, or none, gets a 400 with this body (ADR-0044):
+
+```json
+{"error":{"code":"HOST_NOT_ALLOWED","message":"The Host header is not a loopback name."}}
+```
+
+Tomcat answers 400 to two `Host` headers and to an absolute-form target that disagrees with `Host`. It also answers 400 itself to a `Host` it cannot parse, such as `[::1`. Tomcat answers `OPTIONS *` with 200 and an `Allow` header, so the host rule never runs for it (ADR-0044).
 
 ## Version aliases
 

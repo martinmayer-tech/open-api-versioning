@@ -16,7 +16,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 | 3 | `typescript-nestjs-versions` | 0 (1) | 128 (4) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 14 |
 | 4 | `dotnet-aspnet-versions` | 0 (1) | 104 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
 | 5 | `rust-axum-versions` | 0 (1) | 150 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
-| 6 | `java-spring-versions` | 0 (1) | 140 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
+| 6 | `java-spring-versions` | 0 (1) | 146 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
 | 7 | `go-versions` | 2 (7) | 191 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
 <!-- metrics:end -->
 
@@ -86,7 +86,7 @@ Use the FastAPI pattern as the reference design: one package per version, found 
 - `discover_versions` raises `VersionPackageError` at start-up for a folder such as `v2x` or a package with no `router`.
 - `tests/api/test_isolation.py` imports each version in a fresh process and checks which version modules load.
 
-The guard table reads `evidence.json`, which cites the tests that existed at review time. Roadmap row 31 is due to add these two tests to it. ADR-0041 gives the NestJS loader the same start-up failure. Row 31 is due to add its tests too. ADR-0042 adds a Go isolation test, which row 31 is due to cite as well.
+The guard table reads `evidence.json`, which cites the tests that existed at review time. Row 31 is due to add these two tests to it. ADR-0041 gives the NestJS loader the same start-up failure. Row 31 is due to add its tests too. ADR-0042 adds a Go isolation test, which row 31 is due to cite as well. ADR-0044 adds a Spring Boot start-up name check and isolation test.
 
 On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. ADR-0043 drops the fixed controller count from its convention test, so an added version needs no test edit. It also adds an isolation test and a start-up name check, which row 31 is due to cite.
 

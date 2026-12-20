@@ -43,4 +43,15 @@ class BuildTest {
         assertThat(uses).isNotEmpty();
         assertThat(uses).allMatch(line -> line.matches(".*@[0-9a-f]{40} # v[0-9]+\\.[0-9]+\\.[0-9]+$"));
     }
+
+    // Covers REQ-004 AC-1 of 0000041 (JAVA-07): push and pull_request trigger on main only.
+    @Test
+    void workflowTriggersOnMainOnly() throws Exception {
+        var workflow = Files.readString(WORKFLOW);
+
+        assertThat(workflow).containsPattern("pull_request:\\s+branches: \\[ main \\]\\n");
+        assertThat(workflow).containsPattern("push:\\s+branches: \\[ main \\]\\n");
+        assertThat(Pattern.compile("branches:").matcher(workflow).results().count()).isEqualTo(2);
+        assertThat(workflow).doesNotContain("master");
+    }
 }

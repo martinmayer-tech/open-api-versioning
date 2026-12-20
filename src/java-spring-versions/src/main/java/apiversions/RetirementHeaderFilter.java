@@ -11,12 +11,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
 import org.springframework.util.ClassUtils;
 import org.springframework.web.accept.ApiVersionStrategy;
+import org.springframework.http.server.PathContainer;
 import org.springframework.web.filter.OncePerRequestFilter;
-import org.springframework.web.util.UrlPathHelper;
+import org.springframework.web.util.ServletRequestPathUtils;
 
 /**
  * Adds the {@code Deprecation} and {@code Sunset} headers to every response of a retiring
@@ -24,8 +24,6 @@ import org.springframework.web.util.UrlPathHelper;
  */
 @Component
 public class RetirementHeaderFilter extends OncePerRequestFilter {
-
-    private static final Pattern VERSION_SEGMENT = Pattern.compile("^/api/v([^/]*)/");
 
     private final ApiVersionStrategy strategy;
     private final Map<Comparable<?>, Retirement> retirements = new HashMap<>();
@@ -46,22 +44,32 @@ public class RetirementHeaderFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        retirementFor(UrlPathHelper.defaultInstance.getPathWithinApplication(request)).ifPresent(retirement -> {
+        retirementFor(ServletRequestPathUtils.parse(request).pathWithinApplication()).ifPresent(retirement -> {
             response.setHeader("Deprecation", retirement.deprecationHeader());
             response.setHeader("Sunset", retirement.sunsetHeader());
         });
         chain.doFilter(request, response);
     }
 
-    /** The retirement of the version that the path's segment after {@code /api/} names, if it retires. */
-    Optional<Retirement> retirementFor(String path) {
-        var match = VERSION_SEGMENT.matcher(path);
-        if (!match.find()) {
+    /**
+     * The retirement of the version that the second path segment names, if it retires. Spring matches
+     * the first segment decoded and without {@code ;params}, so {@code /%61pi} counts as {@code /api}.
+     * It reads the version from the raw second segment, so {@code v%31} names no version.
+     * A segment that does not parse, an overflowing number included, names no version.
+     */
+    Optional<Retirement> retirementFor(PathContainer path) {
+        // Separators and segments alternate, so a match needs separator, api, separator, version, separator.
+        var elements = path.elements();
+        if (elements.size() < 5
+                || !(elements.get(0) instanceof PathContainer.Separator)
+                || !(elements.get(1) instanceof PathContainer.PathSegment api && api.valueToMatch().equals("api"))
+                || !(elements.get(3) instanceof PathContainer.PathSegment version && version.value().startsWith("v"))) {
             return Optional.empty();
         }
+        var raw = ((PathContainer.PathSegment) elements.get(3)).value();
         try {
-            return Optional.ofNullable(retirements.get(strategy.parseVersion(match.group(1))));
-        } catch (IllegalStateException notAVersion) {
+            return Optional.ofNullable(retirements.get(strategy.parseVersion(raw.substring(1))));
+        } catch (RuntimeException notAVersion) {
             return Optional.empty();
         }
     }

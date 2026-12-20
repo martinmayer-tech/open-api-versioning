@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Users API (Spring Boot versions prototype)
-  version: 0.8.0
+  version: 0.9.0
   description: Two major versions of one users contract, served side by side.
 paths:
   /api/v1/users/{id}:
@@ -36,7 +36,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '400':
-          description: The id is not an integer.
+          description: The id is not an integer. A request without a loopback Host header also gets 400, with the Error body and code HOST_NOT_ALLOWED.
           headers:
             Deprecation:
               $ref: '#/components/headers/Deprecation'
@@ -98,7 +98,7 @@ components:
               code: USER_NOT_FOUND
               message: No user has id 999.
     InvalidId:
-      description: The id is not an integer. The message quotes at most 64 bytes of the id.
+      description: The id is not an integer. The message quotes at most 64 bytes of the id. A request without a loopback Host header also gets 400, with the Error body and code HOST_NOT_ALLOWED.
       content:
         application/json:
           schema:
