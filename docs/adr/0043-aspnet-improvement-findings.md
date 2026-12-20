@@ -26,7 +26,7 @@ The code review sweep filed 9 findings for the ASP.NET Core prototype in backlog
 - NET-08: the workflow triggers on `main` only.
 - NET-09: a component `nuget.config` clears machine sources and maps every package to nuget.org.
 - A test proves that no version namespace names another. The convention test drops its fixed count of two actions.
-- Kestrel refuses an absolute-form target with a foreign authority, two `Host` headers, and a foreign `OPTIONS *`. Tests pin each case.
+- Kestrel refuses two `Host` headers and an absolute-form target with a foreign authority. The host rule refuses a foreign `OPTIONS *`. Tests pin each case.
 - Row 31 refreshes the ASP.NET Core guard evidence in `evidence.json`, because the metrics component owns that file.
 
 ## Alternatives Considered

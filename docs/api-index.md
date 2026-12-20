@@ -21,11 +21,11 @@
 
 Id rules: FastAPI, NestJS, and Go take an id from 1 to 2147483647. In Go, Laravel, ASP.NET, Spring Boot, and axum, a 400 quotes at most 64 bytes of a bad id.
 
-Host rule: every prototype refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]` (ADR-0038). Four send JSON `HOST_NOT_ALLOWED`.
+Host rule: every prototype refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]` (ADR-0038). FastAPI, NestJS, Go, and ASP.NET send JSON `HOST_NOT_ALLOWED`.
 
 ## Versioning Strategy
 
-URI versioning. Each app maps one version unit to each `/api/vN/` path. FastAPI, Go, and Spring Boot use a package. NestJS and Laravel use a folder. ASP.NET Core uses a namespace, and axum uses a file. Every response of a deprecated version carries `Deprecation` and `Sunset` headers (ADR-0021). `docs/version-separation-comparison.md` ranks the seven approaches.
+Each app maps one version unit to each `/api/vN/` URI path. FastAPI, Go, and Spring Boot use a package. NestJS and Laravel use a folder. ASP.NET uses a namespace, and axum uses a file. Every response of a deprecated version carries `Deprecation` and `Sunset` headers (ADR-0021). `docs/version-separation-comparison.md` ranks the approaches.
 
 ## Full Specifications
 
