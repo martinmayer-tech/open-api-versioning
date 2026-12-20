@@ -107,7 +107,7 @@ function protoFixture(t) {
 }
 
 test('req-001 AC-2: isCommentLine marks comment lines and leaves code and blank lines unmarked', () => {
-  for (const line of ['// note', '   # note', '/* open', '  * star', '-- sql', '  """doc']) {
+  for (const line of ['// note', '   # note', '/* open', '  * star', '  */', '  *', '  """doc']) {
     assert.equal(isCommentLine(line), true, `expected comment: ${line}`);
   }
   for (const line of ['', '   ', 'const a = 1;', 'x = "# not a comment"']) {
@@ -123,6 +123,13 @@ test('req-001 AC-2: isCommentLine counts a #[ attribute line as code', () => {
   assert.equal(codeLines('#[test]\nfn a() {}\n# c'), 2);
 });
 
+test('req-004: isCommentLine counts an inner attribute, a leading dereference, and a pre-decrement as code', () => {
+  for (const line of ['#![allow(dead_code)]', '    #![cfg(test)]', '    *ptr = 5;', '*p += 1;', '    --count;']) {
+    assert.equal(isCommentLine(line), false, `expected code: ${line}`);
+  }
+  assert.equal(codeLines(lines('#![allow(dead_code)]', '*ptr = 5;', '--count;', ' * note')), 3);
+});
+
 test('req-001 AC-2: codeLines skips blank and comment lines', () => {
   const text = lines(
     '// header',
@@ -132,7 +139,7 @@ test('req-001 AC-2: codeLines skips blank and comment lines', () => {
     'const a = 1;',
     '  /* inline block */',
     '  let b = 2;',
-    '-- sql note',
+    ' * block continuation',
     '"""doc"""',
     'x = 3',
   );
@@ -140,7 +147,7 @@ test('req-001 AC-2: codeLines skips blank and comment lines', () => {
 });
 
 test('req-001 AC-2: codeLines counts a file of only comments and blanks as zero', () => {
-  const text = lines('// a', '# b', '/* c */', ' * d', '-- e', '"""f"""', '', '   ');
+  const text = lines('// a', '# b', '/* c */', ' * d', ' */', ' *', '"""f"""', '', '   ');
   assert.equal(codeLines(text), 0);
 });
 
@@ -162,7 +169,7 @@ test('req-001 AC-2: versionRefs counts non-comment lines that name a version as 
 });
 
 test('req-001 AC-2: versionRefs counts zero for comment lines that name a version', () => {
-  const text = lines('// v1', '# v2', '/* v3 */', ' * v4', '-- v5', '"""v6"""');
+  const text = lines('// v1', '# v2', '/* v3 */', ' * v4', ' */ v5', '"""v6"""');
   assert.equal(versionRefs(text), 0);
 });
 
