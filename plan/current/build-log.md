@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T20:07:37Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T20:09:29Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `112` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -39,3 +39,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (discovery): Q: skip or fail on a vN folder with no version.module? / A: fail at start-up and name the folder. Source: ADR-0040 and the ADR-0037 guard kinds. (2026-12-20T20:09:12Z)
 - P0 exchange (security): Q: trust req.headers.host? / A: no. Node keeps two Host headers, so the rule counts rawHeaders. Source: discovery probe. (2026-12-20T20:09:13Z)
 - Design confirmed: agent (2026-12-20T20:09:17Z)
+- Complete: P0 (2026-12-20T20:09:29Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T20:09:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
