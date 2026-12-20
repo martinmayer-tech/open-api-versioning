@@ -38,7 +38,7 @@ Every prototype serves the same minimal contract: `GET /v1/users/{id}` and `GET 
 | 22 | 0000031-version-separation-comparison | Version separation comparison | A ranked, evidence-based comparison of how the seven prototypes separate versions, with a recommendation for the easiest to maintain and govern | shipped | [#26](https://github.com/martinmayer-tech/open-api-versioning/pull/26) |
 | 23 | 0000035-code-review-sweep | Code review sweep | Eight parallel reviews of engineering quality, unit coverage, and security file one backlog entry per component, under a shared improvement baseline ADR | shipped | [#28](https://github.com/martinmayer-tech/open-api-versioning/pull/28) |
 | 27 | 0000039-php-laravel-improvement | PHP Laravel code improvement | Each finding in the Laravel backlog entry ends fixed or accepted in an ADR | shipped | [#29](https://github.com/martinmayer-tech/open-api-versioning/pull/29) |
-| 24 | 0000036-python-fastapi-improvement | Python FastAPI code improvement | Each finding in the FastAPI backlog entry ends fixed or accepted in an ADR, the two comparison gaps included | active | - |
+| 24 | 0000036-python-fastapi-improvement | Python FastAPI code improvement | Each finding in the FastAPI backlog entry ends fixed or accepted in an ADR, the two comparison gaps included | shipped | [#30](https://github.com/martinmayer-tech/open-api-versioning/pull/30) |
 | 25 | 0000037-typescript-nestjs-improvement | TypeScript NestJS code improvement | Each finding in the NestJS backlog entry ends fixed or accepted in an ADR | planned | - |
 | 26 | 0000038-go-improvement | Go code improvement | Each finding in the Go backlog entry ends fixed or accepted in an ADR | planned | - |
 | 28 | 0000040-dotnet-aspnet-improvement | ASP.NET Core code improvement | Each finding in the ASP.NET Core backlog entry ends fixed or accepted in an ADR | planned | - |
@@ -106,3 +106,4 @@ One line per change to the table after the first commit: `{ISO-8601 time}: {chan
 - 2026-12-20T19:18:00Z: 0000039-php-laravel-improvement set to active (first planned row).
 - 2026-12-20T19:39:30Z: 0000039-php-laravel-improvement set to shipped (PR 29 squashed into main).
 - 2026-12-20T19:39:39Z: 0000036-python-fastapi-improvement set to active (first planned row).
+- 2026-12-20T20:07:20Z: 0000036-python-fastapi-improvement set to shipped (PR 30 squashed into main).

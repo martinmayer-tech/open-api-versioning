@@ -2,7 +2,7 @@
 
 **Feature:** FastAPI code improvement
 **Version:** 0.25.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#30](https://github.com/martinmayer-tech/open-api-versioning/pull/30). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
