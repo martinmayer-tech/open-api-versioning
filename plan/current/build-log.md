@@ -35,3 +35,12 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- P0 exchange (scope): Q: what does the sweep ship? / A: eight backlog entries, ADR-0038, and a quality baseline doc. No application code changes. Source: roadmap row 23 and ADR-0029 as the model.
+- P0 exchange (coverage): Q: what coverage bar do rows 24 to 31 meet? / A: 90% line coverage gated in CI, matching the metrics tool gate. Where a toolchain cannot measure, the row ADR says why. Source: good practice and the existing metrics gate.
+- P0 exchange (security): Q: how do security findings close? / A: fixed, or accepted with a reason tied to ADR-0004. No high finding stays accepted. Source: ADR-0029.
+- P0 exchange (dispatch): Q: how many subagents? / A: one reviewer per component, eight in one parallel batch. Source: the human asked for as many subagents as possible.
+- Scope Lock (happy path): eight reviews report and become eight backlog entries with findings tables [source: agent]
+- Scope Lock (first-run path): a component with no coverage tool records an estimate marked as such [source: agent]
+- Scope Lock (error path): a failed review re-runs, and unverified claims drop to info [source: agent]
+- Scope Lock (cross-session continuity): each entry commits once written, so a restart re-runs only missing reviews [source: agent]
+- Scope Lock complete. All four scenario paths captured.
