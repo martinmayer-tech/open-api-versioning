@@ -1,7 +1,7 @@
 ---
 title: "ADR 0041: NestJS review findings closed"
 summary: "Row 25 resolves all 10 findings of backlog entry 0000045. A host rule guards the app, the loader fails loudly, and start-up checks PORT."
-status: "proposed"
+status: "accepted"
 component: "typescript-nestjs-versions"
 version: "0.26.0"
 ---
