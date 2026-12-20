@@ -97,3 +97,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 4 files changed in 2 cycles, one wrong OPTIONS claim in ADR-0043 fixed, prose-check exit 0 on changed docs (36f373c) (2026-12-20T21:04:39Z)
