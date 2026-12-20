@@ -2,7 +2,7 @@
 id: "rust-axum-versions"
 name: "Rust axum Versions Prototype"
 feature: "0000007-rust-axum-versions"
-version: "0.9.0"
+version: "0.10.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
@@ -62,6 +62,7 @@ scope:
     - "Two read endpoints, file-convention versioning through a build script, and one service shared as router state"
     - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
     - "nosniff, a 64-byte id echo, a local Host filter, a loopback-only start, connection limits, and strict discovery (ADR-0036)"
+    - "A JSON host 400 with a port from 1 to 65535, a build failure on a misnamed version file, and a stricter isolation test (ADR-0045)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, pagination, header or media-type versioning, OpenAPI UI"
   deferred: []
@@ -69,15 +70,15 @@ scope:
 risk:
   level: "low"
   items:
-    - "build.rs skips a badly named version file, with a cargo warning (ADR-0036)"
+    - "build.rs fails the build on a version-like file name that breaks the vN.rs rule (ADR-0045)"
     - "A version file that lacks a Version type fails the build with a compiler error"
     - "The version list lives in OUT_DIR, so a reader sees it only in the build output"
 
 quality:
   testCoverage:
-    unit: 93
-    integration: 93
-    e2e: 93
+    unit: 96
+    integration: 96
+    e2e: 96
   techDebt: []
   quirks:
     - "build.rs writes the version modules and versions::all() to OUT_DIR, because Rust has no runtime reflection"
