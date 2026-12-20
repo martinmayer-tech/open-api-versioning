@@ -3,14 +3,17 @@
 import importlib
 import pkgutil
 import re
-from collections.abc import Awaitable, Callable, Iterator
+from collections.abc import Iterator, Mapping
+from typing import Any
 
 from fastapi import APIRouter, FastAPI, Request
-from fastapi.responses import JSONResponse, Response
+from fastapi.responses import JSONResponse
+from starlette.types import ASGIApp
 
 from app import api
 from app.core.lifecycle import Retirement
 from app.core.users import UserNotFound
+from app.security import SecurityLayer
 
 VERSION_PACKAGE = re.compile(r"v[0-9]+")
 
@@ -40,9 +43,23 @@ async def user_not_found_handler(_: Request, error: Exception) -> JSONResponse:
     )
 
 
+class VersionedFastAPI(FastAPI):
+    """A FastAPI app whose middleware stack sits inside the SecurityLayer."""
+
+    def __init__(self, *, retiring: Mapping[str, Mapping[str, str]], **settings: Any) -> None:
+        super().__init__(**settings)
+        self.retiring = retiring
+
+    def build_middleware_stack(self) -> ASGIApp:
+        return SecurityLayer(super().build_middleware_stack(), self.retiring)
+
+
 def create_app() -> FastAPI:
+    versions = list(discover_versions())
+    retiring = {f"/api/{name}/": retirement.headers() for name, _, retirement in versions if retirement is not None}
     # ADR-0030: no /docs, /redoc, or /openapi.json. docs/openapi-spec.yaml holds the contract.
-    app = FastAPI(
+    app = VersionedFastAPI(
+        retiring=retiring,
         title="Users API (FastAPI versions prototype)",
         version="0.3.0",
         docs_url=None,
@@ -50,30 +67,8 @@ def create_app() -> FastAPI:
         openapi_url=None,
     )
     app.add_exception_handler(UserNotFound, user_not_found_handler)
-    retiring: dict[str, dict[str, str]] = {}
-    for name, router, retirement in discover_versions():
+    for name, router, _ in versions:
         app.include_router(router, prefix=f"/api/{name}")
-        if retirement is not None:
-            retiring[f"/api/{name}/"] = retirement.headers()
-
-    @app.middleware("http")
-    async def add_retirement_headers(
-        request: Request, call_next: Callable[[Request], Awaitable[Response]]
-    ) -> Response:
-        """Add the retirement headers to each response of a version that declares RETIREMENT."""
-        response = await call_next(request)
-        for prefix, headers in retiring.items():
-            if request.url.path.startswith(prefix):
-                response.headers.update(headers)
-        return response
-
-    @app.middleware("http")
-    async def add_nosniff(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
-        """Stop a browser from reading any response as another content type (ADR-0029)."""
-        response = await call_next(request)
-        response.headers["X-Content-Type-Options"] = "nosniff"
-        return response
-
     return app
 
 

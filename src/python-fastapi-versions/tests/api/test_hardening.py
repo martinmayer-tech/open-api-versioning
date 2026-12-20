@@ -1,16 +1,21 @@
 """REQ-001: the app serves only the users routes, bounds the id, and sends nosniff."""
 
+import asyncio
 from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
+from starlette.types import Message, Scope
 
 from app.main import create_app
+
+# The host rule refuses the TestClient default name `testserver`.
+BASE_URL = "http://localhost"
 
 
 @pytest.fixture
 def client() -> Iterator[TestClient]:
-    with TestClient(create_app()) as test_client:
+    with TestClient(create_app(), base_url=BASE_URL) as test_client:
         yield test_client
 
 
@@ -55,3 +60,70 @@ def test_req_001_schema_still_builds_in_process() -> None:
     parameter = paths["/api/v1/users/{id}"]["get"]["parameters"][0]["schema"]
     assert parameter["minimum"] == 1
     assert parameter["maximum"] == 2147483647
+
+
+RETIREMENT_HEADERS = {"Deprecation": "@1796083200", "Sunset": "Wed, 30 Jun 2027 23:59:59 GMT"}
+
+
+@pytest.mark.parametrize(
+    "host",
+    [
+        "attacker.example",
+        "attacker.example:8000",
+        "localhost.attacker.example",
+        "127.0.0.1.nip.io",
+        "localhost:0",
+        "localhost:65536",
+        "localhost:08000",
+        "localhost:",
+        "::1",
+        "127.0.0.2",
+        "",
+    ],
+)
+def test_req_001_ac_1_foreign_host_answers_400(client: TestClient, host: str) -> None:
+    response = client.get("/api/v1/users/1", headers={"Host": host})
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "HOST_NOT_ALLOWED"
+    assert response.json()["error"]["message"]
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    for name, value in RETIREMENT_HEADERS.items():
+        assert response.headers[name] == value
+
+
+def test_req_001_ac_1_missing_host_answers_400() -> None:
+    scope: Scope = {"type": "http", "method": "GET", "path": "/api/v2/users/1", "headers": []}
+    messages: list[Message] = []
+
+    async def receive() -> Message:
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def send(message: Message) -> None:
+        messages.append(message)
+
+    asyncio.run(create_app()(scope, receive, send))
+    assert messages[0]["status"] == 400
+    assert (b"x-content-type-options", b"nosniff") in messages[0]["headers"]
+
+
+@pytest.mark.parametrize(
+    "host",
+    ["localhost", "localhost:8000", "LocalHost:1", "127.0.0.1", "127.0.0.1:65535", "[::1]", "[::1]:8000"],
+)
+def test_req_001_ac_2_loopback_host_answers_200(client: TestClient, host: str) -> None:
+    response = client.get("/api/v1/users/1", headers={"Host": host})
+    assert response.status_code == 200
+
+
+def test_req_001_ac_3_server_error_carries_headers() -> None:
+    app_ = create_app()
+
+    @app_.get("/api/v1/boom")
+    def boom() -> None:
+        raise RuntimeError("boom")
+
+    response = TestClient(app_, base_url=BASE_URL, raise_server_exceptions=False).get("/api/v1/boom")
+    assert response.status_code == 500
+    assert response.headers["X-Content-Type-Options"] == "nosniff"
+    for name, value in RETIREMENT_HEADERS.items():
+        assert response.headers[name] == value

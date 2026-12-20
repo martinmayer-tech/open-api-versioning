@@ -12,9 +12,12 @@ from app.core.users import InMemoryUserRepository, User, UserService
 from app.deps import get_user_service
 from app.main import create_app
 
+# The host rule refuses the TestClient default name `testserver`.
+BASE_URL = "http://localhost"
+
 API_DIR = Path(app.api.__file__).parent
 
-ROUTER_SOURCE = '''from fastapi import APIRouter
+ROUTER_SOURCE = """from fastapi import APIRouter
 
 router = APIRouter()
 
@@ -22,7 +25,7 @@ router = APIRouter()
 @router.get("/ping")
 def ping() -> dict[str, int]:
     return {"version": 3}
-'''
+"""
 
 
 @pytest.fixture
@@ -42,7 +45,7 @@ def _write_package(root: Path, name: str) -> None:
 
 def test_req_003_new_version_package_mounts_itself(extra_api_path: Path) -> None:
     _write_package(extra_api_path, "v3")
-    response = TestClient(create_app()).get("/api/v3/ping")
+    response = TestClient(create_app(), base_url=BASE_URL).get("/api/v3/ping")
     assert response.status_code == 200
     assert response.json() == {"version": 3}
 
@@ -50,20 +53,20 @@ def test_req_003_new_version_package_mounts_itself(extra_api_path: Path) -> None
 def test_req_003_non_matching_folder_name_is_not_mounted(extra_api_path: Path) -> None:
     _write_package(extra_api_path, "beta")
     _write_package(extra_api_path, "v2x")
-    client = TestClient(create_app())
+    client = TestClient(create_app(), base_url=BASE_URL)
     assert client.get("/api/beta/ping").status_code == 404
     assert client.get("/api/v2x/ping").status_code == 404
 
 
 def test_req_003_unknown_version_returns_404() -> None:
-    assert TestClient(create_app()).get("/api/v9/users/1").status_code == 404
+    assert TestClient(create_app(), base_url=BASE_URL).get("/api/v9/users/1").status_code == 404
 
 
 def test_req_003_one_override_replaces_service_for_all_versions() -> None:
     app_ = create_app()
     service = UserService(InMemoryUserRepository({5: User(5, "Grace", "Hopper")}))
     app_.dependency_overrides[get_user_service] = lambda: service
-    client = TestClient(app_)
+    client = TestClient(app_, base_url=BASE_URL)
     assert client.get("/api/v1/users/5").json() == {"id": 5, "name": "Grace Hopper"}
     assert client.get("/api/v2/users/5").json() == {
         "id": 5,
