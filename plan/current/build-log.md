@@ -88,16 +88,32 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T21:26:29Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T21:39:34Z` |
+| Wall clock | `13` |
+| Wall clock (s) | `785` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Docs edit pass: 3 files changed in 2 cycles, two overstated claims fixed, prose-check exit 0 (6cc1caf) (2026-12-20T21:28:43Z)
 - Rework: REQ-001 (U1): security review F1, an encoded api segment dropped the retirement headers. (2026-12-20T21:37:36Z)
 - Rework: REQ-003 (U2): security review F2, some bad version package names escaped the name check. (2026-12-20T21:37:36Z)
 - Clean clone: Spring 201 passed at 153 of 153 lines. Metrics check and 59 metrics tests pass. (2026-12-20T21:39:21Z)
+- Complete: P3 (2026-12-20T21:39:34Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T21:39:34Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
