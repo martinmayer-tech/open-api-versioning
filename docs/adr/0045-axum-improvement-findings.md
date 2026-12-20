@@ -22,9 +22,9 @@ ADR-0038 sets the closure rule and the host rule.
 
 ## Decision
 
-- The host layer answers a foreign, missing, or repeated `Host` with the JSON `HOST_NOT_ALLOWED` 400 and `nosniff`. `OPTIONS *` gets the same answer.
+- The host layer answers a foreign, missing, or repeated `Host` with the JSON `HOST_NOT_ALLOWED` 400 and `nosniff`. `OPTIONS *` with a foreign `Host` gets the same answer.
 - RS-05: the port must fall from 1 to 65535 with no leading zero.
-- The build script fails and names each file in `src/versions` that starts with v, holds a digit, and breaks the `vN.rs` rule. A helper with no digit, such as `validate.rs`, stays allowed.
+- The build script fails and names each file in `src/versions` that starts with v or V, holds a digit, and breaks the `vN.rs` rule. A helper with no digit, such as `validate.rs`, stays allowed.
 - The isolation test fails if a version file names another version, uses `super::`, or includes another file.
 - RS-03: `serve_with` takes the connection cap, and a test fills a cap of two.
 - RS-04: tests cover the bind failure and the default wrapper. The accept-error retry stays untested, because a test cannot make `accept` fail on demand.

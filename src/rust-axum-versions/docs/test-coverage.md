@@ -19,7 +19,7 @@ The 10 missed lines are the ends of the server loop, the accept-error retry, and
 | `tests/live_server.rs` | system | Both versions, the error bodies, the unknown version, and the v1 retirement headers over real HTTP on a loopback port. Also the p95 latency check over 100 requests, the default bind address, and the `ADDR` override |
 | `tests/hardening.rs` | API | `nosniff` on 200, 400, 404, and 405, and the 64-byte echo cap in whole characters |
 | `tests/local_only.rs` | system | Local, foreign, missing, and repeated `Host` values and an absolute-form target over TCP, the JSON host 400, the port range, and `OPTIONS *`. The `ADDR` rule, the binary's exit status 2, and the close of slow and silent connections |
-| `tests/discovery_safety.rs` | unit | Discovery fails on a symlink or folder. The build check fails and names each misnamed file, and allows helper names with no digit |
+| `tests/discovery_safety.rs` | unit | Discovery fails on a symlink or folder. The build check fails and names each misnamed file, and allows helper names with no digit. The scratch folder removes itself |
 | `tests/isolation.rs` | unit | No version file names another version, uses `super::`, or includes a file. Planted texts prove the check |
 | `tests/server.rs` | system | A full connection cap holds the next connection, the binary exits 1 on a taken port, the default wrapper serves, and the binary serves on a free port |
 | `tests/manifest.rs` | unit | `serde_json` sits under `[dev-dependencies]` only |

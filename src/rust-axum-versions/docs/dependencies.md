@@ -17,7 +17,7 @@ None. The component calls no other component and no component calls it.
 - `tower` 0.5 with the `util` feature. Tests call the router in process through `oneshot`.
 - `http-body-util` 0.1 reads the response body in tests.
 - `tokio` with the `io-util` feature lets the live server test write raw HTTP requests.
-- `serde_json` 1.0 reads the JSON bodies in tests. axum pulls it in at run time on its own (ADR-0045).
+- `serde_json` 1.0 reads the JSON bodies in tests. The app still links it through axum's `Json` (ADR-0045).
 
 ## Notes
 

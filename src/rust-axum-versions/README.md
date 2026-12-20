@@ -8,7 +8,7 @@ An axum 0.8 prototype on Rust 1.100 that serves two major API versions of one us
 
 ```text
 build.rs                 runs the discovery rule and writes versions.rs to OUT_DIR
-build/discover.rs        the file convention, shared by build.rs and the convention tests
+build/discover.rs        the file convention, shared by build.rs and three test files
 src/
   lib.rs                 exports the modules and the app builder
   main.rs                binds 127.0.0.1:8080, or the loopback address in ADDR. It exits 2 on any other address
@@ -40,7 +40,7 @@ Cargo.toml               axum, hyper, hyper-util, httpdate, tokio, and serde on 
 
 ## How versioning works
 
-Rust has no runtime reflection, so the build script does the discovery (ADR-0018). `build.rs` lists each file in `src/versions/` whose name matches `v[1-9][0-9]*.rs`. It skips `mod.rs` and other helper files. A name that starts with `v` or `V`, holds a digit, and breaks the rule fails the build, such as `v01.rs` or `V3.rs` (ADR-0045). A symlink or folder with a version name fails the build (ADR-0036).
+Rust has no runtime reflection, so the build script does the discovery (ADR-0018). `build.rs` lists each file in `src/versions/` whose name matches `v[1-9][0-9]*.rs`. It skips `mod.rs` and other helper files. A `.rs` name that starts with `v` or `V` and holds a digit but breaks the rule fails the build. Examples are `v01.rs` and `V3.rs` (ADR-0045). A symlink or folder with a version name fails the build (ADR-0036).
 
 For each match, `build.rs` writes a `#[path]` module declaration to `OUT_DIR/versions.rs`. It also writes `versions::all()`, a list of version number and router in version order. `versions/mod.rs` includes that file.
 
@@ -66,7 +66,7 @@ cargo run
 
 Run the command from the component folder. The app binds `127.0.0.1:8080`. To bind another address, set `ADDR`, as in `ADDR=127.0.0.1:9000 cargo run`. To read a user, call `http://127.0.0.1:8080/api/v1/users/1`.
 
-The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It answers 400 with a JSON `HOST_NOT_ALLOWED` body to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]`, with a port from 1 to 65535. It closes a connection that takes over 10 seconds to send its headers. It holds at most 256 connections (ADR-0036).
+The app exits with status 2 on an `ADDR` that is not a loopback IP and port, such as `0.0.0.0:8080`. It answers 400 with a JSON `HOST_NOT_ALLOWED` body to a `Host` other than `localhost`, `127.0.0.1`, or `[::1]` (ADR-0045). A port in `Host` is optional and runs from 1 to 65535. It closes a connection that takes over 10 seconds to send its headers. It holds at most 256 connections (ADR-0036).
 
 ## Test
 

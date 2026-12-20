@@ -37,7 +37,7 @@ This criterion counts code lines outside the version folders that find, register
 - NestJS shows 128 lines, and ASP.NET Core shows 104.
 - Go shows 191 lines. It adds a registry, a generator, and a command that runs the generator.
 - axum needs 164 lines. Rust has no run-time reflection, so a build script writes the module list.
-- These five figures are provisional. ADR-0040 to ADR-0045 moved wiring lines, and row 31 is due to re-cite the ranges.
+- These five figures and the Spring Boot figure of 146 are provisional. ADR-0040 to ADR-0045 moved wiring lines, and row 31 is due to re-cite the ranges.
 
 ### Version module size
 
