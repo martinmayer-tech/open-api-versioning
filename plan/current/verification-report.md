@@ -22,3 +22,13 @@
 | REQ-004 AC-3 | Read the PHPUnit progress output | verified | No latency figure appears |
 
 The serve guard also refused `0.0.0.0` with exit 2 on a real run.
+
+## Rework check
+
+After the U5 rework the agent started the server again on port 8126 and stopped it by process id afterwards.
+
+| Check | Outcome | Evidence |
+|-------|---------|----------|
+| GET with `Origin: https://evil.example` | verified | No `Access-Control-*` header |
+| OPTIONS preflight from that origin | verified | 200 with no `Access-Control-*` header, so a browser blocks the read |
+| Foreign host on v1 | verified | 400 with `Deprecation` and `Sunset` |
