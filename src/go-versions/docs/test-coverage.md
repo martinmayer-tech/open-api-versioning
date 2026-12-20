@@ -1,6 +1,6 @@
 # Test Coverage - go-versions
 
-**Statement coverage of `internal/`:** 100.0% (target 90% or more). Coverage of the whole module is 93.3%, because the two `main` functions stay at 0%.
+**Statement coverage of `internal/`:** 100.0% (target 90% or more). Coverage of the whole module is 93.3%. The two `main` functions stay at 0%.
 
 **Test count:** 63 top-level tests, all passing under `-race`
 
@@ -23,7 +23,7 @@
 | `internal/app/server_test.go` | unit | The server timeouts and header limit |
 | `internal/app/hardening_test.go` | API | `nosniff` on every response, the mux 404 and 405 included |
 | `internal/app/listen_test.go` | unit | The loopback check on `ADDR` |
-| `test/system/system_test.go` | system | A live server over real HTTP and raw TCP, with an absolute-form target and two `Host` headers, including the NFR-001 p95 latency check (p95 measured at 120 µs on the build host) |
+| `test/system/system_test.go` | system | A live server over real HTTP and raw TCP, with an absolute-form target and two `Host` headers. The NFR-001 p95 latency check measured 120 µs on the build host |
 | `test/system/server_test.go` | system | The built server exits with status 2 on a non-loopback `ADDR` |
 | `test/system/ci_test.go` | system | The pinned runner, Go release, action SHAs, and `main`-only triggers in the workflow |
 

@@ -31,7 +31,7 @@ An unknown version such as `/api/v9/users/1` returns 404 with the plain text bod
 
 A method other than GET on a user path returns 405.
 
-A request returns 400 on any path unless its host is `localhost`, `127.0.0.1`, or `[::1]`, with an optional port. Go reads the host from the `Host` header or from an absolute-form target such as `http://host/path`. The Go server refuses two `Host` headers with its own 400. The app body is (ADR-0042):
+A request returns 400 on any path unless its host is `localhost`, `127.0.0.1`, or `[::1]`, with an optional port. Go reads the host from the `Host` header or from an absolute-form target such as `http://host/path`. The Go server refuses two `Host` headers with its own 400. The app answers with this body (ADR-0042):
 
 ```json
 {"error":{"code":"HOST_NOT_ALLOWED","message":"The Host header is not a loopback name."}}
@@ -39,7 +39,7 @@ A request returns 400 on any path unless its host is `localhost`, `127.0.0.1`, o
 
 ## Security headers
 
-Every response carries `X-Content-Type-Options: nosniff`, the mux 404 and 405 and the host 400 included (ADR-0029, ADR-0032, ADR-0042).
+Every response carries `X-Content-Type-Options: nosniff`, including the mux 404, the mux 405, and the host 400 (ADR-0029, ADR-0032, ADR-0042).
 
 ## Retirement headers
 

@@ -1,6 +1,6 @@
 ---
 title: "ADR 0042: Go review findings closed"
-summary: "Row 26 resolves all 9 findings of backlog entry 0000046. A host rule guards the app, ids take one form, and a test proves the versions stay apart."
+summary: "Row 26 resolves all 9 findings of backlog entry 0000046. It adds a host rule and a test that proves the versions stay apart."
 status: "proposed"
 component: "go-versions"
 version: "0.27.0"
@@ -19,7 +19,7 @@ The code review sweep filed 9 findings for the Go prototype in backlog entry 000
 
 - GO-01: a handler wrapper answers 400 `HOST_NOT_ALLOWED` unless `r.Host` is `localhost`, `127.0.0.1`, or `[::1]`, with an optional port from 1 to 65535. Go sets `r.Host` from an absolute-form target and refuses two `Host` headers itself, so one check covers both cases.
 - GO-02: an id is 1 to 2147483647 with no sign or leading zero, the range FastAPI and NestJS accept. The 400 message names that range and still quotes at most 64 bytes of the id.
-- GO-03: a tested builder sets read, write, and idle timeouts and a 64 KiB header limit on the server.
+- GO-03: a tested builder sets header read, read, write, and idle timeouts and a 64 KiB header limit on the server.
 - GO-04: `NewWith` panics and names a retirement that has no registered factory.
 - GO-06: the registry and the generator take `v`, then 1 to 9, then digits.
 - GO-05, GO-07, GO-08: the workflow triggers on `main` only, each `main` package calls a tested `run` function, and table tests cover each listed case.

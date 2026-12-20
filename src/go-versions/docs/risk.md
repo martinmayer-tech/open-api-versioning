@@ -11,5 +11,5 @@
 | Someone exposes the app to a public network | low | medium | The server refuses a non-loopback `ADDR` (ADR-0032) |
 | A DNS rebinding page reads the API | low | medium | The host rule refuses any host but the loopback names (ADR-0042) |
 | One version package imports another | low | medium | A test runs `go list -deps` on each version package (ADR-0042) |
-| A slow client holds a connection open | low | low | The server sets read, write, and idle timeouts and a 64 KiB header limit (ADR-0042) |
+| A slow client holds a connection open | low | low | The server sets header read, read, write, and idle timeouts and a 64 KiB header limit (ADR-0042) |
 | A planted `vN` package runs its `init()` at start | low | medium | Code review on every change. ADR-0032 accepts it |
