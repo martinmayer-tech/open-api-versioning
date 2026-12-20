@@ -15,7 +15,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 | 2 | `php-laravel-versions` | 0 (1) | 107 (3) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 14 |
 | 3 | `typescript-nestjs-versions` | 0 (1) | 128 (4) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 14 |
 | 4 | `dotnet-aspnet-versions` | 0 (1) | 104 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
-| 5 | `rust-axum-versions` | 0 (1) | 150 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
+| 5 | `rust-axum-versions` | 0 (1) | 164 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
 | 6 | `java-spring-versions` | 0 (1) | 146 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
 | 7 | `go-versions` | 2 (7) | 191 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
 <!-- metrics:end -->
@@ -33,11 +33,11 @@ This criterion counts code lines outside the version folders that name a version
 
 This criterion counts code lines outside the version folders that find, register, or mount versions, or that add the retirement headers. `evidence.json` cites each file. Where a file also holds other code, it adds the exact line ranges. Less wiring means less custom code to own.
 
-- FastAPI shows 40 lines: `discover_versions` in `app/main.py` and the `Retirement` type. The figure is provisional. ADR-0040 moved code in `app/main.py` and added `app/security.py`, and roadmap row 31 is due to re-cite the line ranges.
-- NestJS shows 128 lines. The figure is provisional. ADR-0041 added the start-up loader checks and the host rule. Roadmap row 31 is due to re-cite the `configure-app.ts` ranges.
-- ASP.NET Core shows 104 lines. The figure is provisional. ADR-0043 added the start-up checks and the host rule, and row 31 is due to re-cite the `AppSetup.cs` ranges.
-- Go shows 191 lines. It adds a registry, a generator, and a command that runs the generator. The figure is provisional. ADR-0042 moved the retirement headers in `internal/app/app.go` and added the host rule. Row 31 is due to re-cite the ranges.
-- axum needs 150 lines. Rust has no run-time reflection, so a build script writes the module list.
+- FastAPI shows 40 lines: `discover_versions` in `app/main.py` and the `Retirement` type.
+- NestJS shows 128 lines, and ASP.NET Core shows 104.
+- Go shows 191 lines. It adds a registry, a generator, and a command that runs the generator.
+- axum needs 164 lines. Rust has no run-time reflection, so a build script writes the module list.
+- These five figures are provisional. ADR-0040 to ADR-0045 moved wiring lines, and row 31 is due to re-cite the ranges.
 
 ### Version module size
 
