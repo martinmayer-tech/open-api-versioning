@@ -14,7 +14,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 | 1 | `python-fastapi-versions` | 0 (1) | 40 (1) | 20 (4) | 0 (1) | 0 (1) | 1 (2) | 10 |
 | 2 | `php-laravel-versions` | 0 (1) | 107 (3) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 14 |
 | 3 | `typescript-nestjs-versions` | 0 (1) | 128 (4) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 14 |
-| 4 | `dotnet-aspnet-versions` | 0 (1) | 88 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
+| 4 | `dotnet-aspnet-versions` | 0 (1) | 104 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
 | 5 | `rust-axum-versions` | 0 (1) | 150 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
 | 6 | `java-spring-versions` | 0 (1) | 140 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
 | 7 | `go-versions` | 2 (7) | 191 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
@@ -35,6 +35,7 @@ This criterion counts code lines outside the version folders that find, register
 
 - FastAPI shows 40 lines: `discover_versions` in `app/main.py` and the `Retirement` type. The figure is provisional. ADR-0040 moved code in `app/main.py` and added `app/security.py`, and roadmap row 31 is due to re-cite the line ranges.
 - NestJS shows 128 lines. The figure is provisional. ADR-0041 added the start-up loader checks and the host rule. Roadmap row 31 is due to re-cite the `configure-app.ts` ranges.
+- ASP.NET Core shows 104 lines. The figure is provisional. ADR-0043 added the start-up checks and the host rule, and row 31 is due to re-cite the `AppSetup.cs` ranges.
 - Go shows 191 lines. It adds a registry, a generator, and a command that runs the generator. The figure is provisional. ADR-0042 moved the retirement headers in `internal/app/app.go` and added the host rule. Row 31 is due to re-cite the ranges.
 - axum needs 150 lines. Rust has no run-time reflection, so a build script writes the module list.
 
@@ -55,7 +56,7 @@ This criterion counts the edits outside the added folder that a third version ne
 
 - FastAPI, NestJS, and Laravel need none.
 - Go needs `go generate`, as its README states.
-- ASP.NET Core, Spring Boot, and axum each need one test edit. A convention test asserts the exact count or list of versions: `ConventionTests.cs`, `ConventionTest.java`, and `tests/convention.rs`.
+- Spring Boot and axum each need one test edit. A convention test asserts the exact count or list of versions: `ConventionTest.java` and `tests/convention.rs`. ASP.NET Core needed one in `ConventionTests.cs` until ADR-0043, and row 31 is due to recount it.
 - Every prototype also needs edits to its OpenAPI spec and its per-version tests. Those steps are the same for all seven, so the count leaves them out.
 
 ### Guard rails
@@ -97,7 +98,7 @@ Avoid the Go pattern if a team adds versions often. The generated import list an
 |-----------|---------------------|-----------------------|
 | FastAPI | `pkgutil` finds `app/api/vN` packages | A valid `vN` folder goes live with no review step |
 | NestJS | A loader `require`s `src/versions/vN/version.module` | The controller repeats its version number by hand |
-| ASP.NET Core | `VersionByNamespaceConvention` reads `Api.Versions.VN` | A controller outside a `VN` namespace gets no route, with no warning |
+| ASP.NET Core | `VersionByNamespaceConvention` reads `Api.Versions.VN` | A controller outside a `VN` namespace gets no route. Under `Api.Versions`, start-up stops on such a namespace (ADR-0043) |
 | Laravel | A service provider globs `app/Versions/V*/routes.php` | The provider skips a folder with no `routes.php` and gives no warning |
 | axum | `build.rs` writes the module list from `src/versions/vN.rs` | The version list exists only in build output |
 | Spring Boot | A custom handler mapping reads the `versions.vN` package | It overrides a protected Spring method that a minor release may change |

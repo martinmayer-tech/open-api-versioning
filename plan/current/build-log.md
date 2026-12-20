@@ -79,3 +79,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (content, inline, none, 2026-12-20T21:00:19Z)
 - Tests run: REQ-001, REQ-002: StartupCheckTests, HostRuleTests, LiveServerTests, RetirementHeaderTests (U1) (2026-12-20T21:00:19Z)
 - Tests run: REQ-003, REQ-004: IsolationTests, ConventionTests, LoopbackUrlsTests, EmptyIdTests, WorkflowTests (U2) (2026-12-20T21:00:19Z)
+- Rework: REQ-001 (U3): the metrics block went stale after the start-up checks moved the wiring lines (2026-12-20T21:01:44Z)
+- Tests run: full suite: all component suites passed, metrics 58 passed, 1 failed (stale block). Rerun of the metrics suite after --write: 59 passed, 0 failed (2026-12-20T21:01:44Z)
