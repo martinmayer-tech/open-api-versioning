@@ -59,14 +59,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T21:14:22Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T21:26:29Z` |
+| Wall clock | `12` |
+| Wall clock (s) | `727` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U2 (2026-12-20T21:17:12Z)
 - RED: U1 (2026-12-20T21:19:21Z)
@@ -80,3 +80,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Done: U3 (content, inline, none, 2026-12-20T21:25:22Z)
 - Tests run: REQ-001, REQ-002: RetirementHeaderFilterTest, RetirementHeaderTest, LocalHostTest, LiveServerTest (U1) (2026-12-20T21:25:22Z)
 - Tests run: REQ-003, REQ-004: ConventionTest, IsolationTest, ApplicationTest, LoopbackAddressTest, BuildTest (U2) (2026-12-20T21:25:22Z)
+- Tests run: full suite: every component suite passed, Spring Boot 179, metrics 59 (2026-12-20T21:26:29Z)
+- Complete: P2 (2026-12-20T21:26:29Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T21:26:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-implement |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
