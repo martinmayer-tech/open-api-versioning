@@ -99,3 +99,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Rework: REQ-003 (U2): the genversions error repeated its command prefix (2026-12-20T20:38:11Z)

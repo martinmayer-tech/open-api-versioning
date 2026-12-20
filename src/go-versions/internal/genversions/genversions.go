@@ -33,7 +33,7 @@ func Generate(dir, importPath string) ([]byte, error) {
 			continue
 		}
 		if !folderPattern.MatchString(e.Name()) {
-			return nil, fmt.Errorf("genversions: folder %s does not match %s", filepath.Join(dir, e.Name()), folderPattern)
+			return nil, fmt.Errorf("folder %s does not match %s", filepath.Join(dir, e.Name()), folderPattern)
 		}
 		names = append(names, e.Name())
 	}

@@ -44,8 +44,13 @@ func TestRunFails(t *testing.T) {
 	for name, args := range cases {
 		t.Run(name, func(t *testing.T) {
 			var stderr bytes.Buffer
-			if err := run(args, &stderr); err == nil {
-				t.Errorf("run(%q) returned no error", args)
+			err := run(args, &stderr)
+			if err == nil {
+				t.Fatalf("run(%q) returned no error", args)
+			}
+			// main adds the "genversions:" prefix once, so the error must not carry it.
+			if strings.HasPrefix(err.Error(), "genversions:") {
+				t.Errorf("run(%q) error %q repeats the command prefix", args, err)
 			}
 		})
 	}
