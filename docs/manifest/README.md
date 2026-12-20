@@ -13,3 +13,4 @@ A manifest with `mode: starter` reports breaches as warnings. Rewrite the doc, t
 - `docs/decisions-index.md`: the living doc of that name. Manifest: `decisions-index.md.yml`.
 - `docs/api-index.md`: the living doc of that name. Manifest: `api-index.md.yml`.
 - `docs/version-separation-comparison.md`: the ranked comparison of the prototypes. Manifest: `version-separation-comparison.md.yml`.
+- `docs/code-quality-baseline.md`: coverage and review finding counts for each component. Manifest: `code-quality-baseline.md.yml`.
