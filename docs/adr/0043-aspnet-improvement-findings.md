@@ -1,7 +1,7 @@
 ---
 title: "ADR 0043: ASP.NET Core review findings closed"
 summary: "Row 28 resolves all 9 findings of backlog entry 0000048. Start-up checks each retirement and version name, and a test proves the versions stay apart."
-status: "proposed"
+status: "accepted"
 component: "dotnet-aspnet-versions"
 version: "0.28.0"
 ---
