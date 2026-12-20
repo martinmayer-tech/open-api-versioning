@@ -2,10 +2,15 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { configureApp } from './configure-app';
+import { listenAddress } from './listen-address';
 
 async function bootstrap(): Promise<void> {
+  const { host, port } = listenAddress(process.env);
   const app = configureApp(await NestFactory.create(AppModule.register()));
-  await app.listen(Number(process.env.PORT ?? 3000), '127.0.0.1');
+  await app.listen(port, host);
 }
 
-void bootstrap();
+bootstrap().catch((error: unknown) => {
+  console.error('Start-up failed:', error);
+  process.exitCode = 1;
+});
