@@ -104,17 +104,34 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T19:55:03Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T20:04:53Z` |
+| Wall clock | `9` |
+| Wall clock (s) | `590` |
 | Model tier | primary |
 | Skills loaded | ravintio-validate-and-accept |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Rework: REQ-004 (U2): pyproject.toml kept 0.3.0 while component.yml and the spec moved to 0.4.0 (2026-12-20T19:56:05Z)
 - Rework: REQ-001 (U1): P3 review, a duplicate Host header and a WebSocket scope bypassed the host rule (2026-12-20T20:02:04Z)
 - Rework: REQ-002 (U1): P3 review, discovery skipped a vN folder with no __init__.py in silence (2026-12-20T20:02:09Z)
 - Rework: REQ-004 (U1): the clean clone found that CI has no package metadata, so the version reads pyproject.toml first (2026-12-20T20:03:40Z)
 - Tests run: clean clone of HEAD: FastAPI ruff, format, mypy, and 131 tests at 98.62%, metrics 59 passed, 0 failed (2026-12-20T20:04:34Z)
+- Docs edit pass: 11 docs and the spec, 2 cycles, prose-check exit 0 (2026-12-20T20:04:53Z)
+- Complete: P3 (2026-12-20T20:04:53Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T20:04:53Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-ship |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
