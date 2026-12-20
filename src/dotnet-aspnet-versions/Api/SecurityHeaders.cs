@@ -11,13 +11,17 @@ public sealed class SecurityHeaders(RequestDelegate next)
     }
 }
 
-/// <summary>Puts <see cref="SecurityHeaders"/> ahead of the host filter, so its 400 carries <c>nosniff</c> too.</summary>
+/// <summary>
+/// Puts <see cref="SecurityHeaders"/> and then <see cref="LoopbackHostRule"/> ahead of the host filter.
+/// The host refusal thus carries <c>nosniff</c>, and the framework filter stays behind as a second layer.
+/// </summary>
 public sealed class SecurityHeadersStartupFilter : IStartupFilter
 {
-    /// <summary>Adds the middleware before every other part of the pipeline.</summary>
+    /// <summary>Adds both middlewares before every other part of the pipeline.</summary>
     public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next) => app =>
     {
         app.UseMiddleware<SecurityHeaders>();
+        app.UseMiddleware<LoopbackHostRule>();
         next(app);
     };
 }

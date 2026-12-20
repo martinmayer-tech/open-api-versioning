@@ -1,5 +1,8 @@
 using System.Net;
 using Api.Versions;
+using Asp.Versioning;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.DependencyInjection;
@@ -53,6 +56,24 @@ public sealed class RetirementHeaderTests(WebApplicationFactory<Program> factory
 
         Assert.Null(Header(response, "Deprecation"));
         Assert.Null(Header(response, "Sunset"));
+    }
+
+    // Covers REQ-001 AC-3: a request with no path value gets no header.
+    [Fact]
+    public async Task RequestWithNoPathCarriesNoHeader()
+    {
+        var middleware = new RetirementHeaders(
+            _ => Task.CompletedTask,
+            factory.Services.GetRequiredService<RetiringVersions>(),
+            factory.Services.GetRequiredService<IApiVersionParser>());
+        var context = new DefaultHttpContext();
+        context.Features.Set<IHttpRequestFeature>(new HttpRequestFeature { Path = null! });
+        Assert.Null(context.Request.Path.Value);
+
+        await middleware.InvokeAsync(context);
+
+        Assert.False(context.Response.Headers.ContainsKey("Deprecation"));
+        Assert.False(context.Response.Headers.ContainsKey("Sunset"));
     }
 
     // Covers REQ-002 AC-2: a version namespace with an IVersionRetirement class gets its headers.

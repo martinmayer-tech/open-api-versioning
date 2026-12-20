@@ -46,6 +46,7 @@
 | [ADR-0040](adr/0040-fastapi-improvement-findings.md) | FastAPI improvement findings | accepted |
 | [ADR-0041](adr/0041-nestjs-improvement-findings.md) | NestJS improvement findings | accepted |
 | [ADR-0042](adr/0042-go-improvement-findings.md) | Go improvement findings | accepted |
+| [ADR-0043](adr/0043-aspnet-improvement-findings.md) | ASP.NET Core improvement findings | accepted |
 
 ## Status key
 

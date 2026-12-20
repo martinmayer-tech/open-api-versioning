@@ -2,7 +2,7 @@
 id: "dotnet-aspnet-versions"
 name: "ASP.NET Core Versions Prototype"
 feature: "0000005-dotnet-aspnet-versions"
-version: "0.7.0"
+version: "0.8.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
@@ -62,6 +62,7 @@ scope:
     - "Two read endpoints, namespace-convention versioning, and one container-registered service interface"
     - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
     - "nosniff, no Server header, a 64-byte id echo, a local Host filter, and a loopback-only start (ADR-0034)"
+    - "A JSON host 400, checked start-up, an isolation test, and one package source (ADR-0043)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, header or media-type versioning, OpenAPI UI, Swagger"
   deferred: []
@@ -81,6 +82,7 @@ quality:
   quirks:
     - "The app targets net10.0 LTS, not net11.0, because the build host offers the .NET 10 SDK only (ADR-0014)"
     - "An unknown version returns 404 with an empty body, not the shared error body"
+    - "An empty id such as /api/v1/users/ returns 404 with an empty body, because no route matches (ADR-0043)"
     - "A developer adds a version by creating Api/Versions/VN/ with a controller, with no other edit"
 
 pipeline:

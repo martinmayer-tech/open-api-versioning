@@ -40,12 +40,18 @@ An invalid id returns 400 on both versions with this body:
 
 ASP.NET Core writes each quote in the message as `\"`, as a live request showed in P3.
 
-An unknown version such as `/api/v9/users/1` returns 404 with an empty body.
+An unknown version such as `/api/v9/users/1` returns 404 with an empty body. So does an empty id, such as `/api/v1/users/` (ADR-0043).
 
 ## Security headers and hosts
 
 Every response carries `X-Content-Type-Options: nosniff` and no `Server` header (ADR-0029, ADR-0034).
-The app accepts the `Host` values `localhost`, `127.0.0.1`, and `[::1]` with any port. Any other `Host`, or none, gets a 400.
+The app accepts the `Host` values `localhost`, `127.0.0.1`, and `[::1]` with any port. Any other `Host`, or none, gets a 400 with this body (ADR-0043):
+
+```json
+{"error":{"code":"HOST_NOT_ALLOWED","message":"The Host header is not a loopback name."}}
+```
+
+Kestrel answers 400 to two `Host` headers and to an absolute-form target whose authority differs from the `Host` header.
 
 ## Retirement headers
 
