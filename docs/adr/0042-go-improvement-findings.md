@@ -18,6 +18,7 @@ The code review sweep filed 9 findings for the Go prototype in backlog entry 000
 ## Decision
 
 - GO-01: a handler wrapper answers 400 `HOST_NOT_ALLOWED` unless `r.Host` is `localhost`, `127.0.0.1`, or `[::1]`, with an optional port from 1 to 65535. Go sets `r.Host` from an absolute-form target and refuses two `Host` headers itself, so one check covers both cases.
+- Wrapper order: `nosniff` wraps the retirement headers, which wrap the host check, which wraps the mux. The host 400 keeps both header sets. The retirement match runs on the cleaned path, and the server sends `OPTIONS *` to the handler.
 - GO-02: an id is 1 to 2147483647 with no sign or leading zero, the range FastAPI and NestJS accept. The 400 message names that range and still quotes at most 64 bytes of the id.
 - GO-03: a tested builder sets header read, read, write, and idle timeouts and a 64 KiB header limit on the server.
 - GO-04: `NewWith` panics and names a retirement that has no registered factory.
