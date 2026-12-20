@@ -2,7 +2,7 @@
 
 **Feature:** Rust axum code improvement
 **Version:** 0.30.0
-**PR:** pending. The north-star skill sets the link in its post-merge commit
+**PR:** [#35](https://github.com/martinmayer-tech/open-api-versioning/pull/35). The north-star skill sets the link in its post-merge commit
 
 ## What changed
 
