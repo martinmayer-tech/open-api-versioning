@@ -35,3 +35,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Baseline: passed. Discovery confirmed the CLI stack trace and the loose Node pin. (2026-12-20T22:13:01Z)
+- Design confirmed: agent (2026-12-20T22:13:31Z)
