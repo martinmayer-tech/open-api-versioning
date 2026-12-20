@@ -2,13 +2,13 @@ name: python-fastapi-versions
 
 on:
   pull_request:
-    branches: [ main, master ]
+    branches: [ main ]
     types: [ opened, synchronize, reopened ]
     paths:
       - 'src/python-fastapi-versions/**'
       - '.github/workflows/python-fastapi-versions.yml'
   push:
-    branches: [ main, master ]
+    branches: [ main ]
     paths:
       - 'src/python-fastapi-versions/**'
       - '.github/workflows/python-fastapi-versions.yml'
@@ -45,6 +45,15 @@ jobs:
       # Every package must match a hash in the lock, so a changed file fails the install.
       - name: Install the hashed dev lock
         run: .venv/bin/pip install --require-hashes -r requirements-dev.lock
+
+      - name: Lint with ruff
+        run: .venv/bin/ruff check .
+
+      - name: Check the formatting with ruff
+        run: .venv/bin/ruff format --check .
+
+      - name: Type-check with mypy
+        run: .venv/bin/mypy
 
       - name: Run the tests with coverage
         run: .venv/bin/pytest --cov=app --cov-report=term-missing --cov-fail-under=90

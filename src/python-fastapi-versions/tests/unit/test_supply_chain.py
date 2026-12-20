@@ -56,3 +56,24 @@ def test_req_003_ac_2_workflow_is_hardened() -> None:
     for line in text.splitlines():
         if "uses:" in line:
             assert re.search(r"@[0-9a-f]{40} # v\d+\.\d+\.\d+$", line), line
+
+
+def test_req_004_ac_3_workflow_triggers_on_main_only() -> None:
+    text = WORKFLOW.read_text()
+    assert "master" not in text
+    assert text.count("branches: [ main ]") == 2
+
+
+def test_req_004_ac_1_ci_runs_ruff_and_mypy() -> None:
+    text = WORKFLOW.read_text()
+    assert "run: .venv/bin/ruff check ." in text
+    assert "run: .venv/bin/ruff format --check ." in text
+    assert "run: .venv/bin/mypy" in text
+    assert text.index("--require-hashes") < text.index(".venv/bin/ruff check")
+
+
+def test_req_004_ac_1_dev_lock_pins_ruff_and_mypy_with_hashes() -> None:
+    dev = _packages("requirements-dev.lock")
+    assert dev.get("ruff")
+    assert dev.get("mypy")
+    assert set(_packages("requirements.lock")).isdisjoint({"ruff", "mypy"})
