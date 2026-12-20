@@ -83,7 +83,7 @@ Six prototypes prove all three after rows 24 to 30. Laravel proves only the firs
 
 FastAPI and ASP.NET Core share first place on the rank sum. The table lists ASP.NET Core first only by name order, so the choice depends on the stack (ADR-0046).
 
-On a dynamic stack, use the FastAPI pattern as the reference design. Each version is one package, found by name at start-up, with its retirement dates in the package. It has the least wiring code and needs no edit outside the added folder. Start-up stops on a misnamed package, and a test proves that versions stay apart (ADR-0040).
+On a dynamic stack, use the FastAPI pattern as the reference design. Each version is one package that holds its retirement dates. Start-up finds each package by name. It has the least wiring code and needs no edit outside the added folder. Start-up stops on a misnamed package, and a test proves that versions stay apart (ADR-0040).
 
 On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. An added version needs no test edit. Start-up stops on a bad namespace, and a test proves that versions stay apart (ADR-0043).
 

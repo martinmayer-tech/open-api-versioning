@@ -99,3 +99,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - Rework: REQ-001 (U1): security review found a cited path whose symlink resolves outside the root (2026-12-20T22:25:29Z)
 - Rework: REQ-002 (U1): security review found --write follows a symlinked document (2026-12-20T22:25:29Z)
 - Tests run: REQ-001 REQ-002: src/version-separation-metrics/test/*.test.mjs, 157 passed (2026-12-20T22:25:29Z)
+- Docs edit pass: 4 edits in 3 docs, 1 cycle, prose-check exit 0 (2026-12-20T22:26:35Z)

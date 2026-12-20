@@ -13,7 +13,7 @@ version: "0.31.0"
 
 ## Context
 
-The code review sweep filed 12 findings for the metrics tool in backlog entry 0000051, three of them medium. One character in `evidence.json` could change the ranking with no error, and the walk followed symlinks outside the repo. Rows 24 to 30 also added guards and moved wiring lines that `evidence.json` does not cite. ADR-0037 sets the method, and ADR-0038 sets the closure rule.
+The code review sweep filed 12 findings for the metrics tool in backlog entry 0000051. Three are medium. One character in `evidence.json` could change the ranking with no error, and the walk followed symlinks outside the repo. Rows 24 to 30 also added guards and moved wiring lines that `evidence.json` does not cite. ADR-0037 sets the method, and ADR-0038 sets the closure rule.
 
 ## Decision
 
@@ -25,7 +25,7 @@ The code review sweep filed 12 findings for the metrics tool in backlog entry 00
 - VSM-11, VSM-12: one test covers each fix, and the timing check moves to its own test with headroom.
 - The evidence cites today's wiring ranges and every guard test that rows 24 to 30 added. A test checks that each cited file exists.
 - A line range covers only wiring statements. It leaves out import and package lines, unless the import itself links the versions, such as the Go blank import. Whole files still count in full. The old evidence counted imports for Go and NestJS only.
-- FastAPI and ASP.NET Core now tie on the rank sum. The tool breaks the tie by name order, which says nothing about maintenance. The comparison reports a joint first place. It recommends FastAPI on a dynamic stack, for the least wiring, and ASP.NET Core on a compiled stack.
+- FastAPI and ASP.NET Core now tie on the rank sum. The tool breaks the tie by name order, which says nothing about maintenance. The comparison reports a joint first place. It recommends FastAPI on a dynamic stack, since it has the least wiring. On a compiled stack, it recommends ASP.NET Core.
 
 ## Alternatives Considered
 
