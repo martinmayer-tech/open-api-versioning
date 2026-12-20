@@ -62,6 +62,7 @@ All probes ran against fixtures in the scratchpad (`/tmp/claude-0/s/572534827729
 ### Follow-up from row 24
 
 - Row 24 (ADR-0040) makes FastAPI start-up fail on a misnamed version package. Refresh the FastAPI guard evidence in `evidence.json`, so the comparison counts the loud-failure guard.
+- Re-cite the FastAPI `wiringFiles` ranges. ADR-0040 moved code in `app/main.py` and put the header wiring in `app/security.py`. Point the isolation guard at `tests/api/test_isolation.py`.
 
 ## Suggested Action
 

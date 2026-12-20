@@ -25,6 +25,7 @@ The code review sweep filed 11 findings for the FastAPI prototype in backlog ent
 - PY-11: ruff and mypy join the dev lock with hashes and run in CI.
 - PY-06, PY-09, PY-10: tests cover each branch, shared `conftest.py` files hold the helpers, and the workflow triggers on `main` only.
 - Row 31 refreshes the FastAPI guard evidence in `evidence.json`, because the metrics component owns that file.
+- The refactor moves code in `app/main.py`, so the wiring line ranges in `evidence.json` go stale. This run regenerates the comparison block from them and marks the FastAPI wiring figure provisional. Row 31 re-cites the ranges and adds `app/security.py`. The other options were an edit to `evidence.json`, which breaks data ownership, or a stale block, which fails the metrics CI check.
 
 ## Alternatives Considered
 
@@ -45,6 +46,7 @@ The code review sweep filed 11 findings for the FastAPI prototype in backlog ent
 
 **Risks:**
 - `evidence.json` still lists the FastAPI loud-failure guard as missing until row 31.
+- Until row 31, the FastAPI wiring figure counts stale line ranges. The rank holds, because FastAPI leads that column by 41 lines or more.
 
 ## Related ADRs
 

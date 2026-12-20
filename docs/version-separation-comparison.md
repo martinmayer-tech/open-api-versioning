@@ -11,7 +11,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 <!-- metrics:start -->
 | Place | Prototype | Central refs | Wiring lines | v2 module lines | Retirement outside v1 | Add-a-version steps | Missing guards | Rank sum |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `python-fastapi-versions` | 0 (1) | 47 (1) | 20 (4) | 0 (1) | 0 (1) | 1 (2) | 10 |
+| 1 | `python-fastapi-versions` | 0 (1) | 37 (1) | 20 (4) | 0 (1) | 0 (1) | 1 (2) | 10 |
 | 2 | `typescript-nestjs-versions` | 0 (1) | 92 (3) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 13 |
 | 3 | `dotnet-aspnet-versions` | 0 (1) | 88 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
 | 4 | `php-laravel-versions` | 0 (1) | 107 (4) | 19 (3) | 0 (1) | 0 (1) | 2 (5) | 15 |
@@ -33,7 +33,7 @@ This criterion counts code lines outside the version folders that name a version
 
 This criterion counts code lines outside the version folders that find, register, or mount versions, or that add the retirement headers. `evidence.json` cites each file. Where a file also holds other code, it adds the exact line ranges. Less wiring means less custom code to own.
 
-- FastAPI needs 47 lines: `discover_versions` in `app/main.py` and the `Retirement` type.
+- FastAPI shows 37 lines: `discover_versions` in `app/main.py` and the `Retirement` type. The figure is provisional. ADR-0040 moved code in `app/main.py` and added `app/security.py`, and roadmap row 31 re-cites the line ranges.
 - Go needs 174 lines. It adds a registry, a generator, and a command that runs the generator.
 - axum needs 150 lines. Rust has no run-time reflection, so a build script writes the module list.
 
@@ -79,10 +79,12 @@ axum proves all three. FastAPI and NestJS prove the first two. Go proves the fir
 
 ## Recommendation
 
-Use the FastAPI pattern as the reference design: one package per version, found by name at start-up, with its retirement dates in the package. It needs no edit outside the added folder, and it has the least wiring code. Close two gaps before you adopt it:
+Use the FastAPI pattern as the reference design: one package per version, found by name at start-up, with its retirement dates in the package. It needs no edit outside the added folder, and it has the least wiring code. ADR-0040 closes the two gaps this review found:
 
-- `discover_versions` skips a folder such as `v2x` or a package with no `router` and gives no warning. Make it fail at start-up, as axum's build script does.
-- The isolation test looks for the text `app.api.vN`, so a relative import between versions passes it. Check the import graph instead.
+- `discover_versions` raises `VersionPackageError` at start-up for a folder such as `v2x` or a package with no `router`.
+- `tests/api/test_isolation.py` imports each version in a fresh process and checks which version modules load.
+
+The guard table reads `evidence.json`, which cites the tests that existed at review time. Roadmap row 31 adds these two tests to it.
 
 On a compiled stack, prefer ASP.NET Core. Its namespace convention comes from the framework, and its version module is the smallest. Drop the fixed controller count from its convention test, so that an added version needs no test edit.
 
@@ -92,7 +94,7 @@ Avoid the Go pattern if a team adds versions often. The generated import list an
 
 | Prototype | How a version joins | Main maintenance risk |
 |-----------|---------------------|-----------------------|
-| FastAPI | `pkgutil` finds `app/api/vN` packages | A stray `vN` folder goes live, and the app skips a malformed one with no warning |
+| FastAPI | `pkgutil` finds `app/api/vN` packages | A valid `vN` folder goes live with no review step |
 | NestJS | A loader `require`s `src/versions/vN/version.module` | The controller repeats its version number by hand |
 | ASP.NET Core | `VersionByNamespaceConvention` reads `Api.Versions.VN` | A controller outside a `VN` namespace gets no route, with no warning |
 | Laravel | A service provider globs `app/Versions/V*/routes.php` | The provider skips a folder with no `routes.php` and gives no warning |
