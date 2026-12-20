@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Users API (Go versions prototype)
-  version: 0.5.0
+  version: 0.6.0
   description: Two major versions of one users contract, served side by side.
 paths:
   /api/v1/users/{id}:
@@ -36,7 +36,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '400':
-          description: The id is not an integer.
+          description: The id is not a whole number from 1 to 2147483647. A request whose host is not a loopback name also gets 400, with the Error body and code HOST_NOT_ALLOWED.
           headers:
             Deprecation:
               $ref: '#/components/headers/Deprecation'
@@ -83,6 +83,8 @@ components:
       required: true
       schema:
         type: integer
+        minimum: 1
+        maximum: 2147483647
   responses:
     UserNotFound:
       description: No user has this id.
@@ -95,7 +97,7 @@ components:
               code: USER_NOT_FOUND
               message: No user has id 9.
     InvalidId:
-      description: The id is not an integer.
+      description: The id is not a whole number from 1 to 2147483647. A request whose host is not a loopback name also gets 400, with the Error body and code HOST_NOT_ALLOWED.
       content:
         application/json:
           schema:
@@ -103,7 +105,7 @@ components:
           example:
             error:
               code: INVALID_ID
-              message: The id "abc" is not an integer.
+              message: The id "abc" is not a whole number from 1 to 2147483647.
   schemas:
     UserV1:
       type: object
