@@ -26,9 +26,9 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T20:27:14Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T20:28:41Z` |
+| Wall clock | `1` |
+| Wall clock (s) | `87` |
 | Model tier | primary |
 | Skills loaded | ravintio-north-star, ravintio-orchestrator |
 | Agents spawned | `0` |
@@ -39,3 +39,19 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - P0 exchange (contract): Q: keep the id 400 text for +1 and 001? / A: no. One message names the range 1 to 2147483647, as FastAPI and NestJS accept. Source: GO-02 and ADR-0038. (2026-12-20T20:28:41Z)
 - P0 exchange (scope): Q: add an isolation test the entry does not list? / A: yes. The comparison names it as the Go gap, and ADR-0037 counts it. Source: north star. (2026-12-20T20:28:41Z)
 - Design confirmed: agent (2026-12-20T20:28:41Z)
+- Complete: P0 (2026-12-20T20:28:41Z)
+
+### P1: Plan
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T20:28:41Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-plan |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
