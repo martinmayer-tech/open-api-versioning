@@ -70,14 +70,14 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T19:42:34Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T19:55:03Z` |
+| Wall clock | `12` |
+| Wall clock (s) | `749` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `2` |
 | Notes | `none` |
 - RED: U2 (2026-12-20T19:43:22Z)
 - RED: U1 (2026-12-20T19:44:30Z)
@@ -96,3 +96,20 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4 (2026-12-20T19:53:35Z)
 - Done: U4 (content, inline, none, 2026-12-20T19:53:35Z)
 - Rework: REQ-002 (U4): the refactor left stale FastAPI ranges in evidence.json, so the block shows a provisional figure (2026-12-20T19:53:35Z)
+- Tests run: full suite: all eight suites passed, FastAPI 124, 0 failed (2026-12-20T19:54:56Z)
+- Complete: P2 (2026-12-20T19:55:03Z)
+
+### P3: Validate and Accept
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T19:55:03Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
