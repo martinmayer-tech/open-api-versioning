@@ -98,3 +98,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Verification: 8 criteria verified on the binary, a build, or a run. The cap is not-verifiable live. (2026-12-20T21:59:33Z)
+- Docs edit pass: 8 fixes in 5 docs, 1 cycles, prose-check exit 0. (2026-12-20T22:00:28Z)
