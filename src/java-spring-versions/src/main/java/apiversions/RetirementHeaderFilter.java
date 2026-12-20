@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.ClassUtils;
 import org.springframework.web.accept.ApiVersionStrategy;
 import org.springframework.web.filter.OncePerRequestFilter;
-import org.springframework.web.util.UrlPathHelper;
+import org.springframework.web.util.ServletRequestPathUtils;
 
 /**
  * Adds the {@code Deprecation} and {@code Sunset} headers to every response of a retiring
@@ -46,14 +46,18 @@ public class RetirementHeaderFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws ServletException, IOException {
-        retirementFor(UrlPathHelper.defaultInstance.getPathWithinApplication(request)).ifPresent(retirement -> {
+        retirementFor(ServletRequestPathUtils.parse(request).pathWithinApplication().value()).ifPresent(retirement -> {
             response.setHeader("Deprecation", retirement.deprecationHeader());
             response.setHeader("Sunset", retirement.sunsetHeader());
         });
         chain.doFilter(request, response);
     }
 
-    /** The retirement of the version that the path's segment after {@code /api/} names, if it retires. */
+    /**
+     * The retirement of the version that the raw path's segment after {@code /api/} names, if it retires.
+     * Spring routes on the raw path, so an encoded or dot-segment path matches here only as Spring sees it.
+     * A segment that does not parse, an overflowing number included, names no version.
+     */
     Optional<Retirement> retirementFor(String path) {
         var match = VERSION_SEGMENT.matcher(path);
         if (!match.find()) {
@@ -61,7 +65,7 @@ public class RetirementHeaderFilter extends OncePerRequestFilter {
         }
         try {
             return Optional.ofNullable(retirements.get(strategy.parseVersion(match.group(1))));
-        } catch (IllegalStateException notAVersion) {
+        } catch (RuntimeException notAVersion) {
             return Optional.empty();
         }
     }
