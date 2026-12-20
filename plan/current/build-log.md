@@ -35,3 +35,13 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Backlog pickup: 0000044 pulled in. 0000045, 0000046, and 0000048 to 0000051 left for later rows.
+- P0 exchange (discovery): Q: warn or fail on a misnamed version package? / A: fail at start-up and name the package. Nobody reads a log warning at start-up, and the north star asks for a guard that fails loudly. Source: ADR-0037 guard kinds.
+- P0 exchange (evidence): Q: does this row update `evidence.json` for the new guard? / A: no. The metrics component owns it, so row 31 refreshes it. Source: CLAUDE.md hard limit 5.
+- P0 exchange (CORS): Q: does a browser path bypass the host rule? / A: no. The app adds no CORS middleware. Source: discovery and the Laravel build report.
+- P0 exchange (static checks): Q: which checks join CI? / A: ruff and mypy, pinned with hashes in the dev lock. Source: ADR-0038.
+- Scope Lock (happy path): a loopback v1 request gets 200 with retirement headers and nosniff [source: agent]
+- Scope Lock (first-run path): start-up mounts v1 and v2 and refuses any other package [source: agent]
+- Scope Lock (error path): a foreign host gets a JSON 400, and a route error keeps nosniff [source: agent]
+- Scope Lock (cross-session continuity): no state, and each fix commits with its test [source: agent]
+- Scope Lock complete. All four scenario paths captured.
