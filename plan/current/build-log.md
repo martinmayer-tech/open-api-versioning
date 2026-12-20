@@ -87,17 +87,33 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T22:24:29Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T22:33:35Z` |
+| Wall clock | `9` |
+| Wall clock (s) | `546` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Rework: REQ-001 (U1): security review found a cited path whose symlink resolves outside the root (2026-12-20T22:25:29Z)
 - Rework: REQ-002 (U1): security review found --write follows a symlinked document (2026-12-20T22:25:29Z)
 - Tests run: REQ-001 REQ-002: src/version-separation-metrics/test/*.test.mjs, 157 passed (2026-12-20T22:25:29Z)
 - Docs edit pass: 4 edits in 3 docs, 1 cycle, prose-check exit 0 (2026-12-20T22:26:35Z)
 - Clean clone: full suite stopped on a full disk in composer install. Metrics rerun passed 157 (2026-12-20T22:33:29Z)
+- Complete: P3 (2026-12-20T22:33:35Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T22:33:35Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
