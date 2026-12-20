@@ -93,3 +93,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - GREEN: U4 (2026-12-20T19:28:37Z)
 - Done: U4 (content, inline, none, 2026-12-20T19:28:37Z)
 - Tests run: REQ-004: PHPUnit with PCOV 97 passed, 100% of 88 lines, docs-check ok (2026-12-20T19:28:37Z) (2026-12-20T19:28:37Z)
+- Rework: REQ-003 (U2): the metrics drift guard failed on one lost wiring line. cli.mjs --write fixed the block, and the rank stays 4 (2026-12-20T19:30:12Z) (2026-12-20T19:30:12Z)
