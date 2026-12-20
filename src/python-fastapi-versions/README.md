@@ -11,6 +11,7 @@ app/
   __main__.py     entry point for python -m app
   launcher.py     loopback-only uvicorn launcher
   main.py         app factory and version discovery
+  security.py     outer ASGI layer: host rule and response headers
   deps.py         get_user_service provider and UserId bounds
   core/users.py   User, UserService, in-memory repository
   core/lifecycle.py  Retirement and its headers
@@ -24,7 +25,9 @@ docs/             component docs and OpenAPI spec
 
 ## How version discovery works
 
-`app/main.py` scans `app.api` for packages named `v` plus digits. It imports each package and mounts its `router` under `/api/vN`. No central list of versions exists.
+`app/main.py` scans `app.api` for packages that match `v[1-9][0-9]*`. It imports each package and mounts its `router` under `/api/vN`. No central list of versions exists.
+
+Start-up stops with `VersionPackageError` if a module under `app.api` breaks the rule. The error names the module. It fires for a name such as `v01` or `beta`, a package with no `APIRouter` named `router`, and a `RETIREMENT` that isn't a `Retirement` (ADR-0040).
 
 ## How dependency injection works
 
@@ -32,7 +35,7 @@ Each route declares `Depends(get_user_service)`. The provider in `app/deps.py` r
 
 ## How version retirement works
 
-A version package may export `RETIREMENT`. Its value is a `Retirement` from `app/core/lifecycle.py`. A `Retirement` holds the deprecation and sunset times. `create_app()` reads it. One middleware then adds `Deprecation` and `Sunset` to every response under that version's path. `app/api/v1/__init__.py` declares v1's dates (ADR-0021, ADR-0022).
+A version package may export `RETIREMENT`. Its value is a `Retirement` from `app/core/lifecycle.py`. A `Retirement` holds the deprecation and sunset times. `create_app()` reads it. The outer layer in `app/security.py` then adds `Deprecation` and `Sunset` to every response under that version's path. `app/api/v1/__init__.py` declares v1's dates (ADR-0021, ADR-0022).
 
 ## Add version 3
 
@@ -46,9 +49,15 @@ python3 -m venv .venv
 .venv/bin/python -m app
 ```
 
-Call `http://127.0.0.1:8000/api/v1/users/1` to read a user. To run the tests, use `.venv/bin/pytest`.
+Call `http://127.0.0.1:8000/api/v1/users/1` to read a user. To run the tests, use `.venv/bin/pytest`. CI also runs `ruff check`, `ruff format --check`, and `mypy`.
 
 `python -m app` binds to `127.0.0.1:8000` and never reloads. Set `HOST` and `PORT` to change the address. It refuses any address that isn't loopback, because the app has no auth (ADR-0004, ADR-0030). Use `uvicorn --reload` for local development only, and never with `--host 0.0.0.0`.
+
+## How the host rule works
+
+`app/security.py` holds an ASGI layer that wraps the whole app, outside the error handler. It refuses any `Host` but `localhost`, `127.0.0.1`, or `[::1]`, with an optional port. A refused request gets 400 with the `HOST_NOT_ALLOWED` error body. The layer adds `nosniff` and the retirement headers to every response, a 500 included (ADR-0040).
+
+The launcher accepts any 127.0.0.0/8 address, but the host rule names only `127.0.0.1`. A launch on `HOST=127.0.0.2` answers 400 to each request that sends that host.
 
 The app serves no `/docs` or `/openapi.json` route. `docs/openapi-spec.yaml` holds the contract.
 

@@ -2,7 +2,7 @@
 id: "python-fastapi-versions"
 name: "Python FastAPI Versions Prototype"
 feature: "0000001-python-fastapi-versions"
-version: "0.3.0"
+version: "0.4.0"
 status: "active"
 type: "microservice"
 domain: "api-versioning"
@@ -63,6 +63,7 @@ scope:
     - "Two read endpoints, version discovery, and one injected service"
     - "Deprecation and Sunset headers on every v1 response (ADR-0021)"
     - "nosniff, id bounds, no docs routes, and hashed locks (ADR-0030)"
+    - "Host allowlist, loud discovery, ruff and mypy gates (ADR-0040)"
   outOfScope:
     - "Auth, rate limiting, writes, persistence, header versioning"
   deferred: []
@@ -70,7 +71,7 @@ scope:
 risk:
   level: "low"
   items:
-    - "A stray vN folder becomes a live version"
+    - "A valid vN folder becomes a live version without review"
     - "A direct uvicorn call skips the loopback check (ADR-0030)"
 
 quality:

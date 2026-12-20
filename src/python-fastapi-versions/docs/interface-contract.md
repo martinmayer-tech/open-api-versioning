@@ -21,6 +21,12 @@ An unknown id returns 404 on both versions with this body:
 
 An unknown version such as `/api/v9/` also returns 404, with the default FastAPI body.
 
+A request whose `Host` isn't `localhost`, `127.0.0.1`, or `[::1]` returns 400 on any path, with this body (ADR-0040):
+
+```json
+{"error": {"code": "HOST_NOT_ALLOWED", "message": "The Host header is not a loopback name."}}
+```
+
 ## Retirement headers
 
 Version 1 is retiring. Every response under `/api/v1/` carries two headers, errors included:
@@ -34,7 +40,7 @@ v2 responses and unknown versions carry neither header. ADR-0021 sets the values
 
 ## Security headers
 
-Every response carries `X-Content-Type-Options: nosniff`, errors included (ADR-0029).
+Every response carries `X-Content-Type-Options: nosniff`, errors included (ADR-0029). That covers the host 400 and an unhandled 500 (ADR-0040).
 
 ## Breaking changes
 
