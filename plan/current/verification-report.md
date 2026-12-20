@@ -4,7 +4,7 @@
 
 - The agent ran the packaged jar with `--server.address=127.0.0.1 --server.port=18091` and stopped it by its PID afterwards.
 - `curl` and `nc` sent each request over real HTTP or a raw TCP socket.
-- The full Spring Boot suite ran with `./mvnw clean verify`: 179 passed, 0 failed, at 149 of 149 lines.
+- The full Spring Boot suite ran with `./mvnw clean verify`: 179 passed, 0 failed, at 149 of 149 lines. After the security review fixes, 201 passed at 153 of 153 lines.
 
 ## Criteria
 

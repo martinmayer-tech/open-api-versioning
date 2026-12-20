@@ -16,7 +16,7 @@ Each cell shows the value, then the rank in brackets. Lower is better on every c
 | 3 | `typescript-nestjs-versions` | 0 (1) | 128 (4) | 26 (5) | 0 (1) | 0 (1) | 1 (2) | 14 |
 | 4 | `dotnet-aspnet-versions` | 0 (1) | 104 (2) | 16 (1) | 0 (1) | 1 (4) | 2 (5) | 14 |
 | 5 | `rust-axum-versions` | 0 (1) | 150 (6) | 28 (7) | 0 (1) | 1 (4) | 0 (1) | 20 |
-| 6 | `java-spring-versions` | 0 (1) | 142 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
+| 6 | `java-spring-versions` | 0 (1) | 146 (5) | 27 (6) | 0 (1) | 1 (4) | 2 (5) | 22 |
 | 7 | `go-versions` | 2 (7) | 191 (7) | 17 (2) | 0 (1) | 1 (4) | 1 (2) | 23 |
 <!-- metrics:end -->
 

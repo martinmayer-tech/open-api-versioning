@@ -1,8 +1,8 @@
 # Test Coverage - java-spring-versions
 
-**Line coverage of the app:** 100%, 149 of 149 lines, with 54 of 56 branches (target 90% or more)
+**Line coverage of the app:** 100%, 153 of 153 lines, with 66 of 68 branches (target 90% or more)
 
-**Test count:** 179 test runs, counting each parameterised case
+**Test count:** 201 test runs, counting each parameterised case
 
 ## Test files
 
@@ -14,7 +14,7 @@
 | `src/test/java/apiversions/versions/V2Test.java` | API | The v2 shape, the 404 body, and the 400 body, through MockMvc |
 | `src/test/java/apiversions/versions/RetirementTest.java` | unit | The `Retirement` header formats, the two-digit day, the sunset-after-deprecation check, and the required times |
 | `src/test/java/apiversions/versions/RetirementHeaderTest.java` | API | The v1 headers on 200, 404, 400, and 405, an unmapped v1 path, the `v1.0` and `v01` aliases, no header elsewhere, and the `probe.versions.v3` retirement |
-| `src/test/java/apiversions/RetirementHeaderFilterTest.java` | integration | The filter refuses a declaration outside a version package and two declarations for one version. An unparsable version counts as none |
+| `src/test/java/apiversions/RetirementHeaderFilterTest.java` | integration | The filter refuses a declaration outside a version package and two declarations for one version. An unparsable version counts as none. Only `/api/v{segment}/` names a version, with `api` decoded and without parameters |
 | `src/test/java/apiversions/IsolationTest.java` | unit | No version package names another in its source files or class signatures, and planted leaks fail |
 | `src/test/java/apiversions/ApplicationTest.java` | system | The start success path, `main`, a rethrown start failure, and a planted `versions.v01` controller |
 | `src/test/java/apiversions/ConventionTest.java` | API | REQ-003: the `probe.versions.v3` probe mounts at `/api/v3`, each handler that `versionOf` versions carries its package version, bad package names throw, one bean swap changes both versions, and an unknown version returns 404 |

@@ -18,10 +18,10 @@ The code review sweep filed 9 findings for the Spring Boot prototype in backlog 
 ## Decision
 
 - JAVA-01: the retirement filter treats any version parse failure as no version. Spring then raises its own unknown-version error, and the advice answers the contract 404.
-- JAVA-02 and the dot-segment gap: the filter reads the raw path through `ServletRequestPathUtils`, as Spring's version resolver does. The headers follow the version Spring resolves from the raw second segment. So `/api/v%31/` carries none, and `/api/v1/../v2/users/1` gets the v1 404 with v1 headers.
+- JAVA-02 and the dot-segment gap: the filter reads the raw path through `ServletRequestPathUtils`, as Spring's version resolver does. The headers follow the version Spring resolves from the raw second segment. So `/api/v%31/` carries none, and `/api/v1/../v2/users/1` gets the v1 404 with v1 headers. Spring matches the first segment decoded and without parameters, so `/%61pi/v1/` keeps the headers.
 - The host filter answers a foreign host with the JSON `HOST_NOT_ALLOWED` 400 that four other prototypes send. JAVA-06: the port must fall from 1 to 65535.
 - `OPTIONS *` with a foreign host: accepted. Tomcat 11 answers it in `CoyoteAdapter` before host mapping, so no filter or valve runs. The 200 carries only an `Allow` header and no user data. A raw-socket test pins it.
-- A controller in a package such as `versions.v01` stops start-up with a message that names it (ADR-0040).
+- A controller in a package such as `versions.v01` stops start-up with a message that names it (ADR-0040). The check covers any last segment that starts with v and holds a digit, under `versions` in any case.
 - A test proves that no version package names another, in its source files and its class signatures.
 - JAVA-03 to JAVA-05: the measured figures, start-up tests, a `[::1` case, and a loop in `ErrorBody` with no dead branch.
 - JAVA-07: the workflow triggers on `main` only. JAVA-09: the unknown-version advice moves to its own class.

@@ -98,3 +98,5 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Parallel task batches | `0` |
 | Notes | `none` |
 - Docs edit pass: 3 files changed in 2 cycles, two overstated claims fixed, prose-check exit 0 (6cc1caf) (2026-12-20T21:28:43Z)
+- Rework: REQ-001 (U1): security review F1, an encoded api segment dropped the retirement headers. (2026-12-20T21:37:36Z)
+- Rework: REQ-003 (U2): security review F2, some bad version package names escaped the name check. (2026-12-20T21:37:36Z)
