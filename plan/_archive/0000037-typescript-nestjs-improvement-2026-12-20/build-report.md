@@ -1,3 +1,19 @@
+# Build report - 0000037-typescript-nestjs-improvement
+
+**Run speed:** fast
+
+## Phases
+
+| Phase | Agents | Model tier | Wall clock (min) | Wall clock (s) | Parallel batches |
+|-------|--------|------------|------------------|----------------|------------------|
+| P0 Discovery | 0 | primary | 1 | 112 | 0 |
+| P1 Plan | 0 | primary | 1 | 96 | 0 |
+| P2 Implement | 3 | primary | 7 | 478 | 2 |
+| P3 Validate and Accept | 2 | primary | 6 | 377 | 1 |
+| P4 Ship | 0 | primary | 0 | 26 | 0 |
+
+- The P4 time is provisional. `post-squash.mjs` closes it at the PR's close time.
+
 # Build Report - 0000037-typescript-nestjs-improvement
 
 **Run speed:** fast
@@ -31,3 +47,22 @@
 ## Inherited failures
 
 - Inherited failures: none.
+
+## Workflow governance
+
+| Metric | Value | Threshold | Result |
+|--------|-------|-----------|--------|
+| Rework loops per requirement (highest) | 3 (REQ-002) | 2 | breach |
+| `Blocked:` stops | 0 | 1 | ok |
+| Mid-pipeline design changes | 0 | 1 | ok |
+| Human corrections at gates | 0 | 2 | ok |
+| Longest CI run (seconds) | not measured | 420 | ok |
+
+Breaches: 1. The gate reports and does not block. Counts come from marker lines only.
+
+## Dispatch by class and tier
+
+| Class | Tier | Units | Rework |
+|-------|------|-------|--------|
+| code | primary | 3 | 4 |
+| content | inline | 1 | 0 |
