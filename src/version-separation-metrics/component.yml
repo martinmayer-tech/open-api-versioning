@@ -2,7 +2,7 @@
 id: "version-separation-metrics"
 name: "Version Separation Metrics"
 feature: "0000031-version-separation-comparison"
-version: "0.1.0"
+version: "0.2.0"
 status: "active"
 type: "component-pack"
 domain: "api-versioning"
@@ -75,6 +75,7 @@ quality:
   techDebt: []
   quirks:
     - "The comment filter works per line"
+    - "The tool skips symlinks in a walk and rejects cited paths that resolve outside the repo root"
 
 pipeline:
   templateVersion: "1.0.0"
@@ -83,7 +84,7 @@ pipeline:
 
 metadata:
   createdAt: "2026-12-12T01:41:07Z"
-  updatedAt: "2026-12-12T02:00:39Z"
+  updatedAt: "2026-12-20T22:22:00Z"
   createdBy: "agent"
   lastModifiedBy: "agent"
   skill: "ravintio-implement"

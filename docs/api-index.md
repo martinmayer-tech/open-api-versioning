@@ -25,7 +25,7 @@ Host rule: every prototype refuses any `Host` but `localhost`, `127.0.0.1`, or `
 
 ## Versioning Strategy
 
-Each app maps one version unit to each `/api/vN/` URI path. FastAPI, Go, and Spring Boot use a package. NestJS and Laravel use a folder. ASP.NET uses a namespace, and axum uses a file. Every response of a deprecated version carries `Deprecation` and `Sunset` headers (ADR-0021). `docs/version-separation-comparison.md` ranks the approaches.
+Each app maps one version unit to each `/api/vN/` URI path. FastAPI, Go, and Spring Boot use a package. NestJS and Laravel use a folder. ASP.NET uses a namespace, and axum uses a file. Every response of a deprecated version carries `Deprecation` and `Sunset` headers (ADR-0021). `docs/version-separation-comparison.md` ranks them (ADR-0046).
 
 ## Full Specifications
 

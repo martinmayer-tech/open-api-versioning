@@ -13,6 +13,17 @@ node src/version-separation-metrics/cli.mjs --write   # rewrite the document blo
 node --test src/version-separation-metrics/test/*.test.mjs
 ```
 
+The CLI takes at most one flag. An unknown flag, or `--check` with `--write`, prints one error line and the usage, then exits 1. The block markers match with LF or CRLF line endings.
+
+## Safe measurement
+
+- `measure.mjs` checks each entry in `evidence.json` before it measures and names the first bad field.
+- It resolves every cited path and rejects a path outside the repo root.
+- It rejects a cited path whose symlinks resolve outside the repo root.
+- The walk skips symlinks, so a link can't pull outside files into a count.
+- `--write` refuses a document that is a symlink.
+- Each prototype id may hold only letters, digits, dots, hyphens, and underscores.
+
 ## Files
 
 | File | Role |

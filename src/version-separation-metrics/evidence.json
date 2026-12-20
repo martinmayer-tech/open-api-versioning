@@ -9,20 +9,18 @@
         "v2": "src/dotnet-aspnet-versions/Api/Versions/V2"
       },
       "wiringFiles": [
-        { "path": "src/dotnet-aspnet-versions/Api/AppSetup.cs", "lines": [[28, 29], [37, 41]] },
+        { "path": "src/dotnet-aspnet-versions/Api/AppSetup.cs", "lines": [[31, 35], [43, 47], [50, 74]] },
         { "path": "src/dotnet-aspnet-versions/Api/Versions/IVersionRetirement.cs" },
         { "path": "src/dotnet-aspnet-versions/Api/Versions/Retirement.cs" },
         { "path": "src/dotnet-aspnet-versions/Api/Versions/RetirementHeaders.cs" },
         { "path": "src/dotnet-aspnet-versions/Api/Versions/RetiringVersions.cs" }
       ],
       "retirementFile": "src/dotnet-aspnet-versions/Api/Versions/V1/VersionRetirement.cs",
-      "addVersion": [
-        { "step": "Change the expected controller count in EveryVersionControllerCarriesItsNamespaceVersion", "cite": "src/dotnet-aspnet-versions/Api.Tests/ConventionTests.cs" }
-      ],
+      "addVersion": [],
       "guards": {
         "newVersion": "src/dotnet-aspnet-versions/Api.Tests/ConventionTests.cs",
-        "isolation": null,
-        "badName": null
+        "isolation": "src/dotnet-aspnet-versions/Api.Tests/IsolationTests.cs",
+        "badName": "src/dotnet-aspnet-versions/Api.Tests/StartupCheckTests.cs"
       }
     },
     {
@@ -34,7 +32,7 @@
         "v2": "src/go-versions/internal/versions/v2"
       },
       "wiringFiles": [
-        { "path": "src/go-versions/internal/app/app.go", "lines": [[1, 34], [36, 36], [46, 54]] },
+        { "path": "src/go-versions/internal/app/app.go", "lines": [[12, 12], [15, 39], [41, 41], [52, 82]] },
         { "path": "src/go-versions/internal/versions/registry.go" },
         { "path": "src/go-versions/internal/versions/retirement.go" },
         { "path": "src/go-versions/internal/versions/all/generate.go" },
@@ -48,7 +46,7 @@
       ],
       "guards": {
         "newVersion": "src/go-versions/internal/genversions/genversions_test.go",
-        "isolation": null,
+        "isolation": "src/go-versions/internal/versions/isolation_test.go",
         "badName": "src/go-versions/internal/versions/registry_test.go"
       }
     },
@@ -61,7 +59,7 @@
         "v2": "src/java-spring-versions/src/main/java/apiversions/versions/v2"
       },
       "wiringFiles": [
-        { "path": "src/java-spring-versions/src/main/java/apiversions/Application.java", "lines": [[5, 5], [8, 8]] },
+        { "path": "src/java-spring-versions/src/main/java/apiversions/Application.java", "lines": [[10, 10]] },
         { "path": "src/java-spring-versions/src/main/java/apiversions/WebConfig.java" },
         { "path": "src/java-spring-versions/src/main/java/apiversions/VersionedHandlerMapping.java" },
         { "path": "src/java-spring-versions/src/main/java/apiversions/RetirementHeaderFilter.java" },
@@ -74,8 +72,8 @@
       ],
       "guards": {
         "newVersion": "src/java-spring-versions/src/test/java/apiversions/ConventionTest.java",
-        "isolation": null,
-        "badName": null
+        "isolation": "src/java-spring-versions/src/test/java/apiversions/IsolationTest.java",
+        "badName": "src/java-spring-versions/src/test/java/apiversions/ApplicationTest.java"
       }
     },
     {
@@ -88,7 +86,7 @@
       },
       "wiringFiles": [
         { "path": "src/php-laravel-versions/bootstrap/providers.php", "lines": [[5, 5]] },
-        { "path": "src/php-laravel-versions/bootstrap/app.php", "lines": [[3, 3], [15, 15]] },
+        { "path": "src/php-laravel-versions/bootstrap/app.php", "lines": [[18, 18]] },
         { "path": "src/php-laravel-versions/app/Providers/VersionServiceProvider.php" },
         { "path": "src/php-laravel-versions/app/Versions/RetiringVersions.php" },
         { "path": "src/php-laravel-versions/app/Versions/Retirement.php" },
@@ -111,15 +109,16 @@
         "v2": "src/python-fastapi-versions/app/api/v2"
       },
       "wiringFiles": [
-        { "path": "src/python-fastapi-versions/app/main.py", "lines": [[15, 33], [53, 68]] },
+        { "path": "src/python-fastapi-versions/app/main.py", "lines": [[21, 21], [39, 71], [84, 84], [86, 86], [89, 89], [93, 94], [97, 97], [105, 106]] },
+        { "path": "src/python-fastapi-versions/app/security.py", "lines": [[35, 35], [37, 37], [48, 50], [52, 55]] },
         { "path": "src/python-fastapi-versions/app/core/lifecycle.py" }
       ],
       "retirementFile": "src/python-fastapi-versions/app/api/v1/__init__.py",
       "addVersion": [],
       "guards": {
         "newVersion": "src/python-fastapi-versions/tests/api/test_discovery.py",
-        "isolation": "src/python-fastapi-versions/tests/api/test_discovery.py",
-        "badName": null
+        "isolation": "src/python-fastapi-versions/tests/api/test_isolation.py",
+        "badName": "src/python-fastapi-versions/tests/api/test_discovery.py"
       }
     },
     {
@@ -131,7 +130,7 @@
         "v2": "src/rust-axum-versions/src/versions/v2.rs"
       },
       "wiringFiles": [
-        { "path": "src/rust-axum-versions/src/app.rs", "lines": [[35, 49], [64, 106]] },
+        { "path": "src/rust-axum-versions/src/app.rs", "lines": [[36, 50], [65, 107]] },
         { "path": "src/rust-axum-versions/src/lib.rs", "lines": [[6, 6]] },
         { "path": "src/rust-axum-versions/src/versions/mod.rs" },
         { "path": "src/rust-axum-versions/src/retirement.rs" },
@@ -144,7 +143,7 @@
       ],
       "guards": {
         "newVersion": "src/rust-axum-versions/tests/convention.rs",
-        "isolation": "src/rust-axum-versions/tests/convention.rs",
+        "isolation": "src/rust-axum-versions/tests/isolation.rs",
         "badName": "src/rust-axum-versions/tests/discovery_safety.rs"
       }
     },
@@ -157,8 +156,8 @@
         "v2": "src/typescript-nestjs-versions/src/versions/v2"
       },
       "wiringFiles": [
-        { "path": "src/typescript-nestjs-versions/src/app.module.ts" },
-        { "path": "src/typescript-nestjs-versions/src/configure-app.ts", "lines": [[1, 16], [18, 18], [20, 30]] },
+        { "path": "src/typescript-nestjs-versions/src/app.module.ts", "lines": [[9, 12], [14, 15]] },
+        { "path": "src/typescript-nestjs-versions/src/configure-app.ts", "lines": [[14, 14], [16, 19], [26, 30], [41, 42]] },
         { "path": "src/typescript-nestjs-versions/src/versions/load-version-modules.ts" },
         { "path": "src/typescript-nestjs-versions/src/versions/retirement.ts" }
       ],
@@ -167,7 +166,7 @@
       "guards": {
         "newVersion": "src/typescript-nestjs-versions/test/api/loading.spec.ts",
         "isolation": "src/typescript-nestjs-versions/test/api/loading.spec.ts",
-        "badName": null
+        "badName": "src/typescript-nestjs-versions/test/unit/load-version-modules.spec.ts"
       }
     }
   ]
