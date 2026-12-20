@@ -1,7 +1,7 @@
 ---
 title: "North Star"
-status: "achieved"
-speed: "standard"
+status: "active"
+speed: "fast"
 ---
 # North Star
 
@@ -16,6 +16,8 @@ Extension (2026-12-10): resolve every open backlog item. Backlog 0000008 asks ea
 Extension (2026-12-10, second): resolve the security backlog. The human asked: "Goal the security backlog". Backlog entries 0000017 to 0000023 hold the open findings from each prototype's security review.
 
 Extension (2026-12-12, third): compare the seven prototypes. Advise which one separates versions best and most cleanly, and so is easiest to maintain and govern. Base the ranking on evidence from the code, the tests, and the ADRs. Deliver the comparison as a document in the repo and as a downloadable report.
+
+Extension (2026-12-20, fourth): run a code improvement exercise across the repo. The human asked: "Go on a code improvement exercise for your next north star. Ensure engineering excellence and unit test coverage and pay attention to great security throughout. Use as many subagents as possible." The speed moves to `fast`, so each phase dispatches its subagents in parallel batches.
 
 ## Limits
 
