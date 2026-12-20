@@ -18,17 +18,21 @@ final class TrustedHost
     public function handle(Request $request, Closure $next): Response
     {
         if (! self::allows($request->headers->get('Host'))) {
-            return new JsonResponse(['message' => 'Host not allowed.'], Response::HTTP_BAD_REQUEST);
+            // Global middleware skips the router's prepare step, so set the protocol from the request here.
+            return (new JsonResponse(['message' => 'Host not allowed.'], Response::HTTP_BAD_REQUEST))->prepare($request);
         }
 
         return $next($request);
     }
 
-    /** True when the host name, with any port removed, is a loopback name in any letter case. */
+    /** True when the host is a loopback name in any letter case, with an optional port from 1 to 65535. */
     public static function allows(?string $host): bool
     {
-        $name = preg_replace('/:\d+$/', '', $host ?? '');
+        if (preg_match('/\A(?<name>[^:]*|\[::1\])(?::(?<port>[1-9]\d{0,4}))?\z/', $host ?? '', $parts) !== 1) {
+            return false;
+        }
+        $port = (int) ($parts['port'] ?? 1);
 
-        return in_array(strtolower($name), self::ALLOWED, true);
+        return in_array(strtolower($parts['name']), self::ALLOWED, true) && $port <= 65535;
     }
 }

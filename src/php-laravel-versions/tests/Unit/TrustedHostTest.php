@@ -20,6 +20,8 @@ final class TrustedHostTest extends TestCase
             'ipv4 with port' => ['127.0.0.1:8000'],
             'ipv6' => ['[::1]'],
             'ipv6 with port' => ['[::1]:8000'],
+            'lowest port' => ['localhost:1'],
+            'highest port' => ['localhost:65535'],
         ];
     }
 
@@ -39,6 +41,11 @@ final class TrustedHostTest extends TestCase
             'empty port' => ['localhost:'],
             'spaces' => [' localhost '],
             'two ports' => ['localhost:80:80'],
+            'port zero' => ['localhost:0'],
+            'port above range' => ['localhost:65536'],
+            'overlong port' => ['localhost:99999999999'],
+            'leading zero port' => ['localhost:08000'],
+            'trailing newline' => ["localhost:8000\n"],
         ];
     }
 

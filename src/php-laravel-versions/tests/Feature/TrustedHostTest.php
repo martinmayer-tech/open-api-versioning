@@ -31,6 +31,17 @@ final class TrustedHostTest extends TestCase
             ->assertHeader('X-Content-Type-Options', 'nosniff');
     }
 
+    public function test_foreign_host_refusal_under_v1_keeps_the_retirement_headers(): void
+    {
+        $this->getJson('http://evil.example/api/v1/users/1')->assertStatus(400)
+            ->assertHeader('Deprecation')->assertHeader('Sunset');
+    }
+
+    public function test_foreign_host_refusal_matches_the_request_protocol(): void
+    {
+        $this->assertSame('1.1', $this->withRawHost('evil.example')->baseResponse->getProtocolVersion());
+    }
+
     public function test_foreign_host_on_a_malformed_url_gets_400_json(): void
     {
         $this->get('http://evil.example/api/v1/users/%FF')->assertStatus(400)
