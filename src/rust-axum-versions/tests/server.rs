@@ -87,3 +87,34 @@ async fn the_default_wrapper_serves() {
     assert!(reply.starts_with("HTTP/1.1 200"), "{reply:?}");
     server.abort();
 }
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_binary_serves_on_a_free_loopback_port() {
+    // Covers REQ-003: the binary binds, serves, and stops when the test stops it.
+    let addr = TcpListener::bind("127.0.0.1:0")
+        .await
+        .unwrap()
+        .local_addr()
+        .unwrap();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_rust-axum-versions"))
+        .env("ADDR", addr.to_string())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+        .expect("the binary starts");
+    let mut reply = None;
+    for _ in 0..50 {
+        if let Ok(Ok(mut stream)) = timeout(BOUND, TcpStream::connect(addr)).await {
+            stream.write_all(REQUEST.as_bytes()).await.unwrap();
+            reply = first_reply(&mut stream, BOUND).await;
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    child.kill().unwrap();
+    child.wait().unwrap();
+    assert!(
+        reply
+            .expect("the binary answers")
+            .starts_with("HTTP/1.1 200")
+    );
+}
