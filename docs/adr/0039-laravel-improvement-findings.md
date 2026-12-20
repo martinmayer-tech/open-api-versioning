@@ -19,7 +19,7 @@ The code review sweep filed nine findings for the Laravel prototype in backlog e
 
 - PHP-01: update the locked symfony packages to 7.4.27 or later and guzzle to 8.8.1 or later, inside the `^13.46` framework range.
 - PHP-02: prepend `AddRetirementHeaders`, so the framework's malformed-URL 400 carries both retirement headers.
-- PHP-07: a prepended `TrustedHost` middleware answers 400 with a JSON body to any host outside `localhost`, `127.0.0.1`, and `[::1]`. It runs before the CORS headers of ADR-0010.
+- PHP-07: a prepended `TrustedHost` middleware answers 400 with a JSON body to any host outside `localhost`, `127.0.0.1`, and `[::1]`. `SecurityHeaders` wraps it, so the 400 carries `nosniff`.
 - PHP-03: in-process tests cover both branches of the serve guard.
 - PHP-06: the workflow triggers on `main` only.
 - PHP-04, PHP-05, PHP-09: the docs and the latency test match the code.
@@ -37,7 +37,7 @@ The code review sweep filed nine findings for the Laravel prototype in backlog e
 
 **Positive:**
 - The audit passes, and every finding of entry 0000047 ends fixed.
-- The Laravel prototype meets the same host rule as ASP.NET Core and axum.
+- The Laravel prototype meets the same host rule as ASP.NET Core, Spring Boot, and axum.
 
 **Negative:**
 - A client that uses a LAN name gets 400, which ADR-0004 does not support anyway.

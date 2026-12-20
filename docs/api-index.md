@@ -21,7 +21,7 @@
 
 Id rules: FastAPI and NestJS take an id from 1 to 2147483647. In Go, Laravel, ASP.NET, Spring Boot, and axum, a 400 quotes at most 64 bytes of a bad id.
 
-Host rule: Laravel, ASP.NET Core, Spring Boot, and axum answer 400 to a non-loopback `Host` (ADR-0038).
+Host rule: Laravel, ASP.NET Core, Spring Boot, and axum refuse any `Host` but `localhost`, `127.0.0.1`, or `[::1]` (ADR-0038).
 
 ## Versioning Strategy
 

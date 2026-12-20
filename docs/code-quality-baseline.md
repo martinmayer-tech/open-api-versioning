@@ -6,7 +6,7 @@ Each component has one backlog entry. The entry lists each finding with its evid
 
 ## Baseline by component
 
-The table keeps the figures from the sweep. The status column records each close. Coverage is line coverage, except Go, which reports statement coverage.
+The figures come from the sweep. The status column shows which entries a feature has closed. Coverage is line coverage, except Go, which reports statement coverage.
 
 | Component | Line coverage | Tests | High | Medium | Low | Info | Entry | Status |
 |---|---|---|---|---|---|---|---|---|

@@ -31,9 +31,9 @@ public/
   index.php                      front controller
 storage/                         Laravel runtime folders
 tests/
-  Unit/                          id parser, seed, error bodies, folder rule, host rule, CI pins
-  Feature/                       per-version contract, container, version loading, hardening, serve guard
-  System/                        live server and child-process serve tests
+  Unit/                          id parser, seed, errors, folders, retirement, both host rules, CI
+  Feature/                       contracts, container, routes, retirement, headers, host, serve
+  System/                        live server and serve in a child process
 docs/                            component docs and openapi-spec.yaml
 artisan
 composer.json

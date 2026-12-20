@@ -111,3 +111,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | MCP calls | `0` |
 | Parallel task batches | `0` |
 | Notes | `none` |
+- Docs edit pass: 2 cycles over 10 docs. It fixed the host rule wording, a wrong CORS claim in ADR-0039, and the README test notes. prose-check exit 0 (2026-12-20T19:33:23Z) (2026-12-20T19:33:23Z)
