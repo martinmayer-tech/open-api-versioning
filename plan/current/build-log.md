@@ -88,3 +88,4 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 - RED: U3 (2026-12-20T19:24:52Z)
 - GREEN: U3 (2026-12-20T19:26:03Z)
 - Done: U3 (code, primary, medium, 2026-12-20T19:26:20Z)
+- Done: U2 (code, primary, medium, 2026-12-20T19:27:06Z)
