@@ -90,17 +90,33 @@ summary: "Working record of the pipeline run, maintained by the orchestrator."
 | Field | Value |
 |-------|-------|
 | Start | `2026-12-20T20:36:44Z` |
-| End | `pending` |
-| Wall clock | `pending` |
-| Wall clock (s) | `pending` |
+| End | `2026-12-20T20:43:29Z` |
+| Wall clock | `6` |
+| Wall clock (s) | `405` |
 | Model tier | primary |
 | Skills loaded | ravintio-implement |
-| Agents spawned | `0` |
+| Agents spawned | `2` |
 | MCP calls | `0` |
-| Parallel task batches | `0` |
+| Parallel task batches | `1` |
 | Notes | `none` |
 - Rework: REQ-003 (U2): the genversions error repeated its command prefix (2026-12-20T20:38:11Z)
 - Docs edit pass: 6 files changed in 3 cycles, one wrong timeout claim fixed, prose-check exit 0 (bb8ee77) (2026-12-20T20:38:55Z)
 - Rework: REQ-001 (U1): OPTIONS * skipped the host rule, and a dot segment carried v1 headers onto a v2 redirect (2026-12-20T20:41:53Z)
 - Rework: REQ-003 (U2): the Retire panic named the old v[0-9]+ rule (2026-12-20T20:41:53Z)
 - Clean clone: Go 66 tests pass under -race, internal/ at 100.0%, metrics check and 59 pack tests pass (2026-12-20T20:42:55Z)
+- Complete: P3 (2026-12-20T20:43:29Z)
+
+### P4: Ship
+
+| Field | Value |
+|-------|-------|
+| Start | `2026-12-20T20:43:29Z` |
+| End | `pending` |
+| Wall clock | `pending` |
+| Wall clock (s) | `pending` |
+| Model tier | primary |
+| Skills loaded | ravintio-validate-and-accept |
+| Agents spawned | `0` |
+| MCP calls | `0` |
+| Parallel task batches | `0` |
+| Notes | `none` |
